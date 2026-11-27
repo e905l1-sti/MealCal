@@ -17,6 +17,16 @@ namespace MealCal
 
             btnRegister.Click += btnRegister_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+
+            CenterRegisterPanel();
+
+            this.Resize += (s, e) => CenterRegisterPanel();
+        }
+
+        private void CenterRegisterPanel()
+        {
+            pnlRegister.Left = (this.ClientSize.Width - pnlRegister.Width) / 2;
+            pnlRegister.Top = (this.ClientSize.Height - pnlRegister.Height) / 2;
         }
 
         private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
@@ -75,10 +85,6 @@ namespace MealCal
         private void lblBackToLogin_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void RegisterForm_Load(object sender, EventArgs e)
-        {
         }
     }
 }
