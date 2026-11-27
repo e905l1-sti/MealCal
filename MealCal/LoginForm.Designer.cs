@@ -204,7 +204,7 @@
             lblWelcome.Size = new Size(198, 25);
             lblWelcome.TabIndex = 8;
             lblWelcome.Text = "Welcome to MealCal!";
-            lblWelcome.Click += this.lblWelcome_Click;
+            
             // 
             // LoginForm
             // 

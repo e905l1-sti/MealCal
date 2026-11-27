@@ -4,30 +4,39 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Net.Mail;
+using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
+using Microsoft.Data.SqlClient;
 
 namespace MealCal
 {
     public partial class RegisterForm : Form
     {
+
+        // this runs when new regisform is created
         public RegisterForm()
         {
             InitializeComponent();
 
             btnRegister.Click += btnRegister_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+
+            txtPassword.UseSystemPasswordChar = true;
+            txtConfirmPassword.UseSystemPasswordChar = true;
         }
 
-        private void chkShowPassword_CheckedChanged(object sender, EventArgs e)
+        // showing or hiding password in the registerform
+        private void chkShowPassword_CheckedChanged(object? sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
             txtConfirmPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
-        private void btnRegister_Click(object sender, EventArgs e)
+        // filling out the information to create account
+        private void btnRegister_Click(object? sender, EventArgs e)
         {
-            string fullName = txtFullName.Text.Trim();
+            string fullName = txtFullName.Text;
             string email = txtEmail.Text.Trim();
             string password = txtPassword.Text;
             string confirmPassword = txtConfirmPassword.Text;
@@ -67,18 +76,56 @@ namespace MealCal
                 return;
             }
 
-            MessageBox.Show("Registration form is working! Account saving will be added later.");
+            //database connection when creating an account
+            try
+            {
+                using (SqlConnection connection = Database.GetConnection())
+                {
+                    connection.Open();
 
-            this.Close();
+                    // checking if email already exists
+                    string query = "SELECT COUNT(*) FROM Users WHERE email = @email";
+
+                    SqlCommand command = new SqlCommand(query, connection);
+                    command.Parameters.AddWithValue("@email", email);
+
+                    int emailCount = (int)command.ExecuteScalar();
+
+                    if (emailCount > 0)
+                    {
+                        MessageBox.Show("Email already exists.");
+                        return;
+                    }
+
+                    // registering a new account
+                    query = @"INSERT INTO Users
+                  (user_id, role_id, full_name, email, password_hash)
+                  SELECT ISNULL(MAX(user_id), 0) + 1,
+                  1, @name, @email, @password
+                  FROM Users WITH (UPDLOCK, HOLDLOCK)";
+
+                    command = new SqlCommand(query, connection);
+
+                    command.Parameters.AddWithValue("@name", fullName);
+                    command.Parameters.AddWithValue("@email", email);
+                    command.Parameters.AddWithValue("@password", password);
+
+                    command.ExecuteNonQuery();
+
+                    MessageBox.Show("Registration successful!");
+                    this.Close();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
 
+        // the login button below the create button
         private void lblBackToLogin_Click(object sender, EventArgs e)
         {
             this.Close();
-        }
-
-        private void RegisterForm_Load(object sender, EventArgs e)
-        {
         }
     }
 }
