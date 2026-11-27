@@ -5,6 +5,7 @@ using Microsoft.Data.SqlClient;
 
 namespace MealCal
 {
+    // connecting to ssms
     public class Database
     {
         public static string connectionString =

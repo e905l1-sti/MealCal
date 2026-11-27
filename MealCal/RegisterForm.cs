@@ -22,6 +22,7 @@ namespace MealCal
             btnRegister.Click += btnRegister_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
 
+            // hides both password fields by default
             txtPassword.UseSystemPasswordChar = true;
             txtConfirmPassword.UseSystemPasswordChar = true;
 
@@ -30,6 +31,7 @@ namespace MealCal
             this.Resize += (s, e) => CenterRegisterPanel();
         }
 
+        // centers the registration panel btoh horizontally and vertically
         private void CenterRegisterPanel()
         {
             pnlRegister.Left = (this.ClientSize.Width - pnlRegister.Width) / 2;
@@ -107,7 +109,7 @@ namespace MealCal
                         return;
                     }
 
-                    // registering a new account
+                    // registering a new account then gone to sql query
                     query = @"INSERT INTO Users
                   (user_id, role_id, full_name, email, password_hash)
                   SELECT ISNULL(MAX(user_id), 0) + 1,
@@ -120,6 +122,7 @@ namespace MealCal
                     command.Parameters.AddWithValue("@email", email);
                     command.Parameters.AddWithValue("@password", password);
 
+                    // saves the new account to the database
                     command.ExecuteNonQuery();
 
                     MessageBox.Show("Registration successful!");

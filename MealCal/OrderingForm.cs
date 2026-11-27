@@ -10,13 +10,16 @@ namespace MealCal
 {
     public partial class OrderingForm : Form
     {
+        // when a new ordering form is created
         public OrderingForm()
         {
             InitializeComponent();
 
+            // loads the food ordering page
             LoadPage(new UserFoodControl());
         }
 
+        // when switching between pages inside the ordering form
         private void LoadPage(UserControl page)
         {
             pnlContent.Controls.Clear();
@@ -26,6 +29,7 @@ namespace MealCal
             pnlContent.Controls.Add(page);
         }
 
+        // loads the food ordering page when the order food button is clicked
         private void btnOrderFood_Click_1(object sender, EventArgs e)
         {
             LoadPage(new UserFoodControl());

@@ -16,13 +16,16 @@ namespace MealCal
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             this.Resize += LoginForm_Resize;
         }
+
+        // centers the login panel either horizontally and vertically
         private void CenterLoginPanel()
         {
             pnlLogin.Left = (this.ClientSize.Width - pnlLogin.Width) / 2;
             pnlLogin.Top = (this.ClientSize.Height - pnlLogin.Height) / 2;
         }
 
-        private void LoginForm_Resize(object sender, EventArgs e)
+        // keeps the login panel in center when the window is resized
+        private void LoginForm_Resize(object? sender, EventArgs e)
         {
             CenterLoginPanel();
         }
@@ -62,11 +65,9 @@ namespace MealCal
                     // checks number of matching accounts
                     int count = (int)cmd.ExecuteScalar();
 
-                    // checks if matching account was found
+                    // checks if matching account was found then logged in to the ordering form/dashboard
                     if (count > 0)
                     {
-                        MessageBox.Show("Login successful!");
-
                         OrderingForm ordering = new OrderingForm();
                         ordering.Show();
                         this.Hide();
@@ -96,11 +97,13 @@ namespace MealCal
             this.Show();
         }
 
+        // keeps the login panel centered when the background is resized
         private void pbBackground_Resize(object sender, EventArgs e)
         {
                 CenterLoginPanel();
             }
 
+        // opens the registration form when create account is clicked
         private void lblCreateAccount_Click(object sender, EventArgs e)
         {
             RegisterForm register = new RegisterForm();
