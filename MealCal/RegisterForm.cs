@@ -24,6 +24,16 @@ namespace MealCal
 
             txtPassword.UseSystemPasswordChar = true;
             txtConfirmPassword.UseSystemPasswordChar = true;
+
+            CenterRegisterPanel();
+
+            this.Resize += (s, e) => CenterRegisterPanel();
+        }
+
+        private void CenterRegisterPanel()
+        {
+            pnlRegister.Left = (this.ClientSize.Width - pnlRegister.Width) / 2;
+            pnlRegister.Top = (this.ClientSize.Height - pnlRegister.Height) / 2;
         }
 
         // showing or hiding password in the registerform

@@ -9,10 +9,22 @@ namespace MealCal
         public LoginForm()
         {
             InitializeComponent();
+            CenterLoginPanel();
 
             btnLogin.Click += btnLogin_Click;
             lblCreateAccount.Click += btnRegister_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
+            this.Resize += LoginForm_Resize;
+        }
+        private void CenterLoginPanel()
+        {
+            pnlLogin.Left = (this.ClientSize.Width - pnlLogin.Width) / 2;
+            pnlLogin.Top = (this.ClientSize.Height - pnlLogin.Height) / 2;
+        }
+
+        private void LoginForm_Resize(object sender, EventArgs e)
+        {
+            CenterLoginPanel();
         }
 
         // showing the password or hiding it in loginform
@@ -54,6 +66,10 @@ namespace MealCal
                     if (count > 0)
                     {
                         MessageBox.Show("Login successful!");
+
+                        OrderingForm ordering = new OrderingForm();
+                        ordering.Show();
+                        this.Hide();
                     }
                     else
                     {
@@ -79,5 +95,20 @@ namespace MealCal
 
             this.Show();
         }
+
+        private void pbBackground_Resize(object sender, EventArgs e)
+        {
+                CenterLoginPanel();
+            }
+
+        private void lblCreateAccount_Click(object sender, EventArgs e)
+        {
+            RegisterForm register = new RegisterForm();
+
+            register.ShowDialog(this);
+        }
+        private void lblWelcome_Click(object sender, EventArgs e)
+        {
+        }
     }
-}
+    }
