@@ -31,9 +31,6 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserFoodControl));
             lblOrderTitle = new Label();
             lblOrderDescription = new Label();
-            btnMenuTab = new Button();
-            btnMyOrdersTab = new Button();
-            btnRewardsTab = new Button();
             txtSearchMenu = new TextBox();
             btnAll = new Button();
             btnRiceMeals = new Button();
@@ -43,8 +40,8 @@
             flowLayoutPanel1 = new FlowLayoutPanel();
             pictureBox1 = new PictureBox();
             label1 = new Label();
-            label2 = new Label();
             lblCalorie = new Label();
+            label2 = new Label();
             btnAddSisigsilog = new Button();
             flowLayoutPanel2 = new FlowLayoutPanel();
             pictureBox2 = new PictureBox();
@@ -64,42 +61,12 @@
             label10 = new Label();
             label11 = new Label();
             button3 = new Button();
-            flowLayoutPanel5 = new FlowLayoutPanel();
-            pictureBox5 = new PictureBox();
-            label12 = new Label();
-            label13 = new Label();
-            label14 = new Label();
-            button4 = new Button();
-            flowLayoutPanel6 = new FlowLayoutPanel();
-            pictureBox6 = new PictureBox();
-            label15 = new Label();
-            label16 = new Label();
-            label17 = new Label();
-            button5 = new Button();
-            flowLayoutPanel7 = new FlowLayoutPanel();
-            pictureBox7 = new PictureBox();
-            label18 = new Label();
-            label19 = new Label();
-            label20 = new Label();
-            button6 = new Button();
             flowLayoutPanel8 = new FlowLayoutPanel();
             pictureBox8 = new PictureBox();
             label21 = new Label();
             label22 = new Label();
             label23 = new Label();
             button7 = new Button();
-            flowLayoutPanel9 = new FlowLayoutPanel();
-            pictureBox9 = new PictureBox();
-            label24 = new Label();
-            label25 = new Label();
-            label26 = new Label();
-            button8 = new Button();
-            flowLayoutPanel10 = new FlowLayoutPanel();
-            pictureBox10 = new PictureBox();
-            label27 = new Label();
-            label28 = new Label();
-            label29 = new Label();
-            button9 = new Button();
             flowLayoutPanel11 = new FlowLayoutPanel();
             pictureBox11 = new PictureBox();
             label30 = new Label();
@@ -112,6 +79,36 @@
             label34 = new Label();
             label35 = new Label();
             button11 = new Button();
+            flowLayoutPanel5 = new FlowLayoutPanel();
+            pictureBox5 = new PictureBox();
+            label12 = new Label();
+            label13 = new Label();
+            label14 = new Label();
+            button4 = new Button();
+            flowLayoutPanel9 = new FlowLayoutPanel();
+            pictureBox9 = new PictureBox();
+            label24 = new Label();
+            label25 = new Label();
+            label26 = new Label();
+            button8 = new Button();
+            flowLayoutPanel6 = new FlowLayoutPanel();
+            pictureBox6 = new PictureBox();
+            label15 = new Label();
+            label16 = new Label();
+            label17 = new Label();
+            button5 = new Button();
+            flowLayoutPanel10 = new FlowLayoutPanel();
+            pictureBox10 = new PictureBox();
+            label27 = new Label();
+            label28 = new Label();
+            label29 = new Label();
+            button9 = new Button();
+            flowLayoutPanel7 = new FlowLayoutPanel();
+            pictureBox7 = new PictureBox();
+            label18 = new Label();
+            label19 = new Label();
+            label20 = new Label();
+            button6 = new Button();
             flowLayoutPanel13 = new FlowLayoutPanel();
             pictureBox13 = new PictureBox();
             label36 = new Label();
@@ -161,36 +158,36 @@
             label59 = new Label();
             button19 = new Button();
             pnlOrderSummary = new Panel();
-            label60 = new Label();
+            btnPlaceOrder = new Button();
+            btnClearOrder = new Button();
+            pnlPickupDetails = new Panel();
+            lblByPickUp = new Label();
+            lblPickUpTime = new Label();
+            lblPickUp = new Label();
+            pnlRewards = new Panel();
+            btnRedeemReward = new Button();
+            lblPoints = new Label();
+            lblMyPoints = new Label();
+            lblRewardsTitle = new Label();
+            pnlCalorieCounter = new Panel();
+            prgCalories = new ProgressBar();
+            lblCalorieCount = new Label();
+            lblCalorieProgress = new Label();
+            label61 = new Label();
+            lblTotalCalories = new Label();
+            lblCalories = new Label();
+            lblSubtotal = new Label();
+            label62 = new Label();
+            lblTotalItems = new Label();
+            lblItemsTotal = new Label();
             dgvOrderItems = new DataGridView();
             colItem = new DataGridViewTextBoxColumn();
             colQty = new DataGridViewTextBoxColumn();
             colPrice = new DataGridViewTextBoxColumn();
             colCalories = new DataGridViewTextBoxColumn();
-            lblItemsTotal = new Label();
-            lblTotalItems = new Label();
-            lblSubtotal = new Label();
-            label62 = new Label();
-            lblCalories = new Label();
-            lblTotalCalories = new Label();
-            pnlCalorieCounter = new Panel();
-            label61 = new Label();
-            lblCalorieProgress = new Label();
-            lblCalorieCount = new Label();
-            prgCalories = new ProgressBar();
-            pnlRewards = new Panel();
-            lblRewardsTitle = new Label();
-            lblMyPoints = new Label();
-            lblPoints = new Label();
-            btnRedeemReward = new Button();
-            dateTimePicker1 = new DateTimePicker();
+            label60 = new Label();
+            timePickUp = new DateTimePicker();
             label63 = new Label();
-            pnlPickupDetails = new Panel();
-            lblPickUp = new Label();
-            lblPickUpTime = new Label();
-            lblByPickUp = new Label();
-            btnClearOrder = new Button();
-            btnPlaceOrder = new Button();
             flpProducts.SuspendLayout();
             flowLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -200,22 +197,22 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             flowLayoutPanel4.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).BeginInit();
-            flowLayoutPanel5.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
-            flowLayoutPanel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
-            flowLayoutPanel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             flowLayoutPanel8.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).BeginInit();
-            flowLayoutPanel9.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
-            flowLayoutPanel10.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
             flowLayoutPanel11.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox11).BeginInit();
             flowLayoutPanel12.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox12).BeginInit();
+            flowLayoutPanel5.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).BeginInit();
+            flowLayoutPanel9.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).BeginInit();
+            flowLayoutPanel6.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).BeginInit();
+            flowLayoutPanel10.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox10).BeginInit();
+            flowLayoutPanel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).BeginInit();
             flowLayoutPanel13.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox13).BeginInit();
             flowLayoutPanel14.SuspendLayout();
@@ -233,17 +230,17 @@
             flowLayoutPanel20.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox20).BeginInit();
             pnlOrderSummary.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvOrderItems).BeginInit();
-            pnlCalorieCounter.SuspendLayout();
-            pnlRewards.SuspendLayout();
             pnlPickupDetails.SuspendLayout();
+            pnlRewards.SuspendLayout();
+            pnlCalorieCounter.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvOrderItems).BeginInit();
             SuspendLayout();
             // 
             // lblOrderTitle
             // 
             lblOrderTitle.AutoSize = true;
             lblOrderTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblOrderTitle.ForeColor = Color.Black;
+            lblOrderTitle.ForeColor = Color.DarkSlateGray;
             lblOrderTitle.Location = new Point(14, 14);
             lblOrderTitle.Name = "lblOrderTitle";
             lblOrderTitle.Size = new Size(329, 37);
@@ -261,53 +258,11 @@
             lblOrderDescription.TabIndex = 1;
             lblOrderDescription.Text = "Browse the menu, check calories, and place your pick-up order.";
             // 
-            // btnMenuTab
-            // 
-            btnMenuTab.BackColor = Color.OrangeRed;
-            btnMenuTab.Cursor = Cursors.Hand;
-            btnMenuTab.FlatStyle = FlatStyle.Flat;
-            btnMenuTab.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            btnMenuTab.ForeColor = Color.White;
-            btnMenuTab.Location = new Point(511, 13);
-            btnMenuTab.Name = "btnMenuTab";
-            btnMenuTab.Size = new Size(145, 38);
-            btnMenuTab.TabIndex = 2;
-            btnMenuTab.Text = "Menu and Order";
-            btnMenuTab.UseVisualStyleBackColor = false;
-            // 
-            // btnMyOrdersTab
-            // 
-            btnMyOrdersTab.BackColor = Color.OrangeRed;
-            btnMyOrdersTab.Cursor = Cursors.Hand;
-            btnMyOrdersTab.FlatStyle = FlatStyle.Flat;
-            btnMyOrdersTab.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            btnMyOrdersTab.ForeColor = Color.White;
-            btnMyOrdersTab.Location = new Point(662, 13);
-            btnMyOrdersTab.Name = "btnMyOrdersTab";
-            btnMyOrdersTab.Size = new Size(145, 38);
-            btnMyOrdersTab.TabIndex = 3;
-            btnMyOrdersTab.Text = "My Orders";
-            btnMyOrdersTab.UseVisualStyleBackColor = false;
-            // 
-            // btnRewardsTab
-            // 
-            btnRewardsTab.BackColor = Color.OrangeRed;
-            btnRewardsTab.Cursor = Cursors.Hand;
-            btnRewardsTab.FlatStyle = FlatStyle.Flat;
-            btnRewardsTab.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            btnRewardsTab.ForeColor = Color.White;
-            btnRewardsTab.Location = new Point(813, 13);
-            btnRewardsTab.Name = "btnRewardsTab";
-            btnRewardsTab.Size = new Size(145, 38);
-            btnRewardsTab.TabIndex = 4;
-            btnRewardsTab.Text = "Rewards";
-            btnRewardsTab.UseVisualStyleBackColor = false;
-            // 
             // txtSearchMenu
             // 
             txtSearchMenu.BorderStyle = BorderStyle.FixedSingle;
             txtSearchMenu.Cursor = Cursors.IBeam;
-            txtSearchMenu.Location = new Point(24, 106);
+            txtSearchMenu.Location = new Point(24, 86);
             txtSearchMenu.Name = "txtSearchMenu";
             txtSearchMenu.PlaceholderText = "Search menu (e.g., silog, softdrink)...";
             txtSearchMenu.Size = new Size(394, 23);
@@ -320,12 +275,13 @@
             btnAll.FlatStyle = FlatStyle.Flat;
             btnAll.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnAll.ForeColor = Color.DarkSlateGray;
-            btnAll.Location = new Point(24, 135);
+            btnAll.Location = new Point(24, 115);
             btnAll.Name = "btnAll";
             btnAll.Size = new Size(68, 29);
             btnAll.TabIndex = 6;
             btnAll.Text = "All";
             btnAll.UseVisualStyleBackColor = false;
+            btnAll.Click += btnAll_Click;
             // 
             // btnRiceMeals
             // 
@@ -334,12 +290,13 @@
             btnRiceMeals.FlatStyle = FlatStyle.Flat;
             btnRiceMeals.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnRiceMeals.ForeColor = Color.DarkSlateGray;
-            btnRiceMeals.Location = new Point(98, 135);
+            btnRiceMeals.Location = new Point(98, 115);
             btnRiceMeals.Name = "btnRiceMeals";
             btnRiceMeals.Size = new Size(85, 29);
             btnRiceMeals.TabIndex = 7;
             btnRiceMeals.Text = "Rice Meals";
             btnRiceMeals.UseVisualStyleBackColor = false;
+            btnRiceMeals.Click += btnRiceMeals_Click;
             // 
             // btnSnacks
             // 
@@ -348,12 +305,13 @@
             btnSnacks.FlatStyle = FlatStyle.Flat;
             btnSnacks.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnSnacks.ForeColor = Color.DarkSlateGray;
-            btnSnacks.Location = new Point(189, 135);
+            btnSnacks.Location = new Point(189, 115);
             btnSnacks.Name = "btnSnacks";
             btnSnacks.Size = new Size(61, 29);
             btnSnacks.TabIndex = 8;
             btnSnacks.Text = "Snacks";
             btnSnacks.UseVisualStyleBackColor = false;
+            btnSnacks.Click += btnSnacks_Click;
             // 
             // btnBeverages
             // 
@@ -362,12 +320,13 @@
             btnBeverages.FlatStyle = FlatStyle.Flat;
             btnBeverages.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnBeverages.ForeColor = Color.DarkSlateGray;
-            btnBeverages.Location = new Point(256, 135);
+            btnBeverages.Location = new Point(256, 115);
             btnBeverages.Name = "btnBeverages";
             btnBeverages.Size = new Size(87, 29);
             btnBeverages.TabIndex = 9;
             btnBeverages.Text = "Beverages";
             btnBeverages.UseVisualStyleBackColor = false;
+            btnBeverages.Click += btnBeverages_Click;
             // 
             // flpProducts
             // 
@@ -384,7 +343,7 @@
             flpProducts.Controls.Add(flowLayoutPanel13);
             flpProducts.Controls.Add(flowLayoutPanel17);
             flpProducts.Controls.Add(flowLayoutPanel19);
-            flpProducts.Location = new Point(14, 170);
+            flpProducts.Location = new Point(14, 150);
             flpProducts.Name = "flpProducts";
             flpProducts.Size = new Size(575, 528);
             flpProducts.TabIndex = 10;
@@ -426,18 +385,6 @@
             label1.TabIndex = 11;
             label1.Text = "Sisigsilog";
             // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.Brown;
-            label2.ImageAlign = ContentAlignment.TopLeft;
-            label2.Location = new Point(3, 105);
-            label2.Name = "label2";
-            label2.Size = new Size(46, 15);
-            label2.TabIndex = 12;
-            label2.Text = "₱55.00";
-            // 
             // lblCalorie
             // 
             lblCalorie.AutoSize = true;
@@ -450,6 +397,18 @@
             lblCalorie.Size = new Size(49, 15);
             lblCalorie.TabIndex = 13;
             lblCalorie.Text = "370 kcal";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Brown;
+            label2.ImageAlign = ContentAlignment.TopLeft;
+            label2.Location = new Point(3, 105);
+            label2.Name = "label2";
+            label2.Size = new Size(46, 15);
+            label2.TabIndex = 12;
+            label2.Text = "₱55.00";
             // 
             // btnAddSisigsilog
             // 
@@ -491,7 +450,6 @@
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 1;
             pictureBox2.TabStop = false;
-            pictureBox2.Click += pictureBox2_Click;
             // 
             // label3
             // 
@@ -646,7 +604,6 @@
             pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox4.TabIndex = 1;
             pictureBox4.TabStop = false;
-            pictureBox4.Click += pictureBox4_Click;
             // 
             // label9
             // 
@@ -698,239 +655,6 @@
             button3.Text = "+ Add";
             button3.TextAlign = ContentAlignment.BottomRight;
             button3.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel5
-            // 
-            flowLayoutPanel5.BackColor = Color.White;
-            flowLayoutPanel5.BorderStyle = BorderStyle.FixedSingle;
-            flowLayoutPanel5.Controls.Add(pictureBox5);
-            flowLayoutPanel5.Controls.Add(label12);
-            flowLayoutPanel5.Controls.Add(label13);
-            flowLayoutPanel5.Controls.Add(label14);
-            flowLayoutPanel5.Controls.Add(button4);
-            flowLayoutPanel5.Controls.Add(flowLayoutPanel9);
-            flowLayoutPanel5.Location = new Point(290, 155);
-            flowLayoutPanel5.Margin = new Padding(4);
-            flowLayoutPanel5.Name = "flowLayoutPanel5";
-            flowLayoutPanel5.Size = new Size(135, 143);
-            flowLayoutPanel5.TabIndex = 15;
-            // 
-            // pictureBox5
-            // 
-            pictureBox5.BackColor = Color.WhiteSmoke;
-            pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
-            pictureBox5.Location = new Point(3, 3);
-            pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(131, 84);
-            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox5.TabIndex = 1;
-            pictureBox5.TabStop = false;
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.ForeColor = Color.Black;
-            label12.Location = new Point(3, 90);
-            label12.Name = "label12";
-            label12.Size = new Size(51, 15);
-            label12.TabIndex = 11;
-            label12.Text = "Tapsilog";
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.BackColor = Color.LemonChiffon;
-            label13.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label13.ForeColor = Color.Brown;
-            label13.ImageAlign = ContentAlignment.TopLeft;
-            label13.Location = new Point(60, 90);
-            label13.Name = "label13";
-            label13.Size = new Size(49, 15);
-            label13.TabIndex = 13;
-            label13.Text = "320 kcal";
-            // 
-            // label14
-            // 
-            label14.AutoSize = true;
-            label14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label14.ForeColor = Color.Brown;
-            label14.ImageAlign = ContentAlignment.TopLeft;
-            label14.Location = new Point(3, 105);
-            label14.Name = "label14";
-            label14.Size = new Size(46, 15);
-            label14.TabIndex = 12;
-            label14.Text = "₱55.00";
-            // 
-            // button4
-            // 
-            button4.BackColor = Color.White;
-            button4.Cursor = Cursors.Hand;
-            button4.FlatAppearance.BorderSize = 0;
-            button4.FlatStyle = FlatStyle.Flat;
-            button4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button4.Location = new Point(55, 108);
-            button4.Name = "button4";
-            button4.Size = new Size(52, 27);
-            button4.TabIndex = 1;
-            button4.Text = "+ Add";
-            button4.TextAlign = ContentAlignment.BottomRight;
-            button4.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel6
-            // 
-            flowLayoutPanel6.BackColor = Color.White;
-            flowLayoutPanel6.BorderStyle = BorderStyle.FixedSingle;
-            flowLayoutPanel6.Controls.Add(pictureBox6);
-            flowLayoutPanel6.Controls.Add(label15);
-            flowLayoutPanel6.Controls.Add(label16);
-            flowLayoutPanel6.Controls.Add(label17);
-            flowLayoutPanel6.Controls.Add(button5);
-            flowLayoutPanel6.Controls.Add(flowLayoutPanel10);
-            flowLayoutPanel6.Location = new Point(433, 155);
-            flowLayoutPanel6.Margin = new Padding(4);
-            flowLayoutPanel6.Name = "flowLayoutPanel6";
-            flowLayoutPanel6.Size = new Size(135, 143);
-            flowLayoutPanel6.TabIndex = 15;
-            // 
-            // pictureBox6
-            // 
-            pictureBox6.BackColor = Color.WhiteSmoke;
-            pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
-            pictureBox6.Location = new Point(3, 3);
-            pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(131, 84);
-            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox6.TabIndex = 1;
-            pictureBox6.TabStop = false;
-            // 
-            // label15
-            // 
-            label15.AutoSize = true;
-            label15.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label15.ForeColor = Color.Black;
-            label15.Location = new Point(3, 90);
-            label15.Name = "label15";
-            label15.Size = new Size(69, 15);
-            label15.TabIndex = 11;
-            label15.Text = "Siomaisilog";
-            // 
-            // label16
-            // 
-            label16.AutoSize = true;
-            label16.BackColor = Color.LemonChiffon;
-            label16.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label16.ForeColor = Color.Brown;
-            label16.ImageAlign = ContentAlignment.TopLeft;
-            label16.Location = new Point(78, 90);
-            label16.Name = "label16";
-            label16.Size = new Size(49, 15);
-            label16.TabIndex = 13;
-            label16.Text = "320 kcal";
-            // 
-            // label17
-            // 
-            label17.AutoSize = true;
-            label17.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label17.ForeColor = Color.Brown;
-            label17.ImageAlign = ContentAlignment.TopLeft;
-            label17.Location = new Point(3, 105);
-            label17.Name = "label17";
-            label17.Size = new Size(46, 15);
-            label17.TabIndex = 12;
-            label17.Text = "₱55.00";
-            // 
-            // button5
-            // 
-            button5.BackColor = Color.White;
-            button5.Cursor = Cursors.Hand;
-            button5.FlatAppearance.BorderSize = 0;
-            button5.FlatStyle = FlatStyle.Flat;
-            button5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button5.Location = new Point(55, 108);
-            button5.Name = "button5";
-            button5.Size = new Size(52, 27);
-            button5.TabIndex = 1;
-            button5.Text = "+ Add";
-            button5.TextAlign = ContentAlignment.BottomRight;
-            button5.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel7
-            // 
-            flowLayoutPanel7.BackColor = Color.White;
-            flowLayoutPanel7.BorderStyle = BorderStyle.FixedSingle;
-            flowLayoutPanel7.Controls.Add(pictureBox7);
-            flowLayoutPanel7.Controls.Add(label18);
-            flowLayoutPanel7.Controls.Add(label19);
-            flowLayoutPanel7.Controls.Add(label20);
-            flowLayoutPanel7.Controls.Add(button6);
-            flowLayoutPanel7.Location = new Point(4, 306);
-            flowLayoutPanel7.Margin = new Padding(4);
-            flowLayoutPanel7.Name = "flowLayoutPanel7";
-            flowLayoutPanel7.Size = new Size(135, 143);
-            flowLayoutPanel7.TabIndex = 15;
-            // 
-            // pictureBox7
-            // 
-            pictureBox7.BackColor = Color.WhiteSmoke;
-            pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
-            pictureBox7.Location = new Point(3, 3);
-            pictureBox7.Name = "pictureBox7";
-            pictureBox7.Size = new Size(131, 84);
-            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox7.TabIndex = 1;
-            pictureBox7.TabStop = false;
-            // 
-            // label18
-            // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label18.ForeColor = Color.Black;
-            label18.Location = new Point(3, 90);
-            label18.Name = "label18";
-            label18.Size = new Size(57, 15);
-            label18.TabIndex = 11;
-            label18.Text = "Sisigsilog";
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.BackColor = Color.LemonChiffon;
-            label19.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label19.ForeColor = Color.Brown;
-            label19.ImageAlign = ContentAlignment.TopLeft;
-            label19.Location = new Point(66, 90);
-            label19.Name = "label19";
-            label19.Size = new Size(49, 15);
-            label19.TabIndex = 13;
-            label19.Text = "320 kcal";
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label20.ForeColor = Color.Brown;
-            label20.ImageAlign = ContentAlignment.TopLeft;
-            label20.Location = new Point(3, 105);
-            label20.Name = "label20";
-            label20.Size = new Size(46, 15);
-            label20.TabIndex = 12;
-            label20.Text = "₱55.00";
-            // 
-            // button6
-            // 
-            button6.BackColor = Color.White;
-            button6.Cursor = Cursors.Hand;
-            button6.FlatAppearance.BorderSize = 0;
-            button6.FlatStyle = FlatStyle.Flat;
-            button6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button6.Location = new Point(55, 108);
-            button6.Name = "button6";
-            button6.Size = new Size(52, 27);
-            button6.TabIndex = 1;
-            button6.Text = "+ Add";
-            button6.TextAlign = ContentAlignment.BottomRight;
-            button6.UseVisualStyleBackColor = false;
             // 
             // flowLayoutPanel8
             // 
@@ -1008,158 +732,6 @@
             button7.Text = "+ Add";
             button7.TextAlign = ContentAlignment.BottomRight;
             button7.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel9
-            // 
-            flowLayoutPanel9.BackColor = Color.White;
-            flowLayoutPanel9.BorderStyle = BorderStyle.FixedSingle;
-            flowLayoutPanel9.Controls.Add(pictureBox9);
-            flowLayoutPanel9.Controls.Add(label24);
-            flowLayoutPanel9.Controls.Add(label25);
-            flowLayoutPanel9.Controls.Add(label26);
-            flowLayoutPanel9.Controls.Add(button8);
-            flowLayoutPanel9.Location = new Point(4, 142);
-            flowLayoutPanel9.Margin = new Padding(4);
-            flowLayoutPanel9.Name = "flowLayoutPanel9";
-            flowLayoutPanel9.Size = new Size(135, 143);
-            flowLayoutPanel9.TabIndex = 16;
-            // 
-            // pictureBox9
-            // 
-            pictureBox9.BackColor = Color.WhiteSmoke;
-            pictureBox9.Image = (Image)resources.GetObject("pictureBox9.Image");
-            pictureBox9.Location = new Point(3, 3);
-            pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(131, 84);
-            pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox9.TabIndex = 1;
-            pictureBox9.TabStop = false;
-            // 
-            // label24
-            // 
-            label24.AutoSize = true;
-            label24.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label24.ForeColor = Color.Black;
-            label24.Location = new Point(3, 90);
-            label24.Name = "label24";
-            label24.Size = new Size(57, 15);
-            label24.TabIndex = 11;
-            label24.Text = "Sisigsilog";
-            // 
-            // label25
-            // 
-            label25.AutoSize = true;
-            label25.BackColor = Color.LemonChiffon;
-            label25.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label25.ForeColor = Color.Brown;
-            label25.ImageAlign = ContentAlignment.TopLeft;
-            label25.Location = new Point(66, 90);
-            label25.Name = "label25";
-            label25.Size = new Size(49, 15);
-            label25.TabIndex = 13;
-            label25.Text = "320 kcal";
-            // 
-            // label26
-            // 
-            label26.AutoSize = true;
-            label26.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label26.ForeColor = Color.Brown;
-            label26.ImageAlign = ContentAlignment.TopLeft;
-            label26.Location = new Point(3, 105);
-            label26.Name = "label26";
-            label26.Size = new Size(46, 15);
-            label26.TabIndex = 12;
-            label26.Text = "₱55.00";
-            // 
-            // button8
-            // 
-            button8.BackColor = Color.White;
-            button8.Cursor = Cursors.Hand;
-            button8.FlatStyle = FlatStyle.Flat;
-            button8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button8.Location = new Point(55, 108);
-            button8.Name = "button8";
-            button8.Size = new Size(52, 27);
-            button8.TabIndex = 1;
-            button8.Text = "+ Add";
-            button8.TextAlign = ContentAlignment.BottomRight;
-            button8.UseVisualStyleBackColor = false;
-            // 
-            // flowLayoutPanel10
-            // 
-            flowLayoutPanel10.BackColor = Color.White;
-            flowLayoutPanel10.BorderStyle = BorderStyle.FixedSingle;
-            flowLayoutPanel10.Controls.Add(pictureBox10);
-            flowLayoutPanel10.Controls.Add(label27);
-            flowLayoutPanel10.Controls.Add(label28);
-            flowLayoutPanel10.Controls.Add(label29);
-            flowLayoutPanel10.Controls.Add(button9);
-            flowLayoutPanel10.Location = new Point(4, 142);
-            flowLayoutPanel10.Margin = new Padding(4);
-            flowLayoutPanel10.Name = "flowLayoutPanel10";
-            flowLayoutPanel10.Size = new Size(135, 143);
-            flowLayoutPanel10.TabIndex = 16;
-            // 
-            // pictureBox10
-            // 
-            pictureBox10.BackColor = Color.WhiteSmoke;
-            pictureBox10.Image = (Image)resources.GetObject("pictureBox10.Image");
-            pictureBox10.Location = new Point(3, 3);
-            pictureBox10.Name = "pictureBox10";
-            pictureBox10.Size = new Size(131, 84);
-            pictureBox10.SizeMode = PictureBoxSizeMode.Zoom;
-            pictureBox10.TabIndex = 1;
-            pictureBox10.TabStop = false;
-            // 
-            // label27
-            // 
-            label27.AutoSize = true;
-            label27.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label27.ForeColor = Color.Black;
-            label27.Location = new Point(3, 90);
-            label27.Name = "label27";
-            label27.Size = new Size(57, 15);
-            label27.TabIndex = 11;
-            label27.Text = "Sisigsilog";
-            // 
-            // label28
-            // 
-            label28.AutoSize = true;
-            label28.BackColor = Color.LemonChiffon;
-            label28.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label28.ForeColor = Color.Brown;
-            label28.ImageAlign = ContentAlignment.TopLeft;
-            label28.Location = new Point(66, 90);
-            label28.Name = "label28";
-            label28.Size = new Size(49, 15);
-            label28.TabIndex = 13;
-            label28.Text = "320 kcal";
-            // 
-            // label29
-            // 
-            label29.AutoSize = true;
-            label29.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label29.ForeColor = Color.Brown;
-            label29.ImageAlign = ContentAlignment.TopLeft;
-            label29.Location = new Point(3, 105);
-            label29.Name = "label29";
-            label29.Size = new Size(46, 15);
-            label29.TabIndex = 12;
-            label29.Text = "₱55.00";
-            // 
-            // button9
-            // 
-            button9.BackColor = Color.White;
-            button9.Cursor = Cursors.Hand;
-            button9.FlatStyle = FlatStyle.Flat;
-            button9.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button9.Location = new Point(55, 108);
-            button9.Name = "button9";
-            button9.Size = new Size(52, 27);
-            button9.TabIndex = 1;
-            button9.Text = "+ Add";
-            button9.TextAlign = ContentAlignment.BottomRight;
-            button9.UseVisualStyleBackColor = false;
             // 
             // flowLayoutPanel11
             // 
@@ -1314,6 +886,391 @@
             button11.Text = "+ Add";
             button11.TextAlign = ContentAlignment.BottomRight;
             button11.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel5
+            // 
+            flowLayoutPanel5.BackColor = Color.White;
+            flowLayoutPanel5.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel5.Controls.Add(pictureBox5);
+            flowLayoutPanel5.Controls.Add(label12);
+            flowLayoutPanel5.Controls.Add(label13);
+            flowLayoutPanel5.Controls.Add(label14);
+            flowLayoutPanel5.Controls.Add(button4);
+            flowLayoutPanel5.Controls.Add(flowLayoutPanel9);
+            flowLayoutPanel5.Location = new Point(290, 155);
+            flowLayoutPanel5.Margin = new Padding(4);
+            flowLayoutPanel5.Name = "flowLayoutPanel5";
+            flowLayoutPanel5.Size = new Size(135, 143);
+            flowLayoutPanel5.TabIndex = 15;
+            // 
+            // pictureBox5
+            // 
+            pictureBox5.BackColor = Color.WhiteSmoke;
+            pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
+            pictureBox5.Location = new Point(3, 3);
+            pictureBox5.Name = "pictureBox5";
+            pictureBox5.Size = new Size(131, 84);
+            pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox5.TabIndex = 1;
+            pictureBox5.TabStop = false;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label12.ForeColor = Color.Black;
+            label12.Location = new Point(3, 90);
+            label12.Name = "label12";
+            label12.Size = new Size(51, 15);
+            label12.TabIndex = 11;
+            label12.Text = "Tapsilog";
+            // 
+            // label13
+            // 
+            label13.AutoSize = true;
+            label13.BackColor = Color.LemonChiffon;
+            label13.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label13.ForeColor = Color.Brown;
+            label13.ImageAlign = ContentAlignment.TopLeft;
+            label13.Location = new Point(60, 90);
+            label13.Name = "label13";
+            label13.Size = new Size(49, 15);
+            label13.TabIndex = 13;
+            label13.Text = "320 kcal";
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label14.ForeColor = Color.Brown;
+            label14.ImageAlign = ContentAlignment.TopLeft;
+            label14.Location = new Point(3, 105);
+            label14.Name = "label14";
+            label14.Size = new Size(46, 15);
+            label14.TabIndex = 12;
+            label14.Text = "₱55.00";
+            // 
+            // button4
+            // 
+            button4.BackColor = Color.White;
+            button4.Cursor = Cursors.Hand;
+            button4.FlatAppearance.BorderSize = 0;
+            button4.FlatStyle = FlatStyle.Flat;
+            button4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button4.Location = new Point(55, 108);
+            button4.Name = "button4";
+            button4.Size = new Size(52, 27);
+            button4.TabIndex = 1;
+            button4.Text = "+ Add";
+            button4.TextAlign = ContentAlignment.BottomRight;
+            button4.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel9
+            // 
+            flowLayoutPanel9.BackColor = Color.White;
+            flowLayoutPanel9.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel9.Controls.Add(pictureBox9);
+            flowLayoutPanel9.Controls.Add(label24);
+            flowLayoutPanel9.Controls.Add(label25);
+            flowLayoutPanel9.Controls.Add(label26);
+            flowLayoutPanel9.Controls.Add(button8);
+            flowLayoutPanel9.Location = new Point(4, 142);
+            flowLayoutPanel9.Margin = new Padding(4);
+            flowLayoutPanel9.Name = "flowLayoutPanel9";
+            flowLayoutPanel9.Size = new Size(135, 143);
+            flowLayoutPanel9.TabIndex = 16;
+            // 
+            // pictureBox9
+            // 
+            pictureBox9.BackColor = Color.WhiteSmoke;
+            pictureBox9.Image = (Image)resources.GetObject("pictureBox9.Image");
+            pictureBox9.Location = new Point(3, 3);
+            pictureBox9.Name = "pictureBox9";
+            pictureBox9.Size = new Size(131, 84);
+            pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox9.TabIndex = 1;
+            pictureBox9.TabStop = false;
+            // 
+            // label24
+            // 
+            label24.AutoSize = true;
+            label24.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label24.ForeColor = Color.Black;
+            label24.Location = new Point(3, 90);
+            label24.Name = "label24";
+            label24.Size = new Size(57, 15);
+            label24.TabIndex = 11;
+            label24.Text = "Sisigsilog";
+            // 
+            // label25
+            // 
+            label25.AutoSize = true;
+            label25.BackColor = Color.LemonChiffon;
+            label25.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label25.ForeColor = Color.Brown;
+            label25.ImageAlign = ContentAlignment.TopLeft;
+            label25.Location = new Point(66, 90);
+            label25.Name = "label25";
+            label25.Size = new Size(49, 15);
+            label25.TabIndex = 13;
+            label25.Text = "320 kcal";
+            // 
+            // label26
+            // 
+            label26.AutoSize = true;
+            label26.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label26.ForeColor = Color.Brown;
+            label26.ImageAlign = ContentAlignment.TopLeft;
+            label26.Location = new Point(3, 105);
+            label26.Name = "label26";
+            label26.Size = new Size(46, 15);
+            label26.TabIndex = 12;
+            label26.Text = "₱55.00";
+            // 
+            // button8
+            // 
+            button8.BackColor = Color.White;
+            button8.Cursor = Cursors.Hand;
+            button8.FlatStyle = FlatStyle.Flat;
+            button8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button8.Location = new Point(55, 108);
+            button8.Name = "button8";
+            button8.Size = new Size(52, 27);
+            button8.TabIndex = 1;
+            button8.Text = "+ Add";
+            button8.TextAlign = ContentAlignment.BottomRight;
+            button8.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel6
+            // 
+            flowLayoutPanel6.BackColor = Color.White;
+            flowLayoutPanel6.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel6.Controls.Add(pictureBox6);
+            flowLayoutPanel6.Controls.Add(label15);
+            flowLayoutPanel6.Controls.Add(label16);
+            flowLayoutPanel6.Controls.Add(label17);
+            flowLayoutPanel6.Controls.Add(button5);
+            flowLayoutPanel6.Controls.Add(flowLayoutPanel10);
+            flowLayoutPanel6.Location = new Point(433, 155);
+            flowLayoutPanel6.Margin = new Padding(4);
+            flowLayoutPanel6.Name = "flowLayoutPanel6";
+            flowLayoutPanel6.Size = new Size(135, 143);
+            flowLayoutPanel6.TabIndex = 15;
+            // 
+            // pictureBox6
+            // 
+            pictureBox6.BackColor = Color.WhiteSmoke;
+            pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
+            pictureBox6.Location = new Point(3, 3);
+            pictureBox6.Name = "pictureBox6";
+            pictureBox6.Size = new Size(131, 84);
+            pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox6.TabIndex = 1;
+            pictureBox6.TabStop = false;
+            // 
+            // label15
+            // 
+            label15.AutoSize = true;
+            label15.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label15.ForeColor = Color.Black;
+            label15.Location = new Point(3, 90);
+            label15.Name = "label15";
+            label15.Size = new Size(69, 15);
+            label15.TabIndex = 11;
+            label15.Text = "Siomaisilog";
+            // 
+            // label16
+            // 
+            label16.AutoSize = true;
+            label16.BackColor = Color.LemonChiffon;
+            label16.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label16.ForeColor = Color.Brown;
+            label16.ImageAlign = ContentAlignment.TopLeft;
+            label16.Location = new Point(78, 90);
+            label16.Name = "label16";
+            label16.Size = new Size(49, 15);
+            label16.TabIndex = 13;
+            label16.Text = "320 kcal";
+            // 
+            // label17
+            // 
+            label17.AutoSize = true;
+            label17.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label17.ForeColor = Color.Brown;
+            label17.ImageAlign = ContentAlignment.TopLeft;
+            label17.Location = new Point(3, 105);
+            label17.Name = "label17";
+            label17.Size = new Size(46, 15);
+            label17.TabIndex = 12;
+            label17.Text = "₱55.00";
+            // 
+            // button5
+            // 
+            button5.BackColor = Color.White;
+            button5.Cursor = Cursors.Hand;
+            button5.FlatAppearance.BorderSize = 0;
+            button5.FlatStyle = FlatStyle.Flat;
+            button5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button5.Location = new Point(55, 108);
+            button5.Name = "button5";
+            button5.Size = new Size(52, 27);
+            button5.TabIndex = 1;
+            button5.Text = "+ Add";
+            button5.TextAlign = ContentAlignment.BottomRight;
+            button5.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel10
+            // 
+            flowLayoutPanel10.BackColor = Color.White;
+            flowLayoutPanel10.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel10.Controls.Add(pictureBox10);
+            flowLayoutPanel10.Controls.Add(label27);
+            flowLayoutPanel10.Controls.Add(label28);
+            flowLayoutPanel10.Controls.Add(label29);
+            flowLayoutPanel10.Controls.Add(button9);
+            flowLayoutPanel10.Location = new Point(4, 142);
+            flowLayoutPanel10.Margin = new Padding(4);
+            flowLayoutPanel10.Name = "flowLayoutPanel10";
+            flowLayoutPanel10.Size = new Size(135, 143);
+            flowLayoutPanel10.TabIndex = 16;
+            // 
+            // pictureBox10
+            // 
+            pictureBox10.BackColor = Color.WhiteSmoke;
+            pictureBox10.Image = (Image)resources.GetObject("pictureBox10.Image");
+            pictureBox10.Location = new Point(3, 3);
+            pictureBox10.Name = "pictureBox10";
+            pictureBox10.Size = new Size(131, 84);
+            pictureBox10.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox10.TabIndex = 1;
+            pictureBox10.TabStop = false;
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label27.ForeColor = Color.Black;
+            label27.Location = new Point(3, 90);
+            label27.Name = "label27";
+            label27.Size = new Size(57, 15);
+            label27.TabIndex = 11;
+            label27.Text = "Sisigsilog";
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.BackColor = Color.LemonChiffon;
+            label28.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label28.ForeColor = Color.Brown;
+            label28.ImageAlign = ContentAlignment.TopLeft;
+            label28.Location = new Point(66, 90);
+            label28.Name = "label28";
+            label28.Size = new Size(49, 15);
+            label28.TabIndex = 13;
+            label28.Text = "320 kcal";
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label29.ForeColor = Color.Brown;
+            label29.ImageAlign = ContentAlignment.TopLeft;
+            label29.Location = new Point(3, 105);
+            label29.Name = "label29";
+            label29.Size = new Size(46, 15);
+            label29.TabIndex = 12;
+            label29.Text = "₱55.00";
+            // 
+            // button9
+            // 
+            button9.BackColor = Color.White;
+            button9.Cursor = Cursors.Hand;
+            button9.FlatStyle = FlatStyle.Flat;
+            button9.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button9.Location = new Point(55, 108);
+            button9.Name = "button9";
+            button9.Size = new Size(52, 27);
+            button9.TabIndex = 1;
+            button9.Text = "+ Add";
+            button9.TextAlign = ContentAlignment.BottomRight;
+            button9.UseVisualStyleBackColor = false;
+            // 
+            // flowLayoutPanel7
+            // 
+            flowLayoutPanel7.BackColor = Color.White;
+            flowLayoutPanel7.BorderStyle = BorderStyle.FixedSingle;
+            flowLayoutPanel7.Controls.Add(pictureBox7);
+            flowLayoutPanel7.Controls.Add(label18);
+            flowLayoutPanel7.Controls.Add(label19);
+            flowLayoutPanel7.Controls.Add(label20);
+            flowLayoutPanel7.Controls.Add(button6);
+            flowLayoutPanel7.Location = new Point(4, 306);
+            flowLayoutPanel7.Margin = new Padding(4);
+            flowLayoutPanel7.Name = "flowLayoutPanel7";
+            flowLayoutPanel7.Size = new Size(135, 143);
+            flowLayoutPanel7.TabIndex = 15;
+            // 
+            // pictureBox7
+            // 
+            pictureBox7.BackColor = Color.WhiteSmoke;
+            pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
+            pictureBox7.Location = new Point(3, 3);
+            pictureBox7.Name = "pictureBox7";
+            pictureBox7.Size = new Size(131, 84);
+            pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox7.TabIndex = 1;
+            pictureBox7.TabStop = false;
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label18.ForeColor = Color.Black;
+            label18.Location = new Point(3, 90);
+            label18.Name = "label18";
+            label18.Size = new Size(57, 15);
+            label18.TabIndex = 11;
+            label18.Text = "Sisigsilog";
+            // 
+            // label19
+            // 
+            label19.AutoSize = true;
+            label19.BackColor = Color.LemonChiffon;
+            label19.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label19.ForeColor = Color.Brown;
+            label19.ImageAlign = ContentAlignment.TopLeft;
+            label19.Location = new Point(66, 90);
+            label19.Name = "label19";
+            label19.Size = new Size(49, 15);
+            label19.TabIndex = 13;
+            label19.Text = "320 kcal";
+            // 
+            // label20
+            // 
+            label20.AutoSize = true;
+            label20.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label20.ForeColor = Color.Brown;
+            label20.ImageAlign = ContentAlignment.TopLeft;
+            label20.Location = new Point(3, 105);
+            label20.Name = "label20";
+            label20.Size = new Size(46, 15);
+            label20.TabIndex = 12;
+            label20.Text = "₱55.00";
+            // 
+            // button6
+            // 
+            button6.BackColor = Color.White;
+            button6.Cursor = Cursors.Hand;
+            button6.FlatAppearance.BorderSize = 0;
+            button6.FlatStyle = FlatStyle.Flat;
+            button6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button6.Location = new Point(55, 108);
+            button6.Name = "button6";
+            button6.Size = new Size(52, 27);
+            button6.TabIndex = 1;
+            button6.Text = "+ Add";
+            button6.TextAlign = ContentAlignment.BottomRight;
+            button6.UseVisualStyleBackColor = false;
             // 
             // flowLayoutPanel13
             // 
@@ -1948,21 +1905,261 @@
             pnlOrderSummary.Controls.Add(lblItemsTotal);
             pnlOrderSummary.Controls.Add(dgvOrderItems);
             pnlOrderSummary.Controls.Add(label60);
-            pnlOrderSummary.Location = new Point(595, 106);
+            pnlOrderSummary.Location = new Point(595, 86);
             pnlOrderSummary.Name = "pnlOrderSummary";
             pnlOrderSummary.Size = new Size(453, 592);
             pnlOrderSummary.TabIndex = 11;
             // 
-            // label60
+            // btnPlaceOrder
             // 
-            label60.AutoSize = true;
-            label60.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label60.ForeColor = Color.Black;
-            label60.Location = new Point(20, 20);
-            label60.Name = "label60";
-            label60.Size = new Size(162, 28);
-            label60.TabIndex = 12;
-            label60.Text = "Order Summary";
+            btnPlaceOrder.BackColor = Color.White;
+            btnPlaceOrder.Cursor = Cursors.Hand;
+            btnPlaceOrder.FlatAppearance.BorderColor = Color.LightGray;
+            btnPlaceOrder.FlatAppearance.BorderSize = 0;
+            btnPlaceOrder.FlatStyle = FlatStyle.Flat;
+            btnPlaceOrder.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnPlaceOrder.ForeColor = Color.DarkSlateGray;
+            btnPlaceOrder.Location = new Point(206, 487);
+            btnPlaceOrder.Name = "btnPlaceOrder";
+            btnPlaceOrder.Size = new Size(223, 29);
+            btnPlaceOrder.TabIndex = 24;
+            btnPlaceOrder.Text = "Place Order (Pick-Up)";
+            btnPlaceOrder.UseVisualStyleBackColor = false;
+            btnPlaceOrder.Click += btnPlaceOrder_Click;
+            // 
+            // btnClearOrder
+            // 
+            btnClearOrder.BackColor = Color.White;
+            btnClearOrder.Cursor = Cursors.Hand;
+            btnClearOrder.FlatAppearance.BorderColor = Color.LightGray;
+            btnClearOrder.FlatAppearance.BorderSize = 0;
+            btnClearOrder.FlatStyle = FlatStyle.Flat;
+            btnClearOrder.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnClearOrder.ForeColor = Color.DarkSlateGray;
+            btnClearOrder.Location = new Point(20, 488);
+            btnClearOrder.Name = "btnClearOrder";
+            btnClearOrder.Size = new Size(180, 29);
+            btnClearOrder.TabIndex = 23;
+            btnClearOrder.Text = "Clear Order";
+            btnClearOrder.UseVisualStyleBackColor = false;
+            btnClearOrder.Click += btnClearOrder_Click;
+            // 
+            // pnlPickupDetails
+            // 
+            pnlPickupDetails.Controls.Add(lblByPickUp);
+            pnlPickupDetails.Controls.Add(lblPickUpTime);
+            pnlPickupDetails.Controls.Add(lblPickUp);
+            pnlPickupDetails.Location = new Point(20, 440);
+            pnlPickupDetails.Name = "pnlPickupDetails";
+            pnlPickupDetails.Size = new Size(409, 42);
+            pnlPickupDetails.TabIndex = 22;
+            // 
+            // lblByPickUp
+            // 
+            lblByPickUp.AutoSize = true;
+            lblByPickUp.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblByPickUp.ForeColor = Color.Black;
+            lblByPickUp.Location = new Point(213, 12);
+            lblByPickUp.Name = "lblByPickUp";
+            lblByPickUp.Size = new Size(67, 15);
+            lblByPickUp.TabIndex = 30;
+            lblByPickUp.Text = "By Pick-Up";
+            // 
+            // lblPickUpTime
+            // 
+            lblPickUpTime.AutoSize = true;
+            lblPickUpTime.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPickUpTime.ForeColor = Color.Black;
+            lblPickUpTime.Location = new Point(136, 12);
+            lblPickUpTime.Name = "lblPickUpTime";
+            lblPickUpTime.Size = new Size(35, 15);
+            lblPickUpTime.TabIndex = 29;
+            lblPickUpTime.Text = "Time";
+            // 
+            // lblPickUp
+            // 
+            lblPickUp.AutoSize = true;
+            lblPickUp.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPickUp.ForeColor = Color.Black;
+            lblPickUp.Location = new Point(8, 12);
+            lblPickUp.Name = "lblPickUp";
+            lblPickUp.Size = new Size(94, 15);
+            lblPickUp.TabIndex = 28;
+            lblPickUp.Text = "Pick-Up Details:";
+            // 
+            // pnlRewards
+            // 
+            pnlRewards.BorderStyle = BorderStyle.FixedSingle;
+            pnlRewards.Controls.Add(btnRedeemReward);
+            pnlRewards.Controls.Add(lblPoints);
+            pnlRewards.Controls.Add(lblMyPoints);
+            pnlRewards.Controls.Add(lblRewardsTitle);
+            pnlRewards.Location = new Point(20, 369);
+            pnlRewards.Name = "pnlRewards";
+            pnlRewards.Size = new Size(409, 65);
+            pnlRewards.TabIndex = 21;
+            // 
+            // btnRedeemReward
+            // 
+            btnRedeemReward.BackColor = Color.OrangeRed;
+            btnRedeemReward.Cursor = Cursors.Hand;
+            btnRedeemReward.FlatStyle = FlatStyle.Flat;
+            btnRedeemReward.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRedeemReward.ForeColor = Color.White;
+            btnRedeemReward.Location = new Point(254, 25);
+            btnRedeemReward.Name = "btnRedeemReward";
+            btnRedeemReward.Size = new Size(137, 33);
+            btnRedeemReward.TabIndex = 27;
+            btnRedeemReward.Text = "Redeem Reward";
+            btnRedeemReward.UseVisualStyleBackColor = false;
+            btnRedeemReward.Click += btnRedeemReward_Click;
+            // 
+            // lblPoints
+            // 
+            lblPoints.AutoSize = true;
+            lblPoints.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPoints.ForeColor = Color.OrangeRed;
+            lblPoints.Location = new Point(83, 33);
+            lblPoints.Name = "lblPoints";
+            lblPoints.Size = new Size(12, 17);
+            lblPoints.TabIndex = 26;
+            lblPoints.Text = ".";
+            // 
+            // lblMyPoints
+            // 
+            lblMyPoints.AutoSize = true;
+            lblMyPoints.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblMyPoints.ForeColor = Color.OrangeRed;
+            lblMyPoints.Location = new Point(7, 33);
+            lblMyPoints.Name = "lblMyPoints";
+            lblMyPoints.Size = new Size(74, 17);
+            lblMyPoints.TabIndex = 25;
+            lblMyPoints.Text = "My Points:";
+            // 
+            // lblRewardsTitle
+            // 
+            lblRewardsTitle.AutoSize = true;
+            lblRewardsTitle.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblRewardsTitle.ForeColor = Color.DarkSlateGray;
+            lblRewardsTitle.Location = new Point(32, 3);
+            lblRewardsTitle.Name = "lblRewardsTitle";
+            lblRewardsTitle.Size = new Size(147, 20);
+            lblRewardsTitle.TabIndex = 24;
+            lblRewardsTitle.Text = "Rewards and Points";
+            // 
+            // pnlCalorieCounter
+            // 
+            pnlCalorieCounter.BackColor = Color.Honeydew;
+            pnlCalorieCounter.BorderStyle = BorderStyle.FixedSingle;
+            pnlCalorieCounter.Controls.Add(prgCalories);
+            pnlCalorieCounter.Controls.Add(lblCalorieCount);
+            pnlCalorieCounter.Controls.Add(lblCalorieProgress);
+            pnlCalorieCounter.Controls.Add(label61);
+            pnlCalorieCounter.Location = new Point(20, 279);
+            pnlCalorieCounter.Name = "pnlCalorieCounter";
+            pnlCalorieCounter.Size = new Size(409, 82);
+            pnlCalorieCounter.TabIndex = 20;
+            // 
+            // prgCalories
+            // 
+            prgCalories.Location = new Point(7, 51);
+            prgCalories.Maximum = 2000;
+            prgCalories.Name = "prgCalories";
+            prgCalories.Size = new Size(384, 23);
+            prgCalories.Style = ProgressBarStyle.Continuous;
+            prgCalories.TabIndex = 23;
+            // 
+            // lblCalorieCount
+            // 
+            lblCalorieCount.AutoSize = true;
+            lblCalorieCount.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCalorieCount.Location = new Point(83, 27);
+            lblCalorieCount.Name = "lblCalorieCount";
+            lblCalorieCount.Size = new Size(11, 17);
+            lblCalorieCount.TabIndex = 22;
+            lblCalorieCount.Text = ".";
+            // 
+            // lblCalorieProgress
+            // 
+            lblCalorieProgress.AutoSize = true;
+            lblCalorieProgress.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCalorieProgress.Location = new Point(7, 27);
+            lblCalorieProgress.Name = "lblCalorieProgress";
+            lblCalorieProgress.Size = new Size(70, 17);
+            lblCalorieProgress.TabIndex = 21;
+            lblCalorieProgress.Text = "Your Meal:";
+            // 
+            // label61
+            // 
+            label61.AutoSize = true;
+            label61.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label61.ForeColor = Color.DarkSlateGray;
+            label61.Location = new Point(32, 5);
+            label61.Name = "label61";
+            label61.Size = new Size(129, 21);
+            label61.TabIndex = 21;
+            label61.Text = "Calorie Counter";
+            // 
+            // lblTotalCalories
+            // 
+            lblTotalCalories.AutoSize = true;
+            lblTotalCalories.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalCalories.Location = new Point(143, 252);
+            lblTotalCalories.Name = "lblTotalCalories";
+            lblTotalCalories.Size = new Size(14, 21);
+            lblTotalCalories.TabIndex = 19;
+            lblTotalCalories.Text = ".";
+            // 
+            // lblCalories
+            // 
+            lblCalories.AutoSize = true;
+            lblCalories.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblCalories.ForeColor = Color.DarkSlateGray;
+            lblCalories.Location = new Point(20, 252);
+            lblCalories.Name = "lblCalories";
+            lblCalories.Size = new Size(117, 21);
+            lblCalories.TabIndex = 18;
+            lblCalories.Text = "Total Calories:";
+            // 
+            // lblSubtotal
+            // 
+            lblSubtotal.AutoSize = true;
+            lblSubtotal.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblSubtotal.Location = new Point(85, 223);
+            lblSubtotal.Name = "lblSubtotal";
+            lblSubtotal.Size = new Size(11, 17);
+            lblSubtotal.TabIndex = 17;
+            lblSubtotal.Text = ".";
+            // 
+            // label62
+            // 
+            label62.AutoSize = true;
+            label62.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label62.Location = new Point(20, 223);
+            label62.Name = "label62";
+            label62.Size = new Size(59, 17);
+            label62.TabIndex = 16;
+            label62.Text = "Subtotal:";
+            // 
+            // lblTotalItems
+            // 
+            lblTotalItems.AutoSize = true;
+            lblTotalItems.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblTotalItems.Location = new Point(104, 206);
+            lblTotalItems.Name = "lblTotalItems";
+            lblTotalItems.Size = new Size(11, 17);
+            lblTotalItems.TabIndex = 15;
+            lblTotalItems.Text = ".";
+            // 
+            // lblItemsTotal
+            // 
+            lblItemsTotal.AutoSize = true;
+            lblItemsTotal.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblItemsTotal.Location = new Point(20, 206);
+            lblItemsTotal.Name = "lblItemsTotal";
+            lblItemsTotal.Size = new Size(78, 17);
+            lblItemsTotal.TabIndex = 14;
+            lblItemsTotal.Text = "Total Items: ";
             // 
             // dgvOrderItems
             // 
@@ -2005,269 +2202,38 @@
             colCalories.Name = "colCalories";
             colCalories.ReadOnly = true;
             // 
-            // lblItemsTotal
+            // label60
             // 
-            lblItemsTotal.AutoSize = true;
-            lblItemsTotal.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblItemsTotal.Location = new Point(20, 206);
-            lblItemsTotal.Name = "lblItemsTotal";
-            lblItemsTotal.Size = new Size(78, 17);
-            lblItemsTotal.TabIndex = 14;
-            lblItemsTotal.Text = "Total Items: ";
+            label60.AutoSize = true;
+            label60.Font = new Font("Segoe UI", 15F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label60.ForeColor = Color.DarkSlateGray;
+            label60.Location = new Point(20, 20);
+            label60.Name = "label60";
+            label60.Size = new Size(162, 28);
+            label60.TabIndex = 12;
+            label60.Text = "Order Summary";
             // 
-            // lblTotalItems
+            // timePickUp
             // 
-            lblTotalItems.AutoSize = true;
-            lblTotalItems.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblTotalItems.Location = new Point(104, 206);
-            lblTotalItems.Name = "lblTotalItems";
-            lblTotalItems.Size = new Size(11, 17);
-            lblTotalItems.TabIndex = 15;
-            lblTotalItems.Text = ".";
-            // 
-            // lblSubtotal
-            // 
-            lblSubtotal.AutoSize = true;
-            lblSubtotal.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblSubtotal.Location = new Point(85, 223);
-            lblSubtotal.Name = "lblSubtotal";
-            lblSubtotal.Size = new Size(11, 17);
-            lblSubtotal.TabIndex = 17;
-            lblSubtotal.Text = ".";
-            // 
-            // label62
-            // 
-            label62.AutoSize = true;
-            label62.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label62.Location = new Point(20, 223);
-            label62.Name = "label62";
-            label62.Size = new Size(59, 17);
-            label62.TabIndex = 16;
-            label62.Text = "Subtotal:";
-            // 
-            // lblCalories
-            // 
-            lblCalories.AutoSize = true;
-            lblCalories.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCalories.Location = new Point(20, 252);
-            lblCalories.Name = "lblCalories";
-            lblCalories.Size = new Size(117, 21);
-            lblCalories.TabIndex = 18;
-            lblCalories.Text = "Total Calories:";
-            // 
-            // lblTotalCalories
-            // 
-            lblTotalCalories.AutoSize = true;
-            lblTotalCalories.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblTotalCalories.Location = new Point(143, 252);
-            lblTotalCalories.Name = "lblTotalCalories";
-            lblTotalCalories.Size = new Size(14, 21);
-            lblTotalCalories.TabIndex = 19;
-            lblTotalCalories.Text = ".";
-            // 
-            // pnlCalorieCounter
-            // 
-            pnlCalorieCounter.BackColor = Color.Honeydew;
-            pnlCalorieCounter.BorderStyle = BorderStyle.FixedSingle;
-            pnlCalorieCounter.Controls.Add(prgCalories);
-            pnlCalorieCounter.Controls.Add(lblCalorieCount);
-            pnlCalorieCounter.Controls.Add(lblCalorieProgress);
-            pnlCalorieCounter.Controls.Add(label61);
-            pnlCalorieCounter.Location = new Point(20, 279);
-            pnlCalorieCounter.Name = "pnlCalorieCounter";
-            pnlCalorieCounter.Size = new Size(409, 82);
-            pnlCalorieCounter.TabIndex = 20;
-            // 
-            // label61
-            // 
-            label61.AutoSize = true;
-            label61.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label61.Location = new Point(32, 5);
-            label61.Name = "label61";
-            label61.Size = new Size(129, 21);
-            label61.TabIndex = 21;
-            label61.Text = "Calorie Counter";
-            // 
-            // lblCalorieProgress
-            // 
-            lblCalorieProgress.AutoSize = true;
-            lblCalorieProgress.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCalorieProgress.Location = new Point(7, 27);
-            lblCalorieProgress.Name = "lblCalorieProgress";
-            lblCalorieProgress.Size = new Size(70, 17);
-            lblCalorieProgress.TabIndex = 21;
-            lblCalorieProgress.Text = "Your Meal:";
-            // 
-            // lblCalorieCount
-            // 
-            lblCalorieCount.AutoSize = true;
-            lblCalorieCount.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lblCalorieCount.Location = new Point(83, 27);
-            lblCalorieCount.Name = "lblCalorieCount";
-            lblCalorieCount.Size = new Size(11, 17);
-            lblCalorieCount.TabIndex = 22;
-            lblCalorieCount.Text = ".";
-            // 
-            // prgCalories
-            // 
-            prgCalories.Location = new Point(7, 51);
-            prgCalories.Maximum = 2000;
-            prgCalories.Name = "prgCalories";
-            prgCalories.Size = new Size(384, 23);
-            prgCalories.Style = ProgressBarStyle.Continuous;
-            prgCalories.TabIndex = 23;
-            // 
-            // pnlRewards
-            // 
-            pnlRewards.BorderStyle = BorderStyle.FixedSingle;
-            pnlRewards.Controls.Add(btnRedeemReward);
-            pnlRewards.Controls.Add(lblPoints);
-            pnlRewards.Controls.Add(lblMyPoints);
-            pnlRewards.Controls.Add(lblRewardsTitle);
-            pnlRewards.Location = new Point(20, 369);
-            pnlRewards.Name = "pnlRewards";
-            pnlRewards.Size = new Size(409, 65);
-            pnlRewards.TabIndex = 21;
-            // 
-            // lblRewardsTitle
-            // 
-            lblRewardsTitle.AutoSize = true;
-            lblRewardsTitle.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblRewardsTitle.Location = new Point(32, 3);
-            lblRewardsTitle.Name = "lblRewardsTitle";
-            lblRewardsTitle.Size = new Size(147, 20);
-            lblRewardsTitle.TabIndex = 24;
-            lblRewardsTitle.Text = "Rewards and Points";
-            // 
-            // lblMyPoints
-            // 
-            lblMyPoints.AutoSize = true;
-            lblMyPoints.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblMyPoints.ForeColor = Color.OrangeRed;
-            lblMyPoints.Location = new Point(7, 33);
-            lblMyPoints.Name = "lblMyPoints";
-            lblMyPoints.Size = new Size(74, 17);
-            lblMyPoints.TabIndex = 25;
-            lblMyPoints.Text = "My Points:";
-            // 
-            // lblPoints
-            // 
-            lblPoints.AutoSize = true;
-            lblPoints.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPoints.ForeColor = Color.OrangeRed;
-            lblPoints.Location = new Point(83, 33);
-            lblPoints.Name = "lblPoints";
-            lblPoints.Size = new Size(12, 17);
-            lblPoints.TabIndex = 26;
-            lblPoints.Text = ".";
-            // 
-            // btnRedeemReward
-            // 
-            btnRedeemReward.BackColor = Color.OrangeRed;
-            btnRedeemReward.Cursor = Cursors.Hand;
-            btnRedeemReward.FlatStyle = FlatStyle.Flat;
-            btnRedeemReward.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRedeemReward.ForeColor = Color.White;
-            btnRedeemReward.Location = new Point(254, 25);
-            btnRedeemReward.Name = "btnRedeemReward";
-            btnRedeemReward.Size = new Size(137, 33);
-            btnRedeemReward.TabIndex = 27;
-            btnRedeemReward.Text = "Redeem Reward";
-            btnRedeemReward.UseVisualStyleBackColor = false;
-            // 
-            // dateTimePicker1
-            // 
-            dateTimePicker1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dateTimePicker1.Format = DateTimePickerFormat.Time;
-            dateTimePicker1.Location = new Point(482, 139);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.ShowUpDown = true;
-            dateTimePicker1.Size = new Size(105, 25);
-            dateTimePicker1.TabIndex = 22;
+            timePickUp.CalendarForeColor = Color.DarkSlateGray;
+            timePickUp.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            timePickUp.Format = DateTimePickerFormat.Time;
+            timePickUp.Location = new Point(482, 119);
+            timePickUp.Name = "timePickUp";
+            timePickUp.ShowUpDown = true;
+            timePickUp.Size = new Size(105, 25);
+            timePickUp.TabIndex = 22;
+            timePickUp.Value = new DateTime(2026, 12, 2, 0, 0, 0, 0);
             // 
             // label63
             // 
             label63.AutoSize = true;
             label63.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label63.Location = new Point(418, 145);
+            label63.Location = new Point(418, 125);
             label63.Name = "label63";
             label63.Size = new Size(58, 17);
             label63.TabIndex = 22;
             label63.Text = "Pick-Up:";
-            // 
-            // pnlPickupDetails
-            // 
-            pnlPickupDetails.Controls.Add(lblByPickUp);
-            pnlPickupDetails.Controls.Add(lblPickUpTime);
-            pnlPickupDetails.Controls.Add(lblPickUp);
-            pnlPickupDetails.Location = new Point(20, 440);
-            pnlPickupDetails.Name = "pnlPickupDetails";
-            pnlPickupDetails.Size = new Size(409, 42);
-            pnlPickupDetails.TabIndex = 22;
-            // 
-            // lblPickUp
-            // 
-            lblPickUp.AutoSize = true;
-            lblPickUp.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPickUp.ForeColor = Color.Black;
-            lblPickUp.Location = new Point(8, 12);
-            lblPickUp.Name = "lblPickUp";
-            lblPickUp.Size = new Size(94, 15);
-            lblPickUp.TabIndex = 28;
-            lblPickUp.Text = "Pick-Up Details:";
-            // 
-            // lblPickUpTime
-            // 
-            lblPickUpTime.AutoSize = true;
-            lblPickUpTime.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblPickUpTime.ForeColor = Color.Black;
-            lblPickUpTime.Location = new Point(136, 12);
-            lblPickUpTime.Name = "lblPickUpTime";
-            lblPickUpTime.Size = new Size(35, 15);
-            lblPickUpTime.TabIndex = 29;
-            lblPickUpTime.Text = "Time";
-            // 
-            // lblByPickUp
-            // 
-            lblByPickUp.AutoSize = true;
-            lblByPickUp.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblByPickUp.ForeColor = Color.Black;
-            lblByPickUp.Location = new Point(213, 12);
-            lblByPickUp.Name = "lblByPickUp";
-            lblByPickUp.Size = new Size(67, 15);
-            lblByPickUp.TabIndex = 30;
-            lblByPickUp.Text = "By Pick-Up";
-            // 
-            // btnClearOrder
-            // 
-            btnClearOrder.BackColor = Color.White;
-            btnClearOrder.Cursor = Cursors.Hand;
-            btnClearOrder.FlatAppearance.BorderColor = Color.LightGray;
-            btnClearOrder.FlatStyle = FlatStyle.Flat;
-            btnClearOrder.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            btnClearOrder.ForeColor = Color.DarkSlateGray;
-            btnClearOrder.Location = new Point(20, 488);
-            btnClearOrder.Name = "btnClearOrder";
-            btnClearOrder.Size = new Size(180, 29);
-            btnClearOrder.TabIndex = 23;
-            btnClearOrder.Text = "Clear Order";
-            btnClearOrder.UseVisualStyleBackColor = false;
-            // 
-            // btnPlaceOrder
-            // 
-            btnPlaceOrder.BackColor = Color.OrangeRed;
-            btnPlaceOrder.Cursor = Cursors.Hand;
-            btnPlaceOrder.FlatAppearance.BorderColor = Color.LightGray;
-            btnPlaceOrder.FlatAppearance.BorderSize = 0;
-            btnPlaceOrder.FlatStyle = FlatStyle.Flat;
-            btnPlaceOrder.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            btnPlaceOrder.ForeColor = Color.White;
-            btnPlaceOrder.Location = new Point(206, 487);
-            btnPlaceOrder.Name = "btnPlaceOrder";
-            btnPlaceOrder.Size = new Size(223, 29);
-            btnPlaceOrder.TabIndex = 24;
-            btnPlaceOrder.Text = "Place Order (Pick-Up)";
-            btnPlaceOrder.UseVisualStyleBackColor = false;
             // 
             // UserFoodControl
             // 
@@ -2276,16 +2242,13 @@
             AutoScroll = true;
             BackColor = Color.FloralWhite;
             Controls.Add(label63);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(timePickUp);
             Controls.Add(pnlOrderSummary);
             Controls.Add(btnBeverages);
             Controls.Add(btnSnacks);
             Controls.Add(btnRiceMeals);
             Controls.Add(btnAll);
             Controls.Add(txtSearchMenu);
-            Controls.Add(btnRewardsTab);
-            Controls.Add(btnMyOrdersTab);
-            Controls.Add(btnMenuTab);
             Controls.Add(lblOrderDescription);
             Controls.Add(lblOrderTitle);
             Controls.Add(flpProducts);
@@ -2304,30 +2267,30 @@
             flowLayoutPanel4.ResumeLayout(false);
             flowLayoutPanel4.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox4).EndInit();
-            flowLayoutPanel5.ResumeLayout(false);
-            flowLayoutPanel5.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
-            flowLayoutPanel6.ResumeLayout(false);
-            flowLayoutPanel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
-            flowLayoutPanel7.ResumeLayout(false);
-            flowLayoutPanel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             flowLayoutPanel8.ResumeLayout(false);
             flowLayoutPanel8.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox8).EndInit();
-            flowLayoutPanel9.ResumeLayout(false);
-            flowLayoutPanel9.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
-            flowLayoutPanel10.ResumeLayout(false);
-            flowLayoutPanel10.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox10).EndInit();
             flowLayoutPanel11.ResumeLayout(false);
             flowLayoutPanel11.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox11).EndInit();
             flowLayoutPanel12.ResumeLayout(false);
             flowLayoutPanel12.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox12).EndInit();
+            flowLayoutPanel5.ResumeLayout(false);
+            flowLayoutPanel5.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox5).EndInit();
+            flowLayoutPanel9.ResumeLayout(false);
+            flowLayoutPanel9.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox9).EndInit();
+            flowLayoutPanel6.ResumeLayout(false);
+            flowLayoutPanel6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox6).EndInit();
+            flowLayoutPanel10.ResumeLayout(false);
+            flowLayoutPanel10.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox10).EndInit();
+            flowLayoutPanel7.ResumeLayout(false);
+            flowLayoutPanel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox7).EndInit();
             flowLayoutPanel13.ResumeLayout(false);
             flowLayoutPanel13.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox13).EndInit();
@@ -2354,13 +2317,13 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox20).EndInit();
             pnlOrderSummary.ResumeLayout(false);
             pnlOrderSummary.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvOrderItems).EndInit();
-            pnlCalorieCounter.ResumeLayout(false);
-            pnlCalorieCounter.PerformLayout();
-            pnlRewards.ResumeLayout(false);
-            pnlRewards.PerformLayout();
             pnlPickupDetails.ResumeLayout(false);
             pnlPickupDetails.PerformLayout();
+            pnlRewards.ResumeLayout(false);
+            pnlRewards.PerformLayout();
+            pnlCalorieCounter.ResumeLayout(false);
+            pnlCalorieCounter.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvOrderItems).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -2369,9 +2332,6 @@
 
         private Label lblOrderTitle;
         private Label lblOrderDescription;
-        private Button btnMenuTab;
-        private Button btnMyOrdersTab;
-        private Button btnRewardsTab;
         private TextBox txtSearchMenu;
         private Button btnAll;
         private Button btnRiceMeals;
@@ -2521,7 +2481,7 @@
         private Label lblRewardsTitle;
         private Button btnRedeemReward;
         private Label lblPoints;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker timePickUp;
         private Panel pnlPickupDetails;
         private Label lblPickUp;
         private Label label63;

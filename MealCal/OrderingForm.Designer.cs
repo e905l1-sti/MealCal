@@ -42,34 +42,35 @@
             lblAccount = new Label();
             btnFeedback = new Button();
             btnRewards = new Button();
-            btnCalories = new Button();
+            btnCalorieTracker = new Button();
             btnMyOrders = new Button();
             btnOrderFood = new Button();
-            btnDashboard = new Button();
-            panel1 = new Panel();
+            btnHome = new Button();
+            pnlProfile = new Panel();
+            pnlContent = new Panel();
             lblUserRole = new Label();
             lblUserName = new Label();
-            pnlOrderSummary = new Panel();
-            pnlContent = new Panel();
+            pnlFoodContent = new Panel();
             menuStripOrder.SuspendLayout();
             pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
-            panel1.SuspendLayout();
+            pnlProfile.SuspendLayout();
             SuspendLayout();
             // 
             // menuStripOrder
             // 
             menuStripOrder.AutoSize = false;
+            menuStripOrder.BackColor = Color.WhiteSmoke;
             menuStripOrder.Items.AddRange(new ToolStripItem[] { rewardsToolStripMenuItem1, reportsToolStripMenuItem, helpToolStripMenuItem, helpToolStripMenuItem1 });
             menuStripOrder.Location = new Point(0, 0);
             menuStripOrder.Name = "menuStripOrder";
             menuStripOrder.Size = new Size(1084, 30);
             menuStripOrder.TabIndex = 0;
-            menuStripOrder.Text = "menuStrip1";
+            menuStripOrder.Text = "menuStrip";
             // 
             // rewardsToolStripMenuItem1
             // 
-            rewardsToolStripMenuItem1.BackColor = Color.White;
+            rewardsToolStripMenuItem1.BackColor = Color.WhiteSmoke;
             rewardsToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rewardsToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
             rewardsToolStripMenuItem1.Name = "rewardsToolStripMenuItem1";
@@ -78,7 +79,7 @@
             // 
             // reportsToolStripMenuItem
             // 
-            reportsToolStripMenuItem.BackColor = Color.White;
+            reportsToolStripMenuItem.BackColor = Color.WhiteSmoke;
             reportsToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             reportsToolStripMenuItem.ForeColor = Color.DarkSlateGray;
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
@@ -87,7 +88,7 @@
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.BackColor = Color.White;
+            helpToolStripMenuItem.BackColor = Color.WhiteSmoke;
             helpToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             helpToolStripMenuItem.ForeColor = Color.DarkSlateGray;
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
@@ -96,7 +97,7 @@
             // 
             // helpToolStripMenuItem1
             // 
-            helpToolStripMenuItem1.BackColor = Color.White;
+            helpToolStripMenuItem1.BackColor = Color.WhiteSmoke;
             helpToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             helpToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
             helpToolStripMenuItem1.Name = "helpToolStripMenuItem1";
@@ -115,23 +116,23 @@
             pnlSidebar.Controls.Add(lblAccount);
             pnlSidebar.Controls.Add(btnFeedback);
             pnlSidebar.Controls.Add(btnRewards);
-            pnlSidebar.Controls.Add(btnCalories);
+            pnlSidebar.Controls.Add(btnCalorieTracker);
             pnlSidebar.Controls.Add(btnMyOrders);
             pnlSidebar.Controls.Add(btnOrderFood);
-            pnlSidebar.Controls.Add(btnDashboard);
+            pnlSidebar.Controls.Add(btnHome);
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 30);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(218, 711);
+            pnlSidebar.Size = new Size(200, 711);
             pnlSidebar.TabIndex = 2;
             // 
             // pictureBox3
             // 
             pictureBox3.BackColor = Color.Transparent;
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
-            pictureBox3.Location = new Point(-1, -19);
+            pictureBox3.Location = new Point(-18, -19);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(218, 161);
+            pictureBox3.Size = new Size(226, 161);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 9;
             pictureBox3.TabStop = false;
@@ -144,7 +145,7 @@
             btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogout.Location = new Point(11, 629);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(181, 42);
+            btnLogout.Size = new Size(173, 42);
             btnLogout.TabIndex = 8;
             btnLogout.Text = "Log Out";
             btnLogout.UseVisualStyleBackColor = false;
@@ -163,6 +164,7 @@
             btnSettings.Text = "Settings";
             btnSettings.TextAlign = ContentAlignment.MiddleLeft;
             btnSettings.UseVisualStyleBackColor = true;
+            btnSettings.Click += btnSettings_Click;
             // 
             // btnProfile
             // 
@@ -178,6 +180,7 @@
             btnProfile.Text = "My Profile";
             btnProfile.TextAlign = ContentAlignment.MiddleLeft;
             btnProfile.UseVisualStyleBackColor = true;
+            btnProfile.Click += btnProfile_Click;
             // 
             // lblAccount
             // 
@@ -205,6 +208,7 @@
             btnFeedback.Text = "Feedback";
             btnFeedback.TextAlign = ContentAlignment.MiddleLeft;
             btnFeedback.UseVisualStyleBackColor = true;
+            btnFeedback.Click += btnFeedback_Click;
             // 
             // btnRewards
             // 
@@ -220,21 +224,23 @@
             btnRewards.Text = "Rewards and Points";
             btnRewards.TextAlign = ContentAlignment.MiddleLeft;
             btnRewards.UseVisualStyleBackColor = true;
+            btnRewards.Click += btnRewards_Click;
             // 
-            // btnCalories
+            // btnCalorieTracker
             // 
-            btnCalories.Cursor = Cursors.Hand;
-            btnCalories.FlatAppearance.BorderSize = 0;
-            btnCalories.FlatStyle = FlatStyle.Flat;
-            btnCalories.Font = new Font("Microsoft Sans Serif", 9.75F);
-            btnCalories.ForeColor = Color.DarkSlateGray;
-            btnCalories.Location = new Point(11, 298);
-            btnCalories.Name = "btnCalories";
-            btnCalories.Size = new Size(181, 42);
-            btnCalories.TabIndex = 3;
-            btnCalories.Text = "Calorie Tracker";
-            btnCalories.TextAlign = ContentAlignment.MiddleLeft;
-            btnCalories.UseVisualStyleBackColor = true;
+            btnCalorieTracker.Cursor = Cursors.Hand;
+            btnCalorieTracker.FlatAppearance.BorderSize = 0;
+            btnCalorieTracker.FlatStyle = FlatStyle.Flat;
+            btnCalorieTracker.Font = new Font("Microsoft Sans Serif", 9.75F);
+            btnCalorieTracker.ForeColor = Color.DarkSlateGray;
+            btnCalorieTracker.Location = new Point(11, 298);
+            btnCalorieTracker.Name = "btnCalorieTracker";
+            btnCalorieTracker.Size = new Size(181, 42);
+            btnCalorieTracker.TabIndex = 3;
+            btnCalorieTracker.Text = "Calorie Tracker";
+            btnCalorieTracker.TextAlign = ContentAlignment.MiddleLeft;
+            btnCalorieTracker.UseVisualStyleBackColor = true;
+            btnCalorieTracker.Click += btnCalorieTracker_Click;
             // 
             // btnMyOrders
             // 
@@ -250,6 +256,7 @@
             btnMyOrders.Text = "My Orders";
             btnMyOrders.TextAlign = ContentAlignment.MiddleLeft;
             btnMyOrders.UseVisualStyleBackColor = true;
+            btnMyOrders.Click += btnMyOrders_Click;
             // 
             // btnOrderFood
             // 
@@ -267,29 +274,41 @@
             btnOrderFood.UseVisualStyleBackColor = true;
             btnOrderFood.Click += btnOrderFood_Click_1;
             // 
-            // btnDashboard
+            // btnHome
             // 
-            btnDashboard.Cursor = Cursors.Hand;
-            btnDashboard.FlatAppearance.BorderSize = 0;
-            btnDashboard.FlatStyle = FlatStyle.Flat;
-            btnDashboard.Font = new Font("Microsoft Sans Serif", 9.75F);
-            btnDashboard.ForeColor = Color.DarkSlateGray;
-            btnDashboard.Location = new Point(11, 154);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(181, 42);
-            btnDashboard.TabIndex = 0;
-            btnDashboard.Text = "Dashboard";
-            btnDashboard.TextAlign = ContentAlignment.MiddleLeft;
-            btnDashboard.UseVisualStyleBackColor = true;
+            btnHome.Cursor = Cursors.Hand;
+            btnHome.FlatAppearance.BorderSize = 0;
+            btnHome.FlatStyle = FlatStyle.Flat;
+            btnHome.Font = new Font("Microsoft Sans Serif", 9.75F);
+            btnHome.ForeColor = Color.DarkSlateGray;
+            btnHome.Location = new Point(11, 154);
+            btnHome.Name = "btnHome";
+            btnHome.Size = new Size(181, 42);
+            btnHome.TabIndex = 0;
+            btnHome.Text = "Home";
+            btnHome.TextAlign = ContentAlignment.MiddleLeft;
+            btnHome.UseVisualStyleBackColor = true;
+            btnHome.Click += btnHome_Click;
             // 
-            // panel1
+            // pnlProfile
             // 
-            panel1.Controls.Add(lblUserRole);
-            panel1.Controls.Add(lblUserName);
-            panel1.Location = new Point(217, 32);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(867, 61);
-            panel1.TabIndex = 3;
+            pnlProfile.BackColor = Color.White;
+            pnlProfile.Controls.Add(pnlContent);
+            pnlProfile.Controls.Add(lblUserRole);
+            pnlProfile.Controls.Add(lblUserName);
+            pnlProfile.Dock = DockStyle.Top;
+            pnlProfile.Location = new Point(200, 30);
+            pnlProfile.Name = "pnlProfile";
+            pnlProfile.Size = new Size(884, 60);
+            pnlProfile.TabIndex = 3;
+            // 
+            // pnlContent
+            // 
+            pnlContent.AutoScroll = true;
+            pnlContent.Location = new Point(0, 57);
+            pnlContent.Name = "pnlContent";
+            pnlContent.Size = new Size(864, 711);
+            pnlContent.TabIndex = 6;
             // 
             // lblUserRole
             // 
@@ -314,22 +333,14 @@
             lblUserName.TabIndex = 11;
             lblUserName.Text = "Username";
             // 
-            // pnlOrderSummary
+            // pnlFoodContent
             // 
-            pnlOrderSummary.ForeColor = Color.Coral;
-            pnlOrderSummary.Location = new Point(748, 99);
-            pnlOrderSummary.Name = "pnlOrderSummary";
-            pnlOrderSummary.Size = new Size(324, 512);
-            pnlOrderSummary.TabIndex = 5;
-            // 
-            // pnlContent
-            // 
-            pnlContent.AutoScroll = true;
-            pnlContent.Dock = DockStyle.Fill;
-            pnlContent.Location = new Point(218, 30);
-            pnlContent.Name = "pnlContent";
-            pnlContent.Size = new Size(866, 711);
-            pnlContent.TabIndex = 6;
+            pnlFoodContent.AutoSize = true;
+            pnlFoodContent.Dock = DockStyle.Fill;
+            pnlFoodContent.Location = new Point(200, 90);
+            pnlFoodContent.Name = "pnlFoodContent";
+            pnlFoodContent.Size = new Size(884, 651);
+            pnlFoodContent.TabIndex = 4;
             // 
             // OrderingForm
             // 
@@ -338,9 +349,8 @@
             AutoSize = true;
             BackColor = Color.FloralWhite;
             ClientSize = new Size(1084, 741);
-            Controls.Add(pnlContent);
-            Controls.Add(pnlOrderSummary);
-            Controls.Add(panel1);
+            Controls.Add(pnlFoodContent);
+            Controls.Add(pnlProfile);
             Controls.Add(pnlSidebar);
             Controls.Add(menuStripOrder);
             MainMenuStrip = menuStripOrder;
@@ -354,22 +364,22 @@
             pnlSidebar.ResumeLayout(false);
             pnlSidebar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            pnlProfile.ResumeLayout(false);
+            pnlProfile.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private MenuStrip menuStripOrder;
         private Panel pnlSidebar;
-        private Panel panel1;
-        private Panel pnlOrderSummary;
-        private Button btnDashboard;
+        private Panel pnlProfile;
+        private Button btnHome;
         private Button btnOrderFood;
         private Button btnFeedback;
         private Button btnRewards;
-        private Button btnCalories;
+        private Button btnCalorieTracker;
         private Button btnMyOrders;
         private Label lblAccount;
         private Button btnSettings;
@@ -383,5 +393,6 @@
         private Label lblUserName;
         private Label lblUserRole;
         private Panel pnlContent;
+        private Panel pnlFoodContent;
     }
 }

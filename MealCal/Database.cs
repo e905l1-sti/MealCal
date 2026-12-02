@@ -9,7 +9,7 @@ namespace MealCal
     public class Database
     {
         public static string connectionString =
-            @"Server=LOCALHOST\SQLEXPRESS;Database=MealCalDB;Integrated Security=True;TrustServerCertificate=True;";
+            @"Server=localhost\SQLEXPRESS;Database=MealCalDB;Integrated Security=True;TrustServerCertificate=True;";
 
         public static SqlConnection GetConnection()
         {
