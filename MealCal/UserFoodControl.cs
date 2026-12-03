@@ -15,6 +15,7 @@ namespace MealCal
             InitializeComponent();
 
             SetActiveCategory(btnAll);
+            FilterFoodItems("All");
 
             timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
@@ -65,21 +66,25 @@ namespace MealCal
         private void btnAll_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnAll);
+            FilterFoodItems("All");
         }
 
         private void btnRiceMeals_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnRiceMeals);
+            FilterFoodItems("Rice Meals");
         }
 
         private void btnSnacks_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnSnacks);
+            FilterFoodItems("Snacks");
         }
 
         private void btnBeverages_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnBeverages);
+            FilterFoodItems("Beverages");
         }
 
         private void btnRedeemReward_Click(object sender, EventArgs e)
@@ -96,6 +101,46 @@ namespace MealCal
         {
             SetActiveActionButton(btnPlaceOrder);
             MessageBox.Show("Your order is being processed!");
+        }
+
+        private void FilterFoodItems(string category)
+        {
+            foreach (Control control in flpFoodItems.Controls)
+            {
+                if (control is Panel foodCard)
+                {
+                    if (category == "All")
+                    {
+                        foodCard.Visible = true;
+                    }
+                    else
+                    {
+                        foodCard.Visible =
+                            foodCard.Tag?.ToString() == category;
+                    }
+                }
+            }
+        }
+
+        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            if (dgvOrderSummary.Columns[e.ColumnIndex].Name == "colRemove")
+            {
+                DialogResult result = MessageBox.Show(
+                    "Remove this item from your order?",
+                    "Remove Item",
+                    MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question
+                );
+
+                if (result == DialogResult.Yes)
+                {
+                    dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+                }
+            }
         }
     }
 }

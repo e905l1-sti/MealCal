@@ -46,7 +46,7 @@ namespace MealCal
 
         private void SetActiveButton(Button activeButton)
         {
-            // Reset all sidebar buttons
+            // reset all sidebar buttons
             Button[] buttons =
             {
                 btnHome,
@@ -65,24 +65,14 @@ namespace MealCal
 
                 btn.BackColor = Color.White;
                 btn.ForeColor = Color.DarkSlateGray;
-
-                btn.Font = new Font(
-                    "Segoe UI",
-                    9.5F,
-                    FontStyle.Regular
-                );
-
-                if (isActive)
-                {
-                    btn.BackColor = Color.MistyRose;
-                    btn.Font = new Font(
-                        "Segoe UI",
-                        9.5F,
-                        FontStyle.Bold
-                    );
-                }
+                btn.Font = new Font("Segoe UI", 9.5F);
             }
-        }
+
+            // highlight the selected button
+            activeButton.BackColor = Color.OrangeRed;
+            activeButton.ForeColor = Color.White;
+            activeButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            }
 
         private void btnMyOrders_Click(object sender, EventArgs e)
         {
@@ -132,9 +122,9 @@ namespace MealCal
             if (result == DialogResult.Yes)
             {
                 LoginForm login = new LoginForm();
-                login.Show();
+                login.FormClosed += (s, args) => this.Close();
 
-                this.Close();
+                login.Show();
             }
         }
     }
