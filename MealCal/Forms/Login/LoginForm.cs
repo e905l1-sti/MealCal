@@ -11,7 +11,6 @@ namespace MealCal
             InitializeComponent();
             CenterLoginPanel();
 
-            btnLogin.Click += btnLogin_Click;
             lblCreateAccount.Click += btnRegister_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             this.Resize += LoginForm_Resize;
@@ -68,7 +67,7 @@ namespace MealCal
                     // checks if matching account was found then logged in to the ordering form/dashboard
                     if (count > 0)
                     {
-                        OrderingForm ordering = new OrderingForm();
+                        UserHomePage ordering = new UserHomePage();
                         ordering.Show();
                         this.Hide();
                     }
