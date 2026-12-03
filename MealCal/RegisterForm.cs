@@ -20,6 +20,8 @@ namespace MealCal
             InitializeComponent();
 
             btnRegister.Click += btnRegister_Click;
+            lblBackToLogin.Click += lblBackToLogin_Click;
+
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
 
             // hides both password fields by default

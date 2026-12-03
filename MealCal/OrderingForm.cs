@@ -16,7 +16,7 @@ namespace MealCal
             InitializeComponent();
 
             // loads the food ordering page
-            LoadPage(new UserFoodControl());
+            LoadPage(new HomeControl());
             SetActiveButton(btnHome);
         }
 
@@ -46,7 +46,7 @@ namespace MealCal
 
         private void SetActiveButton(Button activeButton)
         {
-            // reset all sidebar buttons
+            // Reset all sidebar buttons
             Button[] buttons =
             {
                 btnHome,
@@ -61,15 +61,27 @@ namespace MealCal
 
             foreach (Button btn in buttons)
             {
-                btn.BackColor = Color.WhiteSmoke;
-                btn.ForeColor = Color.DarkSlateGray;
-                btn.Font = new Font("Segoe UI", 9.5F);
-            }
+                bool isActive = btn == activeButton;
 
-            // highlight the selected button
-            activeButton.BackColor = Color.OrangeRed;
-            activeButton.ForeColor = Color.White;
-            activeButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+                btn.BackColor = Color.White;
+                btn.ForeColor = Color.DarkSlateGray;
+
+                btn.Font = new Font(
+                    "Segoe UI",
+                    9.5F,
+                    FontStyle.Regular
+                );
+
+                if (isActive)
+                {
+                    btn.BackColor = Color.MistyRose;
+                    btn.Font = new Font(
+                        "Segoe UI",
+                        9.5F,
+                        FontStyle.Bold
+                    );
+                }
+            }
         }
 
         private void btnMyOrders_Click(object sender, EventArgs e)
@@ -106,6 +118,24 @@ namespace MealCal
         {
             LoadPage(new SettingsControl());
             SetActiveButton(btnSettings);
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+                );
+
+            if (result == DialogResult.Yes)
+            {
+                LoginForm login = new LoginForm();
+                login.Show();
+
+                this.Close();
+            }
         }
     }
 }

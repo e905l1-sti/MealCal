@@ -30,8 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RegisterForm));
             pnlRegister = new Panel();
+            lblBackToLogin = new Label();
             pictureBox3 = new PictureBox();
-            lblCreateAccount = new Label();
             label3 = new Label();
             btnRegister = new Button();
             chkShowPassword = new CheckBox();
@@ -51,8 +51,8 @@
             // pnlRegister
             // 
             pnlRegister.BackColor = Color.White;
+            pnlRegister.Controls.Add(lblBackToLogin);
             pnlRegister.Controls.Add(pictureBox3);
-            pnlRegister.Controls.Add(lblCreateAccount);
             pnlRegister.Controls.Add(label3);
             pnlRegister.Controls.Add(btnRegister);
             pnlRegister.Controls.Add(chkShowPassword);
@@ -70,6 +70,20 @@
             pnlRegister.Size = new Size(375, 494);
             pnlRegister.TabIndex = 0;
             // 
+            // lblBackToLogin
+            // 
+            lblBackToLogin.AutoSize = true;
+            lblBackToLogin.BackColor = Color.Transparent;
+            lblBackToLogin.Cursor = Cursors.Hand;
+            lblBackToLogin.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblBackToLogin.ForeColor = Color.OrangeRed;
+            lblBackToLogin.Location = new Point(230, 454);
+            lblBackToLogin.Name = "lblBackToLogin";
+            lblBackToLogin.Size = new Size(40, 15);
+            lblBackToLogin.TabIndex = 24;
+            lblBackToLogin.Text = "Log in";
+            lblBackToLogin.Click += lblBackToLogin_Click;
+            // 
             // pictureBox3
             // 
             pictureBox3.BackColor = Color.Transparent;
@@ -80,20 +94,6 @@
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 22;
             pictureBox3.TabStop = false;
-            // 
-            // lblCreateAccount
-            // 
-            lblCreateAccount.AutoSize = true;
-            lblCreateAccount.BackColor = Color.Transparent;
-            lblCreateAccount.Cursor = Cursors.Hand;
-            lblCreateAccount.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblCreateAccount.ForeColor = Color.OrangeRed;
-            lblCreateAccount.Location = new Point(229, 454);
-            lblCreateAccount.Name = "lblCreateAccount";
-            lblCreateAccount.Size = new Size(40, 15);
-            lblCreateAccount.TabIndex = 21;
-            lblCreateAccount.Text = "Log in";
-       
             // 
             // label3
             // 
@@ -262,9 +262,9 @@
         private TextBox txtPassword;
         private Label label1;
         private CheckBox chkShowPassword;
-        private Label lblCreateAccount;
         private Label label3;
         private Button btnRegister;
         private PictureBox pictureBox3;
+        private Label lblBackToLogin;
     }
 }
