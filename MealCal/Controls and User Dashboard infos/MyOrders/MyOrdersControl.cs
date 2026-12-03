@@ -14,5 +14,10 @@ namespace MealCal
         {
             InitializeComponent();
         }
+
+        private void btnCancelOrder_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

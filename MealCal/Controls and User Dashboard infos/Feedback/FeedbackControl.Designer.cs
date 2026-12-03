@@ -31,6 +31,7 @@
             lblFeedbackTitle = new Label();
             lblRewardsDescription = new Label();
             pnlSubmitFeedback = new Panel();
+            button2 = new Button();
             lblPickupRating = new Label();
             lblPortionRating = new Label();
             lblFoodRating = new Label();
@@ -90,6 +91,7 @@
             // 
             pnlSubmitFeedback.BackColor = Color.White;
             pnlSubmitFeedback.BorderStyle = BorderStyle.FixedSingle;
+            pnlSubmitFeedback.Controls.Add(button2);
             pnlSubmitFeedback.Controls.Add(lblPickupRating);
             pnlSubmitFeedback.Controls.Add(lblPortionRating);
             pnlSubmitFeedback.Controls.Add(lblFoodRating);
@@ -120,10 +122,25 @@
             pnlSubmitFeedback.Controls.Add(cmbOrderItem);
             pnlSubmitFeedback.Controls.Add(label1);
             pnlSubmitFeedback.Controls.Add(lblSubmitFeedback);
-            pnlSubmitFeedback.Location = new Point(30, 100);
+            pnlSubmitFeedback.Location = new Point(20, 83);
             pnlSubmitFeedback.Name = "pnlSubmitFeedback";
-            pnlSubmitFeedback.Size = new Size(1000, 560);
+            pnlSubmitFeedback.Size = new Size(1020, 574);
             pnlSubmitFeedback.TabIndex = 4;
+            // 
+            // button2
+            // 
+            button2.BackColor = Color.White;
+            button2.Cursor = Cursors.Hand;
+            button2.FlatAppearance.BorderColor = Color.Silver;
+            button2.FlatStyle = FlatStyle.Flat;
+            button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button2.ForeColor = Color.DarkSlateGray;
+            button2.Location = new Point(30, 509);
+            button2.Name = "button2";
+            button2.Size = new Size(173, 35);
+            button2.TabIndex = 35;
+            button2.Text = "Clear";
+            button2.UseVisualStyleBackColor = false;
             // 
             // lblPickupRating
             // 
@@ -391,15 +408,15 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.OrangeRed;
+            button1.BackColor = Color.White;
             button1.Cursor = Cursors.Hand;
-            button1.FlatAppearance.BorderSize = 0;
+            button1.FlatAppearance.BorderColor = Color.Silver;
             button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(186, 446);
+            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            button1.ForeColor = Color.DarkSlateGray;
+            button1.Location = new Point(212, 509);
             button1.Name = "button1";
-            button1.Size = new Size(160, 35);
+            button1.Size = new Size(264, 35);
             button1.TabIndex = 16;
             button1.Text = "Submit Feedback";
             button1.UseVisualStyleBackColor = false;
@@ -410,9 +427,10 @@
             txtComments.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtComments.ForeColor = Color.Gray;
             txtComments.Location = new Point(30, 357);
+            txtComments.Multiline = true;
             txtComments.Name = "txtComments";
             txtComments.PlaceholderText = "Write your comments here...";
-            txtComments.Size = new Size(446, 25);
+            txtComments.Size = new Size(446, 146);
             txtComments.TabIndex = 15;
             // 
             // label8
@@ -574,5 +592,6 @@
         private Label lblPickupRating;
         private Label lblPortionRating;
         private Label lblFoodRating;
+        private Button button2;
     }
 }

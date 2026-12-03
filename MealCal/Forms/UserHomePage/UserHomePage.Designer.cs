@@ -67,7 +67,7 @@
             // menuStripOrder
             // 
             menuStripOrder.AutoSize = false;
-            menuStripOrder.BackColor = Color.WhiteSmoke;
+            menuStripOrder.BackColor = Color.White;
             menuStripOrder.Items.AddRange(new ToolStripItem[] { rewardsToolStripMenuItem1, reportsToolStripMenuItem, helpToolStripMenuItem, helpToolStripMenuItem1 });
             menuStripOrder.Location = new Point(200, 0);
             menuStripOrder.Name = "menuStripOrder";
@@ -78,7 +78,7 @@
             // 
             // rewardsToolStripMenuItem1
             // 
-            rewardsToolStripMenuItem1.BackColor = Color.WhiteSmoke;
+            rewardsToolStripMenuItem1.BackColor = Color.White;
             rewardsToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rewardsToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
             rewardsToolStripMenuItem1.Name = "rewardsToolStripMenuItem1";
@@ -87,7 +87,7 @@
             // 
             // reportsToolStripMenuItem
             // 
-            reportsToolStripMenuItem.BackColor = Color.WhiteSmoke;
+            reportsToolStripMenuItem.BackColor = Color.White;
             reportsToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             reportsToolStripMenuItem.ForeColor = Color.DarkSlateGray;
             reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
@@ -96,7 +96,7 @@
             // 
             // helpToolStripMenuItem
             // 
-            helpToolStripMenuItem.BackColor = Color.WhiteSmoke;
+            helpToolStripMenuItem.BackColor = Color.White;
             helpToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             helpToolStripMenuItem.ForeColor = Color.DarkSlateGray;
             helpToolStripMenuItem.Name = "helpToolStripMenuItem";
@@ -105,7 +105,7 @@
             // 
             // helpToolStripMenuItem1
             // 
-            helpToolStripMenuItem1.BackColor = Color.WhiteSmoke;
+            helpToolStripMenuItem1.BackColor = Color.White;
             helpToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             helpToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
             helpToolStripMenuItem1.Name = "helpToolStripMenuItem1";
@@ -115,7 +115,7 @@
             // pnlSidebar
             // 
             pnlSidebar.AutoScroll = true;
-            pnlSidebar.BackColor = Color.WhiteSmoke;
+            pnlSidebar.BackColor = Color.White;
             pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
             pnlSidebar.Controls.Add(pictureBox3);
             pnlSidebar.Controls.Add(btnLogout);
@@ -149,14 +149,19 @@
             // 
             btnLogout.BackColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
+            btnLogout.FlatAppearance.BorderColor = Color.Silver;
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.Location = new Point(11, 629);
+            btnLogout.ForeColor = Color.DarkSlateGray;
+            btnLogout.Image = (Image)resources.GetObject("btnLogout.Image");
+            btnLogout.Location = new Point(20, 627);
             btnLogout.Name = "btnLogout";
-            btnLogout.Size = new Size(173, 42);
+            btnLogout.Size = new Size(159, 42);
             btnLogout.TabIndex = 8;
-            btnLogout.Text = "Log Out";
+            btnLogout.Text = "    Log Out";
+            btnLogout.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnLogout.UseVisualStyleBackColor = false;
+            btnLogout.Click += btnLogout_Click;
             // 
             // btnSettings
             // 
@@ -165,12 +170,16 @@
             btnSettings.FlatStyle = FlatStyle.Flat;
             btnSettings.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnSettings.ForeColor = Color.DarkSlateGray;
-            btnSettings.Location = new Point(11, 525);
+            btnSettings.Image = (Image)resources.GetObject("btnSettings.Image");
+            btnSettings.ImageAlign = ContentAlignment.MiddleLeft;
+            btnSettings.Location = new Point(3, 525);
             btnSettings.Name = "btnSettings";
-            btnSettings.Size = new Size(181, 42);
+            btnSettings.Padding = new Padding(10, 0, 0, 0);
+            btnSettings.Size = new Size(200, 42);
             btnSettings.TabIndex = 7;
-            btnSettings.Text = "Settings";
+            btnSettings.Text = "  Settings";
             btnSettings.TextAlign = ContentAlignment.MiddleLeft;
+            btnSettings.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnSettings.UseVisualStyleBackColor = true;
             btnSettings.Click += btnSettings_Click;
             // 
@@ -181,12 +190,16 @@
             btnProfile.FlatStyle = FlatStyle.Flat;
             btnProfile.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnProfile.ForeColor = Color.DarkSlateGray;
-            btnProfile.Location = new Point(11, 490);
+            btnProfile.Image = (Image)resources.GetObject("btnProfile.Image");
+            btnProfile.ImageAlign = ContentAlignment.MiddleLeft;
+            btnProfile.Location = new Point(3, 486);
             btnProfile.Name = "btnProfile";
-            btnProfile.Size = new Size(181, 42);
+            btnProfile.Padding = new Padding(10, 0, 0, 0);
+            btnProfile.Size = new Size(200, 42);
             btnProfile.TabIndex = 6;
-            btnProfile.Text = "My Profile";
+            btnProfile.Text = "  My Profile";
             btnProfile.TextAlign = ContentAlignment.MiddleLeft;
+            btnProfile.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnProfile.UseVisualStyleBackColor = true;
             btnProfile.Click += btnProfile_Click;
             // 
@@ -209,12 +222,16 @@
             btnFeedback.FlatStyle = FlatStyle.Flat;
             btnFeedback.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnFeedback.ForeColor = Color.DarkSlateGray;
-            btnFeedback.Location = new Point(11, 394);
+            btnFeedback.Image = (Image)resources.GetObject("btnFeedback.Image");
+            btnFeedback.ImageAlign = ContentAlignment.MiddleLeft;
+            btnFeedback.Location = new Point(3, 394);
             btnFeedback.Name = "btnFeedback";
-            btnFeedback.Size = new Size(181, 42);
+            btnFeedback.Padding = new Padding(10, 0, 0, 0);
+            btnFeedback.Size = new Size(200, 42);
             btnFeedback.TabIndex = 5;
-            btnFeedback.Text = "Feedback";
+            btnFeedback.Text = "  Feedback";
             btnFeedback.TextAlign = ContentAlignment.MiddleLeft;
+            btnFeedback.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnFeedback.UseVisualStyleBackColor = true;
             btnFeedback.Click += btnFeedback_Click;
             // 
@@ -225,12 +242,16 @@
             btnRewards.FlatStyle = FlatStyle.Flat;
             btnRewards.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnRewards.ForeColor = Color.DarkSlateGray;
-            btnRewards.Location = new Point(11, 346);
+            btnRewards.Image = (Image)resources.GetObject("btnRewards.Image");
+            btnRewards.ImageAlign = ContentAlignment.MiddleLeft;
+            btnRewards.Location = new Point(3, 346);
             btnRewards.Name = "btnRewards";
-            btnRewards.Size = new Size(181, 42);
+            btnRewards.Padding = new Padding(10, 0, 0, 0);
+            btnRewards.Size = new Size(200, 42);
             btnRewards.TabIndex = 4;
-            btnRewards.Text = "Rewards and Points";
+            btnRewards.Text = "  Rewards and Points";
             btnRewards.TextAlign = ContentAlignment.MiddleLeft;
+            btnRewards.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnRewards.UseVisualStyleBackColor = true;
             btnRewards.Click += btnRewards_Click;
             // 
@@ -241,12 +262,16 @@
             btnCalorieTracker.FlatStyle = FlatStyle.Flat;
             btnCalorieTracker.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnCalorieTracker.ForeColor = Color.DarkSlateGray;
-            btnCalorieTracker.Location = new Point(11, 298);
+            btnCalorieTracker.Image = (Image)resources.GetObject("btnCalorieTracker.Image");
+            btnCalorieTracker.ImageAlign = ContentAlignment.MiddleLeft;
+            btnCalorieTracker.Location = new Point(3, 298);
             btnCalorieTracker.Name = "btnCalorieTracker";
-            btnCalorieTracker.Size = new Size(181, 42);
+            btnCalorieTracker.Padding = new Padding(10, 0, 0, 0);
+            btnCalorieTracker.Size = new Size(200, 42);
             btnCalorieTracker.TabIndex = 3;
-            btnCalorieTracker.Text = "Calorie Tracker";
+            btnCalorieTracker.Text = "  Calorie Tracker";
             btnCalorieTracker.TextAlign = ContentAlignment.MiddleLeft;
+            btnCalorieTracker.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnCalorieTracker.UseVisualStyleBackColor = true;
             btnCalorieTracker.Click += btnCalorieTracker_Click;
             // 
@@ -257,12 +282,16 @@
             btnMyOrders.FlatStyle = FlatStyle.Flat;
             btnMyOrders.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnMyOrders.ForeColor = Color.DarkSlateGray;
-            btnMyOrders.Location = new Point(11, 250);
+            btnMyOrders.Image = (Image)resources.GetObject("btnMyOrders.Image");
+            btnMyOrders.ImageAlign = ContentAlignment.MiddleLeft;
+            btnMyOrders.Location = new Point(3, 250);
             btnMyOrders.Name = "btnMyOrders";
-            btnMyOrders.Size = new Size(181, 42);
+            btnMyOrders.Padding = new Padding(10, 0, 0, 0);
+            btnMyOrders.Size = new Size(200, 42);
             btnMyOrders.TabIndex = 2;
-            btnMyOrders.Text = "My Orders";
+            btnMyOrders.Text = "  My Orders";
             btnMyOrders.TextAlign = ContentAlignment.MiddleLeft;
+            btnMyOrders.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnMyOrders.UseVisualStyleBackColor = true;
             btnMyOrders.Click += btnMyOrders_Click;
             // 
@@ -273,12 +302,16 @@
             btnOrderFood.FlatStyle = FlatStyle.Flat;
             btnOrderFood.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnOrderFood.ForeColor = Color.DarkSlateGray;
-            btnOrderFood.Location = new Point(11, 202);
+            btnOrderFood.Image = (Image)resources.GetObject("btnOrderFood.Image");
+            btnOrderFood.ImageAlign = ContentAlignment.MiddleLeft;
+            btnOrderFood.Location = new Point(3, 202);
             btnOrderFood.Name = "btnOrderFood";
-            btnOrderFood.Size = new Size(181, 42);
-            btnOrderFood.TabIndex = 1;
-            btnOrderFood.Text = "Order Food";
+            btnOrderFood.Padding = new Padding(10, 0, 0, 0);
+            btnOrderFood.Size = new Size(200, 42);
+            btnOrderFood.TabIndex = 0;
+            btnOrderFood.Text = "  Order Food";
             btnOrderFood.TextAlign = ContentAlignment.MiddleLeft;
+            btnOrderFood.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnOrderFood.UseVisualStyleBackColor = true;
             btnOrderFood.Click += btnOrderFood_Click_1;
             // 
@@ -289,18 +322,23 @@
             btnHome.FlatStyle = FlatStyle.Flat;
             btnHome.Font = new Font("Microsoft Sans Serif", 9.75F);
             btnHome.ForeColor = Color.DarkSlateGray;
-            btnHome.Location = new Point(11, 154);
+            btnHome.Image = (Image)resources.GetObject("btnHome.Image");
+            btnHome.ImageAlign = ContentAlignment.MiddleLeft;
+            btnHome.Location = new Point(3, 154);
             btnHome.Name = "btnHome";
-            btnHome.Size = new Size(181, 42);
+            btnHome.Padding = new Padding(10, 0, 0, 0);
+            btnHome.Size = new Size(200, 42);
             btnHome.TabIndex = 0;
-            btnHome.Text = "Home";
+            btnHome.Text = "  Home";
             btnHome.TextAlign = ContentAlignment.MiddleLeft;
-            btnHome.UseVisualStyleBackColor = true;
+            btnHome.TextImageRelation = TextImageRelation.ImageBeforeText;
+            btnHome.UseVisualStyleBackColor = false;
             btnHome.Click += btnHome_Click;
             // 
             // pnlProfile
             // 
             pnlProfile.BackColor = Color.White;
+            pnlProfile.BorderStyle = BorderStyle.FixedSingle;
             pnlProfile.Controls.Add(pnlContent);
             pnlProfile.Controls.Add(lblUserRole);
             pnlProfile.Controls.Add(lblUserName);
@@ -334,6 +372,7 @@
             // 
             lblUserName.AutoSize = true;
             lblUserName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUserName.ForeColor = Color.DarkSlateGray;
             lblUserName.ImageAlign = ContentAlignment.MiddleRight;
             lblUserName.Location = new Point(696, 15);
             lblUserName.Name = "lblUserName";
