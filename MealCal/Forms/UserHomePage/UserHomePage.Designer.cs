@@ -1,6 +1,6 @@
 ﻿namespace MealCal
 {
-    partial class OrderingForm
+    partial class UserHomePage
     {
         /// <summary>
         /// Required designer variable.
@@ -28,7 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(OrderingForm));
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserHomePage));
             menuStripOrder = new MenuStrip();
             rewardsToolStripMenuItem1 = new ToolStripMenuItem();
             reportsToolStripMenuItem = new ToolStripMenuItem();
@@ -51,10 +52,16 @@
             lblUserRole = new Label();
             lblUserName = new Label();
             pnlFoodContent = new Panel();
+            pnlToastNotifications = new Panel();
+            lblToastMessage = new Label();
+            lblToastTitle = new Label();
+            btnToastClose = new Button();
+            toastTimer = new System.Windows.Forms.Timer(components);
             menuStripOrder.SuspendLayout();
             pnlSidebar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             pnlProfile.SuspendLayout();
+            pnlToastNotifications.SuspendLayout();
             SuspendLayout();
             // 
             // menuStripOrder
@@ -62,11 +69,12 @@
             menuStripOrder.AutoSize = false;
             menuStripOrder.BackColor = Color.White;
             menuStripOrder.Items.AddRange(new ToolStripItem[] { rewardsToolStripMenuItem1, reportsToolStripMenuItem, helpToolStripMenuItem, helpToolStripMenuItem1 });
-            menuStripOrder.Location = new Point(0, 0);
+            menuStripOrder.Location = new Point(200, 0);
             menuStripOrder.Name = "menuStripOrder";
-            menuStripOrder.Size = new Size(1084, 30);
+            menuStripOrder.Size = new Size(884, 30);
             menuStripOrder.TabIndex = 0;
             menuStripOrder.Text = "menuStrip";
+            menuStripOrder.ItemClicked += menuStripOrder_ItemClicked;
             // 
             // rewardsToolStripMenuItem1
             // 
@@ -121,9 +129,9 @@
             pnlSidebar.Controls.Add(btnOrderFood);
             pnlSidebar.Controls.Add(btnHome);
             pnlSidebar.Dock = DockStyle.Left;
-            pnlSidebar.Location = new Point(0, 30);
+            pnlSidebar.Location = new Point(0, 0);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Size = new Size(200, 711);
+            pnlSidebar.Size = new Size(200, 741);
             pnlSidebar.TabIndex = 2;
             // 
             // pictureBox3
@@ -374,30 +382,82 @@
             // 
             // pnlFoodContent
             // 
-            pnlFoodContent.AutoSize = true;
-            pnlFoodContent.BackColor = Color.WhiteSmoke;
-            pnlFoodContent.Dock = DockStyle.Fill;
+            pnlFoodContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlFoodContent.BorderStyle = BorderStyle.FixedSingle;
             pnlFoodContent.Location = new Point(200, 90);
             pnlFoodContent.Name = "pnlFoodContent";
-            pnlFoodContent.Size = new Size(884, 651);
+            pnlFoodContent.Size = new Size(884, 741);
             pnlFoodContent.TabIndex = 4;
+            pnlFoodContent.Visible = false;
             // 
-            // OrderingForm
+            // pnlToastNotifications
+            // 
+            pnlToastNotifications.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            pnlToastNotifications.BackColor = Color.White;
+            pnlToastNotifications.Controls.Add(lblToastMessage);
+            pnlToastNotifications.Controls.Add(lblToastTitle);
+            pnlToastNotifications.Controls.Add(btnToastClose);
+            pnlToastNotifications.Location = new Point(720, 96);
+            pnlToastNotifications.Name = "pnlToastNotifications";
+            pnlToastNotifications.Size = new Size(350, 95);
+            pnlToastNotifications.TabIndex = 0;
+            pnlToastNotifications.Paint += pnlToastNotifications_Paint;
+            // 
+            // lblToastMessage
+            // 
+            lblToastMessage.Location = new Point(16, 50);
+            lblToastMessage.Name = "lblToastMessage";
+            lblToastMessage.Size = new Size(241, 35);
+            lblToastMessage.TabIndex = 1;
+            // 
+            // lblToastTitle
+            // 
+            lblToastTitle.BackColor = Color.White;
+            lblToastTitle.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+            lblToastTitle.ForeColor = Color.Orange;
+            lblToastTitle.Location = new Point(16, 11);
+            lblToastTitle.Name = "lblToastTitle";
+            lblToastTitle.Size = new Size(120, 28);
+            lblToastTitle.TabIndex = 1;
+            lblToastTitle.Click += lblToastTittle_Click;
+            // 
+            // btnToastClose
+            // 
+            btnToastClose.FlatAppearance.BorderColor = Color.White;
+            btnToastClose.FlatAppearance.BorderSize = 0;
+            btnToastClose.FlatAppearance.MouseDownBackColor = Color.White;
+            btnToastClose.FlatAppearance.MouseOverBackColor = Color.White;
+            btnToastClose.FlatStyle = FlatStyle.Flat;
+            btnToastClose.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnToastClose.Location = new Point(321, 3);
+            btnToastClose.Name = "btnToastClose";
+            btnToastClose.Size = new Size(25, 25);
+            btnToastClose.TabIndex = 1;
+            btnToastClose.Text = "X";
+            btnToastClose.UseVisualStyleBackColor = false;
+            btnToastClose.Click += btnToastClose_Click;
+            // 
+            // toastTimer
+            // 
+            toastTimer.Interval = 3500;
+            // 
+            // UserHomePage
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             BackColor = Color.FloralWhite;
             ClientSize = new Size(1084, 741);
-            Controls.Add(pnlFoodContent);
             Controls.Add(pnlProfile);
-            Controls.Add(pnlSidebar);
             Controls.Add(menuStripOrder);
+            Controls.Add(pnlToastNotifications);
+            Controls.Add(pnlFoodContent);
+            Controls.Add(pnlSidebar);
             MainMenuStrip = menuStripOrder;
             MinimumSize = new Size(1100, 650);
-            Name = "OrderingForm";
+            Name = "UserHomePage";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "OrderingForm";
+            Text = "UserHomePage";
             WindowState = FormWindowState.Maximized;
             menuStripOrder.ResumeLayout(false);
             menuStripOrder.PerformLayout();
@@ -406,8 +466,8 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             pnlProfile.ResumeLayout(false);
             pnlProfile.PerformLayout();
+            pnlToastNotifications.ResumeLayout(false);
             ResumeLayout(false);
-            PerformLayout();
         }
 
         #endregion
@@ -434,5 +494,10 @@
         private Label lblUserRole;
         private Panel pnlContent;
         private Panel pnlFoodContent;
+        private Panel pnlToastNotifications;
+        private Button btnToastClose;
+        private Label lblToastMessage;
+        private Label lblToastTitle;
+        private System.Windows.Forms.Timer toastTimer;
     }
 }
