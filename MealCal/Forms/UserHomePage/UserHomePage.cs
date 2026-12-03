@@ -1,20 +1,13 @@
-﻿
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
+﻿using System;
 using System.Drawing;
-using System.Text;
 using System.Windows.Forms;
 
 namespace MealCal
 {
     public partial class UserHomePage : Form
     {
-        // Controls the toast notification border color
         private Color toastBorderColor = Color.DarkOrange;
 
-        // Constructor
         public UserHomePage()
         {
             InitializeComponent();
@@ -27,18 +20,13 @@ namespace MealCal
                 pnlProfile.Bottom + 8
             );
 
-            // Hide notification when the application starts
             pnlToastNotifications.Visible = false;
-
-            // Toast panel appearance
             pnlToastNotifications.BackColor = Color.White;
             pnlToastNotifications.BorderStyle = BorderStyle.None;
 
-            // Configure notification timer
             toastTimer.Interval = 3500;
             toastTimer.Stop();
 
-            // Connect notification events
             pnlToastNotifications.Paint -= pnlToastNotifications_Paint;
             pnlToastNotifications.Paint += pnlToastNotifications_Paint;
 
@@ -48,49 +36,36 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            // Load the food ordering page
             LoadPage(new UserFoodControl());
             SetActiveButton(btnHome);
 
-            // Keep notification above other controls
             pnlToastNotifications.BringToFront();
         }
 
-        // Displays the toast notification
+        // SHOW TOAST NOTIFICATION
         public void ShowToast(
             string title,
             string message,
             bool isOutOfStock = false)
         {
-            // Set notification text
             lblToastTitle.Text = title;
             lblToastMessage.Text = message;
 
-            // Change notification color
-            if (isOutOfStock)
-            {
-                toastBorderColor = Color.Firebrick;
-            }
-            else
-            {
-                toastBorderColor = Color.DarkOrange;
-            }
+            toastBorderColor = isOutOfStock
+                ? Color.Firebrick
+                : Color.DarkOrange;
 
             lblToastTitle.ForeColor = toastBorderColor;
 
-            // Display notification
             pnlToastNotifications.Visible = true;
             pnlToastNotifications.BringToFront();
-
-            // Redraw the colored border
             pnlToastNotifications.Invalidate();
 
-            // Restart timer
             toastTimer.Stop();
             toastTimer.Start();
         }
 
-        // Draws the colored notification border
+        // DRAW TOAST BORDER
         private void pnlToastNotifications_Paint(
             object? sender, PaintEventArgs e)
         {
@@ -106,52 +81,48 @@ namespace MealCal
             }
         }
 
-        // Automatically hides notification after 3.5 seconds
+        // HIDE TOAST AFTER 3.5 SECONDS
         private void toastTimer_Tick(object? sender, EventArgs e)
         {
             toastTimer.Stop();
             pnlToastNotifications.Visible = false;
         }
 
-        // Closes notification when X is clicked
+        // CLOSE TOAST
         private void btnToastClose_Click(object? sender, EventArgs e)
         {
             toastTimer.Stop();
             pnlToastNotifications.Visible = false;
         }
 
-        // Switches between dashboard pages
+        // SWITCH PAGES
         private void LoadPage(UserControl page)
         {
             pnlFoodContent.SuspendLayout();
-
             pnlFoodContent.Controls.Clear();
 
             page.Dock = DockStyle.Fill;
-
             pnlFoodContent.Controls.Add(page);
-
-            // Make the content panel visible
             pnlFoodContent.Visible = true;
 
             pnlFoodContent.ResumeLayout();
         }
 
-        // Loads the home page
+        // HOME
         private void btnHome_Click(object sender, EventArgs e)
         {
             LoadPage(new HomeControl());
             SetActiveButton(btnHome);
         }
 
-        // Loads the food ordering page
+        // ORDER FOOD
         private void btnOrderFood_Click_1(object sender, EventArgs e)
         {
             LoadPage(new UserFoodControl());
             SetActiveButton(btnOrderFood);
         }
 
-        // Highlights the selected sidebar button
+        // SIDEBAR BUTTON STYLING
         private void SetActiveButton(Button activeButton)
         {
             Button[] buttons =
@@ -168,67 +139,98 @@ namespace MealCal
 
             foreach (Button btn in buttons)
             {
-                btn.BackColor = Color.WhiteSmoke;
-                btn.ForeColor = Color.DarkSlateGray;
-                btn.Font = new Font("Segoe UI", 9.5F);
-            }
+                bool isActive = btn == activeButton;
 
-            activeButton.BackColor = Color.OrangeRed;
-            activeButton.ForeColor = Color.White;
-            activeButton.Font = new Font(
-                "Segoe UI", 9.5F, FontStyle.Bold);
+                btn.BackColor = Color.White;
+                btn.ForeColor = Color.DarkSlateGray;
+
+                btn.Font = new Font(
+                    "Segoe UI",
+                    9.5F,
+                    FontStyle.Regular
+                );
+
+                if (isActive)
+                {
+                    btn.BackColor = Color.MistyRose;
+
+                    btn.Font = new Font(
+                        "Segoe UI",
+                        9.5F,
+                        FontStyle.Bold
+                    );
+                }
+            }
         }
 
-        // Loads My Orders
+        // MY ORDERS
         private void btnMyOrders_Click(object sender, EventArgs e)
         {
             LoadPage(new MyOrdersControl());
             SetActiveButton(btnMyOrders);
         }
 
-        // Loads Calorie Tracker
+        // CALORIE TRACKER
         private void btnCalorieTracker_Click(object sender, EventArgs e)
         {
             LoadPage(new CalorieTrackerControl());
             SetActiveButton(btnCalorieTracker);
         }
 
-        // Loads Rewards
+        // REWARDS
         private void btnRewards_Click(object sender, EventArgs e)
         {
             LoadPage(new RewardsControl());
             SetActiveButton(btnRewards);
         }
 
-        // Loads Feedback
+        // FEEDBACK
         private void btnFeedback_Click(object sender, EventArgs e)
         {
             LoadPage(new FeedbackControl());
             SetActiveButton(btnFeedback);
         }
 
-        // Loads Profile
+        // PROFILE
         private void btnProfile_Click(object sender, EventArgs e)
         {
             LoadPage(new ProfileControl());
             SetActiveButton(btnProfile);
         }
 
-        // Loads Settings
+        // SETTINGS
         private void btnSettings_Click(object sender, EventArgs e)
         {
             LoadPage(new SettingsControl());
             SetActiveButton(btnSettings);
         }
 
-        // Existing label click event
+        // LOGOUT
+        private void btnLogout_Click(object? sender, EventArgs e)
+        {
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to log out?",
+                "Confirm Logout",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (result == DialogResult.Yes)
+            {
+                LoginForm login = new LoginForm();
+                login.Show();
+
+                this.Close();
+            }
+        }
+
         private void lblToastTittle_Click(object sender, EventArgs e)
         {
         }
 
-        private void menuStripOrder_ItemClicked(object sender, ToolStripItemClickedEventArgs e)
+        private void menuStripOrder_ItemClicked(
+            object sender, ToolStripItemClickedEventArgs e)
         {
-
         }
     }
 }
