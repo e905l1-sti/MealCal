@@ -11,7 +11,8 @@ namespace MealCal
             InitializeComponent();
             CenterLoginPanel();
 
-            lblCreateAccount.Click += btnRegister_Click;
+            btnLogin.Click += btnLogin_Click;
+            lblCreateAccount.Click += lblCreateAccount_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             this.Resize += LoginForm_Resize;
         }
@@ -119,17 +120,7 @@ namespace MealCal
         }
 
         // the register button below the login
-        private void btnRegister_Click(object? sender, EventArgs e)
-        {
-            this.Hide();
-
-            using (RegisterForm registerForm = new RegisterForm())
-            {
-                registerForm.ShowDialog();
-            }
-
-            this.Show();
-        }
+       
 
         // keeps the login panel centered when the background is resized
         private void pbBackground_Resize(object sender, EventArgs e)
@@ -140,9 +131,12 @@ namespace MealCal
         // opens the registration form when create account is clicked
         private void lblCreateAccount_Click(object sender, EventArgs e)
         {
-            RegisterForm register = new RegisterForm();
-
-            register.ShowDialog(this);
+            using (RegisterForm register = new RegisterForm())
+            {
+                this.Hide();
+                register.ShowDialog(this);
+                this.Show();
+            }
         }
         private void lblWelcome_Click(object sender, EventArgs e)
         {
