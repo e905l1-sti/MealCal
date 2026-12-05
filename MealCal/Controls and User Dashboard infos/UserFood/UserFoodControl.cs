@@ -294,7 +294,7 @@ namespace MealCal
             }
         }
 
-            private void FilterFoodItems(string category)
+        private void FilterFoodItems(string category)
         {
             string searchText = txtSearchMenu.Text.Trim().ToLower();
 
@@ -319,7 +319,7 @@ namespace MealCal
                 }
             }
         }
-        
+
         private void txtSearchMenu_TextChanged(object sender, EventArgs e)
         {
             FilterFoodItems(
@@ -328,6 +328,21 @@ namespace MealCal
                 btnSnacks.BackColor == Color.OrangeRed ? "Snacks" :
                 "Beverages"
                 );
+        }
+
+        private void label112_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label109_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label107_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
