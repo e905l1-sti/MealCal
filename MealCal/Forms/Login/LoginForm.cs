@@ -36,7 +36,7 @@ namespace MealCal
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
-        // checking for account to login
+        // Checking account and opening the correct dashboard
         private void btnLogin_Click(object? sender, EventArgs e)
         {
             string email = txtEmail.Text.Trim();
@@ -54,36 +54,68 @@ namespace MealCal
                 {
                     con.Open();
 
-                    // checks whether a record exists
-                    string query = "SELECT COUNT(*) FROM Users WHERE email = @email AND password_hash = @password";
+                    // Get the account role
+                    string query = @"
+                SELECT role_id
+                FROM Users
+                WHERE email = @email
+                AND password_hash = @password";
 
-                    SqlCommand cmd = new SqlCommand(query, con);
-
-                    cmd.Parameters.AddWithValue("@email", email);
-                    cmd.Parameters.AddWithValue("@password", password);
-
-                    // checks number of matching accounts
-                    int count = (int)cmd.ExecuteScalar();
-
-                    // checks if matching account was found then logged in to the ordering form/dashboard
-                    if (count > 0)
+                    using (SqlCommand cmd = new SqlCommand(query, con))
                     {
-                        UserHomePage ordering = new UserHomePage();
+                        cmd.Parameters.AddWithValue("@email", email);
+                        cmd.Parameters.AddWithValue("@password", password);
 
-                        ordering.FormClosed += (s, args) => this.Close();
+                        object? result = cmd.ExecuteScalar();
 
-                        ordering.Show();
+                        if (result == null || result == DBNull.Value)
+                        {
+                            MessageBox.Show("Invalid email or password.");
+                            return;
+                        }
+
+                        int roleId = Convert.ToInt32(result);
+
+                        Form? dashboard = null;
+
+                        // Open dashboard based on account role
+                        switch (roleId)
+                        {
+                            case 1:
+                                // Student
+                                dashboard = new UserHomePage();
+                                break;
+
+                            case 2:
+                                // Canteen Staff
+                                dashboard = new MealCal.Forms.StaffHomePage.StaffHomePage();
+                                break;
+
+                            case 3:
+                                // Admin (temporarily using Staff Dashboard)
+                                dashboard = new MealCal.Forms.AdminHomePage.AdminHomePage();
+                                break;
+
+                            default:
+                                MessageBox.Show("Invalid account role.");
+                                return;
+                        }
+
+                        // Return to LoginForm when dashboard closes
+                        dashboard.FormClosed += (s, args) =>
+                        {
+                            this.Show();
+                            txtPassword.Clear();
+                        };
+
                         this.Hide();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Invalid email or password.");
+                        dashboard.Show();
                     }
                 }
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                MessageBox.Show("Login failed: " + ex.Message);
             }
         }
 

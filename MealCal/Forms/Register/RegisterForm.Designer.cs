@@ -30,20 +30,20 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RegisterForm));
             pnlRegister = new Panel();
+            txtFullName = new TextBox();
             lblBackToLogin = new Label();
+            txtConfirmPassword = new TextBox();
             pictureBox3 = new PictureBox();
+            lblConfirmPassword = new Label();
             label3 = new Label();
             btnRegister = new Button();
             chkShowPassword = new CheckBox();
-            txtConfirmPassword = new TextBox();
-            label2 = new Label();
             txtPassword = new TextBox();
             label1 = new Label();
             txtEmail = new TextBox();
             lblEmail = new Label();
-            txtFullName = new TextBox();
-            lblFullName = new Label();
             lblWelcome = new Label();
+            label2 = new Label();
             pnlRegister.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
@@ -51,24 +51,35 @@
             // pnlRegister
             // 
             pnlRegister.BackColor = Color.White;
+            pnlRegister.Controls.Add(label2);
+            pnlRegister.Controls.Add(txtFullName);
             pnlRegister.Controls.Add(lblBackToLogin);
+            pnlRegister.Controls.Add(txtConfirmPassword);
             pnlRegister.Controls.Add(pictureBox3);
+            pnlRegister.Controls.Add(lblConfirmPassword);
             pnlRegister.Controls.Add(label3);
             pnlRegister.Controls.Add(btnRegister);
             pnlRegister.Controls.Add(chkShowPassword);
-            pnlRegister.Controls.Add(txtConfirmPassword);
-            pnlRegister.Controls.Add(label2);
             pnlRegister.Controls.Add(txtPassword);
             pnlRegister.Controls.Add(label1);
             pnlRegister.Controls.Add(txtEmail);
             pnlRegister.Controls.Add(lblEmail);
-            pnlRegister.Controls.Add(txtFullName);
-            pnlRegister.Controls.Add(lblFullName);
             pnlRegister.Controls.Add(lblWelcome);
             pnlRegister.Location = new Point(258, 46);
             pnlRegister.Name = "pnlRegister";
-            pnlRegister.Size = new Size(375, 494);
+            pnlRegister.Size = new Size(375, 510);
             pnlRegister.TabIndex = 0;
+            pnlRegister.Paint += pnlRegister_Paint;
+            // 
+            // txtFullName
+            // 
+            txtFullName.BorderStyle = BorderStyle.FixedSingle;
+            txtFullName.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtFullName.ForeColor = Color.SlateGray;
+            txtFullName.Location = new Point(41, 222);
+            txtFullName.Name = "txtFullName";
+            txtFullName.Size = new Size(281, 27);
+            txtFullName.TabIndex = 25;
             // 
             // lblBackToLogin
             // 
@@ -77,12 +88,22 @@
             lblBackToLogin.Cursor = Cursors.Hand;
             lblBackToLogin.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBackToLogin.ForeColor = Color.OrangeRed;
-            lblBackToLogin.Location = new Point(230, 454);
+            lblBackToLogin.Location = new Point(222, 475);
             lblBackToLogin.Name = "lblBackToLogin";
             lblBackToLogin.Size = new Size(40, 15);
             lblBackToLogin.TabIndex = 24;
             lblBackToLogin.Text = "Log in";
             lblBackToLogin.Click += lblBackToLogin_Click;
+            // 
+            // txtConfirmPassword
+            // 
+            txtConfirmPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtConfirmPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtConfirmPassword.ForeColor = Color.SlateGray;
+            txtConfirmPassword.Location = new Point(41, 378);
+            txtConfirmPassword.Name = "txtConfirmPassword";
+            txtConfirmPassword.Size = new Size(281, 27);
+            txtConfirmPassword.TabIndex = 16;
             // 
             // pictureBox3
             // 
@@ -95,13 +116,24 @@
             pictureBox3.TabIndex = 22;
             pictureBox3.TabStop = false;
             // 
+            // lblConfirmPassword
+            // 
+            lblConfirmPassword.AutoSize = true;
+            lblConfirmPassword.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblConfirmPassword.ForeColor = Color.SlateGray;
+            lblConfirmPassword.Location = new Point(41, 358);
+            lblConfirmPassword.Name = "lblConfirmPassword";
+            lblConfirmPassword.Size = new Size(120, 17);
+            lblConfirmPassword.TabIndex = 17;
+            lblConfirmPassword.Text = "Confirm Password";
+            // 
             // label3
             // 
             label3.AutoSize = true;
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.DimGray;
-            label3.Location = new Point(92, 454);
+            label3.Location = new Point(84, 475);
             label3.Name = "label3";
             label3.Size = new Size(142, 15);
             label3.TabIndex = 20;
@@ -114,7 +146,7 @@
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegister.ForeColor = SystemColors.ControlLightLight;
-            btnRegister.Location = new Point(41, 404);
+            btnRegister.Location = new Point(41, 436);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(281, 36);
             btnRegister.TabIndex = 19;
@@ -125,40 +157,19 @@
             // 
             chkShowPassword.AutoSize = true;
             chkShowPassword.ForeColor = Color.SlateGray;
-            chkShowPassword.Location = new Point(41, 379);
+            chkShowPassword.Location = new Point(214, 411);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(108, 19);
             chkShowPassword.TabIndex = 18;
             chkShowPassword.Text = "Show password";
             chkShowPassword.UseVisualStyleBackColor = true;
             // 
-            // txtConfirmPassword
-            // 
-            txtConfirmPassword.BorderStyle = BorderStyle.FixedSingle;
-            txtConfirmPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtConfirmPassword.ForeColor = Color.SlateGray;
-            txtConfirmPassword.Location = new Point(41, 346);
-            txtConfirmPassword.Name = "txtConfirmPassword";
-            txtConfirmPassword.Size = new Size(281, 27);
-            txtConfirmPassword.TabIndex = 16;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.SlateGray;
-            label2.Location = new Point(41, 326);
-            label2.Name = "label2";
-            label2.Size = new Size(120, 17);
-            label2.TabIndex = 17;
-            label2.Text = "Confirm Password";
-            // 
             // txtPassword
             // 
             txtPassword.BorderStyle = BorderStyle.FixedSingle;
             txtPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPassword.ForeColor = Color.SlateGray;
-            txtPassword.Location = new Point(41, 295);
+            txtPassword.Location = new Point(41, 326);
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(281, 27);
             txtPassword.TabIndex = 14;
@@ -168,7 +179,7 @@
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.SlateGray;
-            label1.Location = new Point(41, 275);
+            label1.Location = new Point(41, 306);
             label1.Name = "label1";
             label1.Size = new Size(66, 17);
             label1.TabIndex = 15;
@@ -179,7 +190,7 @@
             txtEmail.BorderStyle = BorderStyle.FixedSingle;
             txtEmail.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtEmail.ForeColor = Color.SlateGray;
-            txtEmail.Location = new Point(41, 245);
+            txtEmail.Location = new Point(41, 275);
             txtEmail.Name = "txtEmail";
             txtEmail.Size = new Size(281, 27);
             txtEmail.TabIndex = 12;
@@ -189,43 +200,33 @@
             lblEmail.AutoSize = true;
             lblEmail.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblEmail.ForeColor = Color.SlateGray;
-            lblEmail.Location = new Point(41, 225);
+            lblEmail.Location = new Point(41, 255);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new Size(95, 17);
             lblEmail.TabIndex = 13;
             lblEmail.Text = "Email Address";
-            // 
-            // txtFullName
-            // 
-            txtFullName.BorderStyle = BorderStyle.FixedSingle;
-            txtFullName.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtFullName.ForeColor = Color.SlateGray;
-            txtFullName.Location = new Point(41, 195);
-            txtFullName.Name = "txtFullName";
-            txtFullName.Size = new Size(281, 27);
-            txtFullName.TabIndex = 10;
-            // 
-            // lblFullName
-            // 
-            lblFullName.AutoSize = true;
-            lblFullName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lblFullName.ForeColor = Color.SlateGray;
-            lblFullName.Location = new Point(41, 175);
-            lblFullName.Name = "lblFullName";
-            lblFullName.Size = new Size(71, 17);
-            lblFullName.TabIndex = 11;
-            lblFullName.Text = "Full Name";
             // 
             // lblWelcome
             // 
             lblWelcome.AutoSize = true;
             lblWelcome.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblWelcome.ForeColor = Color.OrangeRed;
-            lblWelcome.Location = new Point(91, 143);
+            lblWelcome.Location = new Point(103, 146);
             lblWelcome.Name = "lblWelcome";
             lblWelcome.Size = new Size(175, 25);
             lblWelcome.TabIndex = 9;
             lblWelcome.Text = "Create an Account";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.SlateGray;
+            label2.Location = new Point(41, 202);
+            label2.Name = "label2";
+            label2.Size = new Size(71, 17);
+            label2.TabIndex = 26;
+            label2.Text = "Full Name";
             // 
             // RegisterForm
             // 
@@ -253,12 +254,10 @@
 
         private Panel pnlRegister;
         private Label lblWelcome;
-        private TextBox txtFullName;
-        private Label lblFullName;
         private TextBox txtEmail;
         private Label lblEmail;
         private TextBox txtConfirmPassword;
-        private Label label2;
+        private Label lblConfirmPassword;
         private TextBox txtPassword;
         private Label label1;
         private CheckBox chkShowPassword;
@@ -266,5 +265,7 @@
         private Button btnRegister;
         private PictureBox pictureBox3;
         private Label lblBackToLogin;
+        private TextBox txtFullName;
+        private Label label2;
     }
 }
