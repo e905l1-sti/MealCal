@@ -70,54 +70,63 @@
             label63 = new Label();
             flpFoodItems = new FlowLayoutPanel();
             panel2 = new Panel();
+            lblPointsHotsilog = new Label();
             pictureBox80 = new PictureBox();
             label241 = new Label();
             label242 = new Label();
             label243 = new Label();
             button79 = new Button();
             panel3 = new Panel();
+            lblPointsLongsilog = new Label();
             pictureBox1 = new PictureBox();
             label1 = new Label();
             label2 = new Label();
             label244 = new Label();
             button80 = new Button();
             panel4 = new Panel();
+            lblPointsTapsilog = new Label();
             pictureBox81 = new PictureBox();
             label245 = new Label();
             label246 = new Label();
             label247 = new Label();
             button81 = new Button();
             panel5 = new Panel();
+            lblPointsTocilog = new Label();
             pictureBox2 = new PictureBox();
             label3 = new Label();
             label4 = new Label();
             label5 = new Label();
             button1 = new Button();
             panel6 = new Panel();
+            lblPointsCornsilog = new Label();
             pictureBox87 = new PictureBox();
             label263 = new Label();
             label264 = new Label();
             label265 = new Label();
             button87 = new Button();
             panel7 = new Panel();
+            lblPointsBangsilog = new Label();
             pictureBox88 = new PictureBox();
             label266 = new Label();
             label267 = new Label();
             label268 = new Label();
             button88 = new Button();
             panel8 = new Panel();
+            lblPointsSpamsilog = new Label();
             pictureBox3 = new PictureBox();
             label6 = new Label();
             label7 = new Label();
             label8 = new Label();
             button2 = new Button();
             panel9 = new Panel();
+            label112 = new Label();
             pictureBox4 = new PictureBox();
-            label9 = new Label();
+            lblPointsShanghaisilog = new Label();
             label10 = new Label();
             label11 = new Label();
             button3 = new Button();
             panel10 = new Panel();
+            lblPointsMalingsilog = new Label();
             pictureBox5 = new PictureBox();
             label12 = new Label();
             label13 = new Label();
@@ -129,169 +138,198 @@
             label16 = new Label();
             label17 = new Label();
             button5 = new Button();
+            lblPointsHamonadosilog = new Label();
             panel12 = new Panel();
+            lblPointsPorksilog = new Label();
             pictureBox7 = new PictureBox();
             label18 = new Label();
             label19 = new Label();
             label20 = new Label();
             button6 = new Button();
             panel13 = new Panel();
+            lblPointsChicksilog = new Label();
             pictureBox8 = new PictureBox();
             label21 = new Label();
             label22 = new Label();
             label23 = new Label();
             button7 = new Button();
             panel14 = new Panel();
+            lblPointsAdobosilog = new Label();
             pictureBox9 = new PictureBox();
             label24 = new Label();
             label25 = new Label();
             label26 = new Label();
             button8 = new Button();
             panel15 = new Panel();
+            lblPointsBurgersilog = new Label();
             pictureBox10 = new PictureBox();
             label27 = new Label();
             label28 = new Label();
             label29 = new Label();
             button9 = new Button();
             panel16 = new Panel();
+            lblPointsSisigsilog = new Label();
             pictureBox11 = new PictureBox();
             label30 = new Label();
             label31 = new Label();
             label32 = new Label();
             button10 = new Button();
             panel17 = new Panel();
+            lblPointsVcut = new Label();
             pictureBox12 = new PictureBox();
             label33 = new Label();
             label34 = new Label();
             label35 = new Label();
             button11 = new Button();
             panel18 = new Panel();
+            lblPointsPiattos = new Label();
             pictureBox13 = new PictureBox();
             label36 = new Label();
             label37 = new Label();
             label38 = new Label();
             button12 = new Button();
             panel19 = new Panel();
+            lblPointsCloverChips = new Label();
             pictureBox14 = new PictureBox();
             label39 = new Label();
             label40 = new Label();
             label41 = new Label();
             button13 = new Button();
             panel20 = new Panel();
+            lblPointsNova = new Label();
             pictureBox15 = new PictureBox();
             label42 = new Label();
             label43 = new Label();
             label44 = new Label();
             button14 = new Button();
             panel21 = new Panel();
+            lblPointsChippy = new Label();
             pictureBox16 = new PictureBox();
             label45 = new Label();
             label46 = new Label();
             label47 = new Label();
             button15 = new Button();
             panel22 = new Panel();
+            lblPointsCheezy = new Label();
             pictureBox17 = new PictureBox();
             label48 = new Label();
             label49 = new Label();
             label50 = new Label();
             button16 = new Button();
             panel23 = new Panel();
+            lblPointsPillows = new Label();
             pictureBox18 = new PictureBox();
             label51 = new Label();
             label52 = new Label();
             label53 = new Label();
             button17 = new Button();
             panel24 = new Panel();
+            lblPointsOishiPrawnCrackers = new Label();
             pictureBox19 = new PictureBox();
             label54 = new Label();
             label55 = new Label();
             label56 = new Label();
             button18 = new Button();
             panel25 = new Panel();
+            lblPointsNagaraya = new Label();
             pictureBox20 = new PictureBox();
             label57 = new Label();
             label58 = new Label();
             label59 = new Label();
             button19 = new Button();
             panel26 = new Panel();
+            lblPointsMobys = new Label();
             pictureBox21 = new PictureBox();
             label64 = new Label();
             label65 = new Label();
             label66 = new Label();
             button20 = new Button();
             panel27 = new Panel();
+            lblPointsHamCheeseBread = new Label();
             label67 = new Label();
             pictureBox22 = new PictureBox();
             label68 = new Label();
             label69 = new Label();
             button21 = new Button();
             panel28 = new Panel();
+            lblPointsCubhouseSandwich = new Label();
             pictureBox23 = new PictureBox();
             label70 = new Label();
             label71 = new Label();
             label72 = new Label();
             button22 = new Button();
             panel29 = new Panel();
+            lblPointsEggSandwich = new Label();
             pictureBox24 = new PictureBox();
             label73 = new Label();
             label74 = new Label();
             label75 = new Label();
             button23 = new Button();
             panel30 = new Panel();
+            lblPointsBurger = new Label();
             pictureBox25 = new PictureBox();
             label76 = new Label();
             label77 = new Label();
             label78 = new Label();
             button24 = new Button();
             panel31 = new Panel();
+            lblPointsCoke = new Label();
             pictureBox26 = new PictureBox();
             label79 = new Label();
             label80 = new Label();
             label81 = new Label();
             button25 = new Button();
             panel32 = new Panel();
+            lblPointsRoyal = new Label();
             pictureBox27 = new PictureBox();
             label82 = new Label();
             label83 = new Label();
             label84 = new Label();
             button26 = new Button();
             panel33 = new Panel();
+            lblPointsMountainDew = new Label();
             pictureBox28 = new PictureBox();
             label85 = new Label();
             label86 = new Label();
             label87 = new Label();
             button27 = new Button();
             panel34 = new Panel();
+            lblPointsHealthTea = new Label();
             pictureBox29 = new PictureBox();
             label88 = new Label();
             label89 = new Label();
             label90 = new Label();
             button28 = new Button();
             panel35 = new Panel();
+            lblPointsSprite = new Label();
             pictureBox30 = new PictureBox();
             label91 = new Label();
             label92 = new Label();
             label93 = new Label();
             button29 = new Button();
             panel36 = new Panel();
+            lblPointsChuckie = new Label();
             pictureBox31 = new PictureBox();
             label94 = new Label();
             label95 = new Label();
             label96 = new Label();
             button30 = new Button();
             panel37 = new Panel();
+            lblPointsZestoJuice = new Label();
             pictureBox32 = new PictureBox();
             label97 = new Label();
             label98 = new Label();
             label99 = new Label();
             button31 = new Button();
             panel38 = new Panel();
+            lblPointsC2GreenTea = new Label();
             pictureBox33 = new PictureBox();
             label100 = new Label();
             label101 = new Label();
             label102 = new Label();
             button32 = new Button();
             panel39 = new Panel();
+            label142 = new Label();
             pictureBox34 = new PictureBox();
             label103 = new Label();
             label104 = new Label();
@@ -480,6 +518,7 @@
             // 
             // pnlOrderSummary
             // 
+            pnlOrderSummary.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlOrderSummary.BackColor = Color.White;
             pnlOrderSummary.BorderStyle = BorderStyle.FixedSingle;
             pnlOrderSummary.Controls.Add(btnPlaceOrder);
@@ -495,9 +534,9 @@
             pnlOrderSummary.Controls.Add(lblItemsTotal);
             pnlOrderSummary.Controls.Add(dgvOrderSummary);
             pnlOrderSummary.Controls.Add(label60);
-            pnlOrderSummary.Location = new Point(595, 69);
+            pnlOrderSummary.Location = new Point(692, 69);
             pnlOrderSummary.Name = "pnlOrderSummary";
-            pnlOrderSummary.Size = new Size(439, 609);
+            pnlOrderSummary.Size = new Size(439, 1592);
             pnlOrderSummary.TabIndex = 11;
             // 
             // btnPlaceOrder
@@ -892,13 +931,14 @@
             flpFoodItems.Controls.Add(panel39);
             flpFoodItems.Location = new Point(14, 150);
             flpFoodItems.Name = "flpFoodItems";
-            flpFoodItems.Size = new Size(575, 1511);
+            flpFoodItems.Size = new Size(655, 1511);
             flpFoodItems.TabIndex = 10;
             // 
             // panel2
             // 
             panel2.BackColor = Color.White;
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(lblPointsHotsilog);
             panel2.Controls.Add(pictureBox80);
             panel2.Controls.Add(label241);
             panel2.Controls.Add(label242);
@@ -906,9 +946,22 @@
             panel2.Controls.Add(button79);
             panel2.Location = new Point(3, 3);
             panel2.Name = "panel2";
-            panel2.Size = new Size(135, 143);
+            panel2.Size = new Size(157, 143);
             panel2.TabIndex = 24;
             panel2.Tag = "Rice Meals";
+            // 
+            // lblPointsHotsilog
+            // 
+            lblPointsHotsilog.BackColor = Color.Honeydew;
+            lblPointsHotsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsHotsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsHotsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsHotsilog.Location = new Point(103, 91);
+            lblPointsHotsilog.Name = "lblPointsHotsilog";
+            lblPointsHotsilog.Size = new Size(49, 20);
+            lblPointsHotsilog.TabIndex = 19;
+            lblPointsHotsilog.Text = "5 pts";
+            lblPointsHotsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox80
             // 
@@ -916,7 +969,7 @@
             pictureBox80.Image = (Image)resources.GetObject("pictureBox80.Image");
             pictureBox80.Location = new Point(2, 0);
             pictureBox80.Name = "pictureBox80";
-            pictureBox80.Size = new Size(131, 84);
+            pictureBox80.Size = new Size(150, 84);
             pictureBox80.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox80.TabIndex = 14;
             pictureBox80.TabStop = false;
@@ -964,9 +1017,9 @@
             button79.FlatStyle = FlatStyle.Flat;
             button79.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button79.ForeColor = Color.Black;
-            button79.Location = new Point(79, 114);
+            button79.Location = new Point(81, 114);
             button79.Name = "button79";
-            button79.Size = new Size(50, 25);
+            button79.Size = new Size(71, 25);
             button79.TabIndex = 15;
             button79.Text = "+ Add";
             button79.TextAlign = ContentAlignment.BottomRight;
@@ -976,16 +1029,30 @@
             // 
             panel3.BackColor = Color.Transparent;
             panel3.BorderStyle = BorderStyle.FixedSingle;
+            panel3.Controls.Add(lblPointsLongsilog);
             panel3.Controls.Add(pictureBox1);
             panel3.Controls.Add(label1);
             panel3.Controls.Add(label2);
             panel3.Controls.Add(label244);
             panel3.Controls.Add(button80);
-            panel3.Location = new Point(144, 3);
+            panel3.Location = new Point(166, 3);
             panel3.Name = "panel3";
-            panel3.Size = new Size(135, 143);
+            panel3.Size = new Size(157, 143);
             panel3.TabIndex = 25;
             panel3.Tag = "Rice Meals";
+            // 
+            // lblPointsLongsilog
+            // 
+            lblPointsLongsilog.BackColor = Color.Honeydew;
+            lblPointsLongsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsLongsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsLongsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsLongsilog.Location = new Point(103, 91);
+            lblPointsLongsilog.Name = "lblPointsLongsilog";
+            lblPointsLongsilog.Size = new Size(49, 20);
+            lblPointsLongsilog.TabIndex = 20;
+            lblPointsLongsilog.Text = "5 pts";
+            lblPointsLongsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox1
             // 
@@ -993,7 +1060,7 @@
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(2, 0);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(131, 84);
+            pictureBox1.Size = new Size(150, 84);
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 14;
             pictureBox1.TabStop = false;
@@ -1043,7 +1110,7 @@
             button80.ForeColor = Color.Black;
             button80.Location = new Point(79, 114);
             button80.Name = "button80";
-            button80.Size = new Size(50, 25);
+            button80.Size = new Size(73, 25);
             button80.TabIndex = 15;
             button80.Text = "+ Add";
             button80.TextAlign = ContentAlignment.BottomRight;
@@ -1053,16 +1120,31 @@
             // 
             panel4.BackColor = Color.Transparent;
             panel4.BorderStyle = BorderStyle.FixedSingle;
+            panel4.Controls.Add(lblPointsTapsilog);
             panel4.Controls.Add(pictureBox81);
             panel4.Controls.Add(label245);
             panel4.Controls.Add(label246);
             panel4.Controls.Add(label247);
             panel4.Controls.Add(button81);
-            panel4.Location = new Point(285, 3);
+            panel4.Location = new Point(329, 3);
             panel4.Name = "panel4";
-            panel4.Size = new Size(135, 143);
+            panel4.Size = new Size(157, 143);
             panel4.TabIndex = 26;
             panel4.Tag = "Rice Meals";
+            // 
+            // lblPointsTapsilog
+            // 
+            lblPointsTapsilog.BackColor = Color.Honeydew;
+            lblPointsTapsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsTapsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsTapsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsTapsilog.Location = new Point(103, 87);
+            lblPointsTapsilog.Name = "lblPointsTapsilog";
+            lblPointsTapsilog.Size = new Size(49, 20);
+            lblPointsTapsilog.TabIndex = 21;
+            lblPointsTapsilog.Text = "6 pts";
+            lblPointsTapsilog.TextAlign = ContentAlignment.MiddleCenter;
+            lblPointsTapsilog.Click += label107_Click;
             // 
             // pictureBox81
             // 
@@ -1070,7 +1152,7 @@
             pictureBox81.Image = (Image)resources.GetObject("pictureBox81.Image");
             pictureBox81.Location = new Point(2, 0);
             pictureBox81.Name = "pictureBox81";
-            pictureBox81.Size = new Size(131, 84);
+            pictureBox81.Size = new Size(150, 84);
             pictureBox81.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox81.TabIndex = 14;
             pictureBox81.TabStop = false;
@@ -1118,9 +1200,9 @@
             button81.FlatStyle = FlatStyle.Flat;
             button81.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button81.ForeColor = Color.Black;
-            button81.Location = new Point(79, 114);
+            button81.Location = new Point(78, 113);
             button81.Name = "button81";
-            button81.Size = new Size(50, 25);
+            button81.Size = new Size(74, 25);
             button81.TabIndex = 15;
             button81.Text = "+ Add";
             button81.TextAlign = ContentAlignment.BottomRight;
@@ -1130,16 +1212,30 @@
             // 
             panel5.BackColor = Color.Transparent;
             panel5.BorderStyle = BorderStyle.FixedSingle;
+            panel5.Controls.Add(lblPointsTocilog);
             panel5.Controls.Add(pictureBox2);
             panel5.Controls.Add(label3);
             panel5.Controls.Add(label4);
             panel5.Controls.Add(label5);
             panel5.Controls.Add(button1);
-            panel5.Location = new Point(426, 3);
+            panel5.Location = new Point(492, 3);
             panel5.Name = "panel5";
-            panel5.Size = new Size(135, 143);
+            panel5.Size = new Size(157, 143);
             panel5.TabIndex = 47;
             panel5.Tag = "Rice Meals";
+            // 
+            // lblPointsTocilog
+            // 
+            lblPointsTocilog.BackColor = Color.Honeydew;
+            lblPointsTocilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsTocilog.ForeColor = Color.DarkSlateGray;
+            lblPointsTocilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsTocilog.Location = new Point(103, 87);
+            lblPointsTocilog.Name = "lblPointsTocilog";
+            lblPointsTocilog.Size = new Size(49, 20);
+            lblPointsTocilog.TabIndex = 22;
+            lblPointsTocilog.Text = "6 pts";
+            lblPointsTocilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox2
             // 
@@ -1147,7 +1243,7 @@
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
             pictureBox2.Location = new Point(2, 0);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(131, 84);
+            pictureBox2.Size = new Size(150, 84);
             pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox2.TabIndex = 14;
             pictureBox2.TabStop = false;
@@ -1195,18 +1291,19 @@
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.Black;
-            button1.Location = new Point(79, 114);
+            button1.ImageAlign = ContentAlignment.MiddleLeft;
+            button1.Location = new Point(73, 113);
             button1.Name = "button1";
-            button1.Size = new Size(50, 25);
+            button1.Size = new Size(79, 25);
             button1.TabIndex = 15;
             button1.Text = "+ Add";
-            button1.TextAlign = ContentAlignment.BottomRight;
             button1.UseVisualStyleBackColor = false;
             // 
             // panel6
             // 
             panel6.BackColor = Color.White;
             panel6.BorderStyle = BorderStyle.FixedSingle;
+            panel6.Controls.Add(lblPointsCornsilog);
             panel6.Controls.Add(pictureBox87);
             panel6.Controls.Add(label263);
             panel6.Controls.Add(label264);
@@ -1214,9 +1311,23 @@
             panel6.Controls.Add(button87);
             panel6.Location = new Point(3, 152);
             panel6.Name = "panel6";
-            panel6.Size = new Size(135, 143);
+            panel6.Size = new Size(157, 143);
             panel6.TabIndex = 48;
             panel6.Tag = "Rice Meals";
+            // 
+            // lblPointsCornsilog
+            // 
+            lblPointsCornsilog.BackColor = Color.Honeydew;
+            lblPointsCornsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsCornsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsCornsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsCornsilog.Location = new Point(103, 87);
+            lblPointsCornsilog.Name = "lblPointsCornsilog";
+            lblPointsCornsilog.Size = new Size(49, 20);
+            lblPointsCornsilog.TabIndex = 20;
+            lblPointsCornsilog.Text = "6 pts";
+            lblPointsCornsilog.TextAlign = ContentAlignment.MiddleCenter;
+            lblPointsCornsilog.Click += label109_Click;
             // 
             // pictureBox87
             // 
@@ -1224,7 +1335,7 @@
             pictureBox87.Image = (Image)resources.GetObject("pictureBox87.Image");
             pictureBox87.Location = new Point(2, 0);
             pictureBox87.Name = "pictureBox87";
-            pictureBox87.Size = new Size(131, 84);
+            pictureBox87.Size = new Size(150, 84);
             pictureBox87.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox87.TabIndex = 14;
             pictureBox87.TabStop = false;
@@ -1272,9 +1383,9 @@
             button87.FlatStyle = FlatStyle.Flat;
             button87.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button87.ForeColor = Color.Black;
-            button87.Location = new Point(79, 114);
+            button87.Location = new Point(80, 114);
             button87.Name = "button87";
-            button87.Size = new Size(50, 25);
+            button87.Size = new Size(72, 25);
             button87.TabIndex = 15;
             button87.Text = "+ Add";
             button87.TextAlign = ContentAlignment.BottomRight;
@@ -1284,16 +1395,30 @@
             // 
             panel7.BackColor = Color.White;
             panel7.BorderStyle = BorderStyle.FixedSingle;
+            panel7.Controls.Add(lblPointsBangsilog);
             panel7.Controls.Add(pictureBox88);
             panel7.Controls.Add(label266);
             panel7.Controls.Add(label267);
             panel7.Controls.Add(label268);
             panel7.Controls.Add(button88);
-            panel7.Location = new Point(144, 152);
+            panel7.Location = new Point(166, 152);
             panel7.Name = "panel7";
-            panel7.Size = new Size(135, 143);
+            panel7.Size = new Size(157, 143);
             panel7.TabIndex = 49;
             panel7.Tag = "Rice Meals";
+            // 
+            // lblPointsBangsilog
+            // 
+            lblPointsBangsilog.BackColor = Color.Honeydew;
+            lblPointsBangsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsBangsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsBangsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsBangsilog.Location = new Point(107, 87);
+            lblPointsBangsilog.Name = "lblPointsBangsilog";
+            lblPointsBangsilog.Size = new Size(49, 20);
+            lblPointsBangsilog.TabIndex = 20;
+            lblPointsBangsilog.Text = "7 pts";
+            lblPointsBangsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox88
             // 
@@ -1301,7 +1426,7 @@
             pictureBox88.Image = (Image)resources.GetObject("pictureBox88.Image");
             pictureBox88.Location = new Point(2, 0);
             pictureBox88.Name = "pictureBox88";
-            pictureBox88.Size = new Size(131, 84);
+            pictureBox88.Size = new Size(150, 84);
             pictureBox88.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox88.TabIndex = 14;
             pictureBox88.TabStop = false;
@@ -1349,28 +1474,41 @@
             button88.FlatStyle = FlatStyle.Flat;
             button88.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button88.ForeColor = Color.Black;
-            button88.Location = new Point(79, 114);
+            button88.Location = new Point(75, 114);
             button88.Name = "button88";
-            button88.Size = new Size(50, 25);
+            button88.Size = new Size(77, 25);
             button88.TabIndex = 15;
             button88.Text = "+ Add";
-            button88.TextAlign = ContentAlignment.BottomRight;
             button88.UseVisualStyleBackColor = false;
             // 
             // panel8
             // 
             panel8.BackColor = Color.White;
             panel8.BorderStyle = BorderStyle.FixedSingle;
+            panel8.Controls.Add(lblPointsSpamsilog);
             panel8.Controls.Add(pictureBox3);
             panel8.Controls.Add(label6);
             panel8.Controls.Add(label7);
             panel8.Controls.Add(label8);
             panel8.Controls.Add(button2);
-            panel8.Location = new Point(285, 152);
+            panel8.Location = new Point(329, 152);
             panel8.Name = "panel8";
-            panel8.Size = new Size(135, 143);
+            panel8.Size = new Size(157, 143);
             panel8.TabIndex = 50;
             panel8.Tag = "Rice Meals";
+            // 
+            // lblPointsSpamsilog
+            // 
+            lblPointsSpamsilog.BackColor = Color.Honeydew;
+            lblPointsSpamsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsSpamsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsSpamsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsSpamsilog.Location = new Point(103, 87);
+            lblPointsSpamsilog.Name = "lblPointsSpamsilog";
+            lblPointsSpamsilog.Size = new Size(49, 20);
+            lblPointsSpamsilog.TabIndex = 20;
+            lblPointsSpamsilog.Text = "5 pts";
+            lblPointsSpamsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox3
             // 
@@ -1378,7 +1516,7 @@
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
             pictureBox3.Location = new Point(2, 0);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(131, 84);
+            pictureBox3.Size = new Size(150, 84);
             pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox3.TabIndex = 14;
             pictureBox3.TabStop = false;
@@ -1428,26 +1566,40 @@
             button2.ForeColor = Color.Black;
             button2.Location = new Point(79, 114);
             button2.Name = "button2";
-            button2.Size = new Size(50, 25);
+            button2.Size = new Size(73, 25);
             button2.TabIndex = 15;
             button2.Text = "+ Add";
-            button2.TextAlign = ContentAlignment.BottomRight;
             button2.UseVisualStyleBackColor = false;
             // 
             // panel9
             // 
             panel9.BackColor = Color.White;
             panel9.BorderStyle = BorderStyle.FixedSingle;
+            panel9.Controls.Add(label112);
             panel9.Controls.Add(pictureBox4);
-            panel9.Controls.Add(label9);
+            panel9.Controls.Add(lblPointsShanghaisilog);
             panel9.Controls.Add(label10);
             panel9.Controls.Add(label11);
             panel9.Controls.Add(button3);
-            panel9.Location = new Point(426, 152);
+            panel9.Location = new Point(492, 152);
             panel9.Name = "panel9";
-            panel9.Size = new Size(135, 143);
+            panel9.Size = new Size(157, 143);
             panel9.TabIndex = 51;
             panel9.Tag = "Rice Meals";
+            // 
+            // label112
+            // 
+            label112.BackColor = Color.Honeydew;
+            label112.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label112.ForeColor = Color.DarkSlateGray;
+            label112.ImageAlign = ContentAlignment.TopLeft;
+            label112.Location = new Point(100, 87);
+            label112.Name = "label112";
+            label112.Size = new Size(48, 20);
+            label112.TabIndex = 21;
+            label112.Text = "6 pts";
+            label112.TextAlign = ContentAlignment.MiddleCenter;
+            label112.Click += label112_Click;
             // 
             // pictureBox4
             // 
@@ -1455,21 +1607,21 @@
             pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
             pictureBox4.Location = new Point(2, 0);
             pictureBox4.Name = "pictureBox4";
-            pictureBox4.Size = new Size(131, 84);
+            pictureBox4.Size = new Size(150, 84);
             pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox4.TabIndex = 14;
             pictureBox4.TabStop = false;
             // 
-            // label9
+            // lblPointsShanghaisilog
             // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label9.ForeColor = Color.Black;
-            label9.Location = new Point(9, 87);
-            label9.Name = "label9";
-            label9.Size = new Size(82, 15);
-            label9.TabIndex = 16;
-            label9.Text = "Shanghaisilog";
+            lblPointsShanghaisilog.AutoSize = true;
+            lblPointsShanghaisilog.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPointsShanghaisilog.ForeColor = Color.Black;
+            lblPointsShanghaisilog.Location = new Point(9, 87);
+            lblPointsShanghaisilog.Name = "lblPointsShanghaisilog";
+            lblPointsShanghaisilog.Size = new Size(81, 13);
+            lblPointsShanghaisilog.TabIndex = 16;
+            lblPointsShanghaisilog.Text = "Shanghaisilog";
             // 
             // label10
             // 
@@ -1503,18 +1655,18 @@
             button3.FlatStyle = FlatStyle.Flat;
             button3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button3.ForeColor = Color.Black;
-            button3.Location = new Point(79, 114);
+            button3.Location = new Point(73, 113);
             button3.Name = "button3";
-            button3.Size = new Size(50, 25);
+            button3.Size = new Size(73, 25);
             button3.TabIndex = 15;
             button3.Text = "+ Add";
-            button3.TextAlign = ContentAlignment.BottomRight;
             button3.UseVisualStyleBackColor = false;
             // 
             // panel10
             // 
             panel10.BackColor = Color.White;
             panel10.BorderStyle = BorderStyle.FixedSingle;
+            panel10.Controls.Add(lblPointsMalingsilog);
             panel10.Controls.Add(pictureBox5);
             panel10.Controls.Add(label12);
             panel10.Controls.Add(label13);
@@ -1522,9 +1674,22 @@
             panel10.Controls.Add(button4);
             panel10.Location = new Point(3, 301);
             panel10.Name = "panel10";
-            panel10.Size = new Size(135, 143);
+            panel10.Size = new Size(157, 143);
             panel10.TabIndex = 52;
             panel10.Tag = "Rice Meals";
+            // 
+            // lblPointsMalingsilog
+            // 
+            lblPointsMalingsilog.BackColor = Color.Honeydew;
+            lblPointsMalingsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsMalingsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsMalingsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsMalingsilog.Location = new Point(103, 87);
+            lblPointsMalingsilog.Name = "lblPointsMalingsilog";
+            lblPointsMalingsilog.Size = new Size(49, 20);
+            lblPointsMalingsilog.TabIndex = 21;
+            lblPointsMalingsilog.Text = "5 pts";
+            lblPointsMalingsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox5
             // 
@@ -1532,7 +1697,7 @@
             pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
             pictureBox5.Location = new Point(2, 0);
             pictureBox5.Name = "pictureBox5";
-            pictureBox5.Size = new Size(131, 84);
+            pictureBox5.Size = new Size(150, 84);
             pictureBox5.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox5.TabIndex = 14;
             pictureBox5.TabStop = false;
@@ -1582,7 +1747,7 @@
             button4.ForeColor = Color.Black;
             button4.Location = new Point(79, 114);
             button4.Name = "button4";
-            button4.Size = new Size(50, 25);
+            button4.Size = new Size(73, 25);
             button4.TabIndex = 15;
             button4.Text = "+ Add";
             button4.TextAlign = ContentAlignment.BottomRight;
@@ -1597,9 +1762,10 @@
             panel11.Controls.Add(label16);
             panel11.Controls.Add(label17);
             panel11.Controls.Add(button5);
-            panel11.Location = new Point(144, 301);
+            panel11.Controls.Add(lblPointsHamonadosilog);
+            panel11.Location = new Point(166, 301);
             panel11.Name = "panel11";
-            panel11.Size = new Size(135, 143);
+            panel11.Size = new Size(157, 143);
             panel11.TabIndex = 53;
             panel11.Tag = "Rice Meals";
             // 
@@ -1609,7 +1775,7 @@
             pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
             pictureBox6.Location = new Point(2, 0);
             pictureBox6.Name = "pictureBox6";
-            pictureBox6.Size = new Size(131, 84);
+            pictureBox6.Size = new Size(150, 84);
             pictureBox6.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox6.TabIndex = 14;
             pictureBox6.TabStop = false;
@@ -1617,11 +1783,11 @@
             // label15
             // 
             label15.AutoSize = true;
-            label15.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label15.Font = new Font("Segoe UI", 8.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label15.ForeColor = Color.Black;
             label15.Location = new Point(9, 87);
             label15.Name = "label15";
-            label15.Size = new Size(97, 15);
+            label15.Size = new Size(94, 13);
             label15.TabIndex = 16;
             label15.Text = "Hamonado-silog";
             // 
@@ -1659,26 +1825,53 @@
             button5.ForeColor = Color.Black;
             button5.Location = new Point(79, 114);
             button5.Name = "button5";
-            button5.Size = new Size(50, 25);
+            button5.Size = new Size(73, 25);
             button5.TabIndex = 15;
             button5.Text = "+ Add";
             button5.TextAlign = ContentAlignment.BottomRight;
             button5.UseVisualStyleBackColor = false;
             // 
+            // lblPointsHamonadosilog
+            // 
+            lblPointsHamonadosilog.BackColor = Color.Honeydew;
+            lblPointsHamonadosilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsHamonadosilog.ForeColor = Color.DarkSlateGray;
+            lblPointsHamonadosilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsHamonadosilog.Location = new Point(103, 87);
+            lblPointsHamonadosilog.Name = "lblPointsHamonadosilog";
+            lblPointsHamonadosilog.Size = new Size(49, 20);
+            lblPointsHamonadosilog.TabIndex = 21;
+            lblPointsHamonadosilog.Text = "6 pts";
+            lblPointsHamonadosilog.TextAlign = ContentAlignment.MiddleCenter;
+            // 
             // panel12
             // 
             panel12.BackColor = Color.White;
             panel12.BorderStyle = BorderStyle.FixedSingle;
+            panel12.Controls.Add(lblPointsPorksilog);
             panel12.Controls.Add(pictureBox7);
             panel12.Controls.Add(label18);
             panel12.Controls.Add(label19);
             panel12.Controls.Add(label20);
             panel12.Controls.Add(button6);
-            panel12.Location = new Point(285, 301);
+            panel12.Location = new Point(329, 301);
             panel12.Name = "panel12";
-            panel12.Size = new Size(135, 143);
+            panel12.Size = new Size(157, 143);
             panel12.TabIndex = 54;
             panel12.Tag = "Rice Meals";
+            // 
+            // lblPointsPorksilog
+            // 
+            lblPointsPorksilog.BackColor = Color.Honeydew;
+            lblPointsPorksilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsPorksilog.ForeColor = Color.DarkSlateGray;
+            lblPointsPorksilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsPorksilog.Location = new Point(103, 87);
+            lblPointsPorksilog.Name = "lblPointsPorksilog";
+            lblPointsPorksilog.Size = new Size(49, 20);
+            lblPointsPorksilog.TabIndex = 22;
+            lblPointsPorksilog.Text = "6 pts";
+            lblPointsPorksilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox7
             // 
@@ -1686,7 +1879,7 @@
             pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
             pictureBox7.Location = new Point(2, 0);
             pictureBox7.Name = "pictureBox7";
-            pictureBox7.Size = new Size(131, 84);
+            pictureBox7.Size = new Size(150, 84);
             pictureBox7.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox7.TabIndex = 14;
             pictureBox7.TabStop = false;
@@ -1736,7 +1929,7 @@
             button6.ForeColor = Color.Black;
             button6.Location = new Point(79, 114);
             button6.Name = "button6";
-            button6.Size = new Size(50, 25);
+            button6.Size = new Size(73, 25);
             button6.TabIndex = 15;
             button6.Text = "+ Add";
             button6.TextAlign = ContentAlignment.BottomRight;
@@ -1746,16 +1939,30 @@
             // 
             panel13.BackColor = Color.White;
             panel13.BorderStyle = BorderStyle.FixedSingle;
+            panel13.Controls.Add(lblPointsChicksilog);
             panel13.Controls.Add(pictureBox8);
             panel13.Controls.Add(label21);
             panel13.Controls.Add(label22);
             panel13.Controls.Add(label23);
             panel13.Controls.Add(button7);
-            panel13.Location = new Point(426, 301);
+            panel13.Location = new Point(492, 301);
             panel13.Name = "panel13";
-            panel13.Size = new Size(135, 143);
+            panel13.Size = new Size(157, 143);
             panel13.TabIndex = 55;
             panel13.Tag = "Rice Meals";
+            // 
+            // lblPointsChicksilog
+            // 
+            lblPointsChicksilog.BackColor = Color.Honeydew;
+            lblPointsChicksilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsChicksilog.ForeColor = Color.DarkSlateGray;
+            lblPointsChicksilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsChicksilog.Location = new Point(96, 87);
+            lblPointsChicksilog.Name = "lblPointsChicksilog";
+            lblPointsChicksilog.Size = new Size(49, 20);
+            lblPointsChicksilog.TabIndex = 23;
+            lblPointsChicksilog.Text = "6 pts";
+            lblPointsChicksilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox8
             // 
@@ -1763,7 +1970,7 @@
             pictureBox8.Image = (Image)resources.GetObject("pictureBox8.Image");
             pictureBox8.Location = new Point(2, 0);
             pictureBox8.Name = "pictureBox8";
-            pictureBox8.Size = new Size(131, 84);
+            pictureBox8.Size = new Size(150, 84);
             pictureBox8.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox8.TabIndex = 14;
             pictureBox8.TabStop = false;
@@ -1813,7 +2020,7 @@
             button7.ForeColor = Color.Black;
             button7.Location = new Point(79, 114);
             button7.Name = "button7";
-            button7.Size = new Size(50, 25);
+            button7.Size = new Size(67, 25);
             button7.TabIndex = 15;
             button7.Text = "+ Add";
             button7.TextAlign = ContentAlignment.BottomRight;
@@ -1823,6 +2030,7 @@
             // 
             panel14.BackColor = Color.White;
             panel14.BorderStyle = BorderStyle.FixedSingle;
+            panel14.Controls.Add(lblPointsAdobosilog);
             panel14.Controls.Add(pictureBox9);
             panel14.Controls.Add(label24);
             panel14.Controls.Add(label25);
@@ -1830,9 +2038,22 @@
             panel14.Controls.Add(button8);
             panel14.Location = new Point(3, 450);
             panel14.Name = "panel14";
-            panel14.Size = new Size(135, 143);
+            panel14.Size = new Size(157, 143);
             panel14.TabIndex = 56;
             panel14.Tag = "Rice Meals";
+            // 
+            // lblPointsAdobosilog
+            // 
+            lblPointsAdobosilog.BackColor = Color.Honeydew;
+            lblPointsAdobosilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsAdobosilog.ForeColor = Color.DarkSlateGray;
+            lblPointsAdobosilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsAdobosilog.Location = new Point(103, 87);
+            lblPointsAdobosilog.Name = "lblPointsAdobosilog";
+            lblPointsAdobosilog.Size = new Size(49, 20);
+            lblPointsAdobosilog.TabIndex = 24;
+            lblPointsAdobosilog.Text = "5 pts";
+            lblPointsAdobosilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox9
             // 
@@ -1840,7 +2061,7 @@
             pictureBox9.Image = (Image)resources.GetObject("pictureBox9.Image");
             pictureBox9.Location = new Point(2, 0);
             pictureBox9.Name = "pictureBox9";
-            pictureBox9.Size = new Size(131, 84);
+            pictureBox9.Size = new Size(150, 84);
             pictureBox9.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox9.TabIndex = 14;
             pictureBox9.TabStop = false;
@@ -1890,7 +2111,7 @@
             button8.ForeColor = Color.Black;
             button8.Location = new Point(79, 114);
             button8.Name = "button8";
-            button8.Size = new Size(50, 25);
+            button8.Size = new Size(73, 25);
             button8.TabIndex = 15;
             button8.Text = "+ Add";
             button8.TextAlign = ContentAlignment.BottomRight;
@@ -1900,16 +2121,30 @@
             // 
             panel15.BackColor = Color.White;
             panel15.BorderStyle = BorderStyle.FixedSingle;
+            panel15.Controls.Add(lblPointsBurgersilog);
             panel15.Controls.Add(pictureBox10);
             panel15.Controls.Add(label27);
             panel15.Controls.Add(label28);
             panel15.Controls.Add(label29);
             panel15.Controls.Add(button9);
-            panel15.Location = new Point(144, 450);
+            panel15.Location = new Point(166, 450);
             panel15.Name = "panel15";
-            panel15.Size = new Size(135, 143);
+            panel15.Size = new Size(157, 143);
             panel15.TabIndex = 57;
             panel15.Tag = "Rice Meals";
+            // 
+            // lblPointsBurgersilog
+            // 
+            lblPointsBurgersilog.BackColor = Color.Honeydew;
+            lblPointsBurgersilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsBurgersilog.ForeColor = Color.DarkSlateGray;
+            lblPointsBurgersilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsBurgersilog.Location = new Point(103, 87);
+            lblPointsBurgersilog.Name = "lblPointsBurgersilog";
+            lblPointsBurgersilog.Size = new Size(49, 20);
+            lblPointsBurgersilog.TabIndex = 25;
+            lblPointsBurgersilog.Text = "5 pts";
+            lblPointsBurgersilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox10
             // 
@@ -1917,7 +2152,7 @@
             pictureBox10.Image = (Image)resources.GetObject("pictureBox10.Image");
             pictureBox10.Location = new Point(2, 0);
             pictureBox10.Name = "pictureBox10";
-            pictureBox10.Size = new Size(131, 84);
+            pictureBox10.Size = new Size(150, 84);
             pictureBox10.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox10.TabIndex = 14;
             pictureBox10.TabStop = false;
@@ -1967,7 +2202,7 @@
             button9.ForeColor = Color.Black;
             button9.Location = new Point(79, 114);
             button9.Name = "button9";
-            button9.Size = new Size(50, 25);
+            button9.Size = new Size(73, 25);
             button9.TabIndex = 15;
             button9.Text = "+ Add";
             button9.TextAlign = ContentAlignment.BottomRight;
@@ -1977,16 +2212,30 @@
             // 
             panel16.BackColor = Color.White;
             panel16.BorderStyle = BorderStyle.FixedSingle;
+            panel16.Controls.Add(lblPointsSisigsilog);
             panel16.Controls.Add(pictureBox11);
             panel16.Controls.Add(label30);
             panel16.Controls.Add(label31);
             panel16.Controls.Add(label32);
             panel16.Controls.Add(button10);
-            panel16.Location = new Point(285, 450);
+            panel16.Location = new Point(329, 450);
             panel16.Name = "panel16";
-            panel16.Size = new Size(135, 143);
+            panel16.Size = new Size(157, 143);
             panel16.TabIndex = 58;
             panel16.Tag = "Rice Meals";
+            // 
+            // lblPointsSisigsilog
+            // 
+            lblPointsSisigsilog.BackColor = Color.Honeydew;
+            lblPointsSisigsilog.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsSisigsilog.ForeColor = Color.DarkSlateGray;
+            lblPointsSisigsilog.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsSisigsilog.Location = new Point(103, 87);
+            lblPointsSisigsilog.Name = "lblPointsSisigsilog";
+            lblPointsSisigsilog.Size = new Size(49, 20);
+            lblPointsSisigsilog.TabIndex = 26;
+            lblPointsSisigsilog.Text = "7 pts";
+            lblPointsSisigsilog.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox11
             // 
@@ -1994,7 +2243,7 @@
             pictureBox11.Image = (Image)resources.GetObject("pictureBox11.Image");
             pictureBox11.Location = new Point(2, 0);
             pictureBox11.Name = "pictureBox11";
-            pictureBox11.Size = new Size(131, 84);
+            pictureBox11.Size = new Size(150, 84);
             pictureBox11.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox11.TabIndex = 14;
             pictureBox11.TabStop = false;
@@ -2044,7 +2293,7 @@
             button10.ForeColor = Color.Black;
             button10.Location = new Point(79, 114);
             button10.Name = "button10";
-            button10.Size = new Size(50, 25);
+            button10.Size = new Size(73, 25);
             button10.TabIndex = 15;
             button10.Text = "+ Add";
             button10.TextAlign = ContentAlignment.BottomRight;
@@ -2054,16 +2303,30 @@
             // 
             panel17.BackColor = Color.White;
             panel17.BorderStyle = BorderStyle.FixedSingle;
+            panel17.Controls.Add(lblPointsVcut);
             panel17.Controls.Add(pictureBox12);
             panel17.Controls.Add(label33);
             panel17.Controls.Add(label34);
             panel17.Controls.Add(label35);
             panel17.Controls.Add(button11);
-            panel17.Location = new Point(426, 450);
+            panel17.Location = new Point(492, 450);
             panel17.Name = "panel17";
-            panel17.Size = new Size(135, 143);
+            panel17.Size = new Size(157, 143);
             panel17.TabIndex = 59;
             panel17.Tag = "Snacks";
+            // 
+            // lblPointsVcut
+            // 
+            lblPointsVcut.BackColor = Color.Honeydew;
+            lblPointsVcut.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsVcut.ForeColor = Color.DarkSlateGray;
+            lblPointsVcut.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsVcut.Location = new Point(96, 87);
+            lblPointsVcut.Name = "lblPointsVcut";
+            lblPointsVcut.Size = new Size(49, 20);
+            lblPointsVcut.TabIndex = 27;
+            lblPointsVcut.Text = "2 pts";
+            lblPointsVcut.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox12
             // 
@@ -2071,7 +2334,7 @@
             pictureBox12.Image = (Image)resources.GetObject("pictureBox12.Image");
             pictureBox12.Location = new Point(2, 0);
             pictureBox12.Name = "pictureBox12";
-            pictureBox12.Size = new Size(131, 84);
+            pictureBox12.Size = new Size(150, 84);
             pictureBox12.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox12.TabIndex = 14;
             pictureBox12.TabStop = false;
@@ -2121,7 +2384,7 @@
             button11.ForeColor = Color.Black;
             button11.Location = new Point(79, 114);
             button11.Name = "button11";
-            button11.Size = new Size(50, 25);
+            button11.Size = new Size(66, 25);
             button11.TabIndex = 15;
             button11.Text = "+ Add";
             button11.TextAlign = ContentAlignment.BottomRight;
@@ -2131,6 +2394,7 @@
             // 
             panel18.BackColor = Color.White;
             panel18.BorderStyle = BorderStyle.FixedSingle;
+            panel18.Controls.Add(lblPointsPiattos);
             panel18.Controls.Add(pictureBox13);
             panel18.Controls.Add(label36);
             panel18.Controls.Add(label37);
@@ -2138,9 +2402,22 @@
             panel18.Controls.Add(button12);
             panel18.Location = new Point(3, 599);
             panel18.Name = "panel18";
-            panel18.Size = new Size(135, 143);
+            panel18.Size = new Size(157, 143);
             panel18.TabIndex = 60;
             panel18.Tag = "Snacks";
+            // 
+            // lblPointsPiattos
+            // 
+            lblPointsPiattos.BackColor = Color.Honeydew;
+            lblPointsPiattos.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsPiattos.ForeColor = Color.DarkSlateGray;
+            lblPointsPiattos.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsPiattos.Location = new Point(103, 87);
+            lblPointsPiattos.Name = "lblPointsPiattos";
+            lblPointsPiattos.Size = new Size(49, 20);
+            lblPointsPiattos.TabIndex = 28;
+            lblPointsPiattos.Text = "2 pts";
+            lblPointsPiattos.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox13
             // 
@@ -2148,7 +2425,7 @@
             pictureBox13.Image = (Image)resources.GetObject("pictureBox13.Image");
             pictureBox13.Location = new Point(2, 0);
             pictureBox13.Name = "pictureBox13";
-            pictureBox13.Size = new Size(131, 84);
+            pictureBox13.Size = new Size(150, 84);
             pictureBox13.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox13.TabIndex = 14;
             pictureBox13.TabStop = false;
@@ -2198,7 +2475,7 @@
             button12.ForeColor = Color.Black;
             button12.Location = new Point(79, 114);
             button12.Name = "button12";
-            button12.Size = new Size(50, 25);
+            button12.Size = new Size(73, 25);
             button12.TabIndex = 15;
             button12.Text = "+ Add";
             button12.TextAlign = ContentAlignment.BottomRight;
@@ -2208,16 +2485,30 @@
             // 
             panel19.BackColor = Color.White;
             panel19.BorderStyle = BorderStyle.FixedSingle;
+            panel19.Controls.Add(lblPointsCloverChips);
             panel19.Controls.Add(pictureBox14);
             panel19.Controls.Add(label39);
             panel19.Controls.Add(label40);
             panel19.Controls.Add(label41);
             panel19.Controls.Add(button13);
-            panel19.Location = new Point(144, 599);
+            panel19.Location = new Point(166, 599);
             panel19.Name = "panel19";
-            panel19.Size = new Size(135, 143);
+            panel19.Size = new Size(157, 143);
             panel19.TabIndex = 61;
             panel19.Tag = "Snacks";
+            // 
+            // lblPointsCloverChips
+            // 
+            lblPointsCloverChips.BackColor = Color.Honeydew;
+            lblPointsCloverChips.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsCloverChips.ForeColor = Color.DarkSlateGray;
+            lblPointsCloverChips.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsCloverChips.Location = new Point(114, 87);
+            lblPointsCloverChips.Name = "lblPointsCloverChips";
+            lblPointsCloverChips.Size = new Size(38, 20);
+            lblPointsCloverChips.TabIndex = 29;
+            lblPointsCloverChips.Text = "1 pt";
+            lblPointsCloverChips.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox14
             // 
@@ -2225,7 +2516,7 @@
             pictureBox14.Image = (Image)resources.GetObject("pictureBox14.Image");
             pictureBox14.Location = new Point(2, 0);
             pictureBox14.Name = "pictureBox14";
-            pictureBox14.Size = new Size(131, 84);
+            pictureBox14.Size = new Size(150, 84);
             pictureBox14.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox14.TabIndex = 14;
             pictureBox14.TabStop = false;
@@ -2275,7 +2566,7 @@
             button13.ForeColor = Color.Black;
             button13.Location = new Point(79, 114);
             button13.Name = "button13";
-            button13.Size = new Size(50, 25);
+            button13.Size = new Size(73, 25);
             button13.TabIndex = 15;
             button13.Text = "+ Add";
             button13.TextAlign = ContentAlignment.BottomRight;
@@ -2285,16 +2576,30 @@
             // 
             panel20.BackColor = Color.White;
             panel20.BorderStyle = BorderStyle.FixedSingle;
+            panel20.Controls.Add(lblPointsNova);
             panel20.Controls.Add(pictureBox15);
             panel20.Controls.Add(label42);
             panel20.Controls.Add(label43);
             panel20.Controls.Add(label44);
             panel20.Controls.Add(button14);
-            panel20.Location = new Point(285, 599);
+            panel20.Location = new Point(329, 599);
             panel20.Name = "panel20";
-            panel20.Size = new Size(135, 143);
+            panel20.Size = new Size(157, 143);
             panel20.TabIndex = 62;
             panel20.Tag = "Snacks";
+            // 
+            // lblPointsNova
+            // 
+            lblPointsNova.BackColor = Color.Honeydew;
+            lblPointsNova.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsNova.ForeColor = Color.DarkSlateGray;
+            lblPointsNova.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsNova.Location = new Point(103, 87);
+            lblPointsNova.Name = "lblPointsNova";
+            lblPointsNova.Size = new Size(49, 20);
+            lblPointsNova.TabIndex = 30;
+            lblPointsNova.Text = "2 pts";
+            lblPointsNova.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox15
             // 
@@ -2302,7 +2607,7 @@
             pictureBox15.Image = (Image)resources.GetObject("pictureBox15.Image");
             pictureBox15.Location = new Point(2, 0);
             pictureBox15.Name = "pictureBox15";
-            pictureBox15.Size = new Size(131, 84);
+            pictureBox15.Size = new Size(150, 84);
             pictureBox15.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox15.TabIndex = 14;
             pictureBox15.TabStop = false;
@@ -2352,7 +2657,7 @@
             button14.ForeColor = Color.Black;
             button14.Location = new Point(79, 114);
             button14.Name = "button14";
-            button14.Size = new Size(50, 25);
+            button14.Size = new Size(73, 25);
             button14.TabIndex = 15;
             button14.Text = "+ Add";
             button14.TextAlign = ContentAlignment.BottomRight;
@@ -2362,16 +2667,30 @@
             // 
             panel21.BackColor = Color.White;
             panel21.BorderStyle = BorderStyle.FixedSingle;
+            panel21.Controls.Add(lblPointsChippy);
             panel21.Controls.Add(pictureBox16);
             panel21.Controls.Add(label45);
             panel21.Controls.Add(label46);
             panel21.Controls.Add(label47);
             panel21.Controls.Add(button15);
-            panel21.Location = new Point(426, 599);
+            panel21.Location = new Point(492, 599);
             panel21.Name = "panel21";
-            panel21.Size = new Size(135, 143);
+            panel21.Size = new Size(157, 143);
             panel21.TabIndex = 63;
             panel21.Tag = "Snacks";
+            // 
+            // lblPointsChippy
+            // 
+            lblPointsChippy.BackColor = Color.Honeydew;
+            lblPointsChippy.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsChippy.ForeColor = Color.DarkSlateGray;
+            lblPointsChippy.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsChippy.Location = new Point(96, 87);
+            lblPointsChippy.Name = "lblPointsChippy";
+            lblPointsChippy.Size = new Size(49, 20);
+            lblPointsChippy.TabIndex = 31;
+            lblPointsChippy.Text = "1 pt";
+            lblPointsChippy.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox16
             // 
@@ -2379,7 +2698,7 @@
             pictureBox16.Image = (Image)resources.GetObject("pictureBox16.Image");
             pictureBox16.Location = new Point(2, 0);
             pictureBox16.Name = "pictureBox16";
-            pictureBox16.Size = new Size(131, 84);
+            pictureBox16.Size = new Size(150, 84);
             pictureBox16.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox16.TabIndex = 14;
             pictureBox16.TabStop = false;
@@ -2429,7 +2748,7 @@
             button15.ForeColor = Color.Black;
             button15.Location = new Point(79, 114);
             button15.Name = "button15";
-            button15.Size = new Size(50, 25);
+            button15.Size = new Size(69, 25);
             button15.TabIndex = 15;
             button15.Text = "+ Add";
             button15.TextAlign = ContentAlignment.BottomRight;
@@ -2439,6 +2758,7 @@
             // 
             panel22.BackColor = Color.White;
             panel22.BorderStyle = BorderStyle.FixedSingle;
+            panel22.Controls.Add(lblPointsCheezy);
             panel22.Controls.Add(pictureBox17);
             panel22.Controls.Add(label48);
             panel22.Controls.Add(label49);
@@ -2446,9 +2766,22 @@
             panel22.Controls.Add(button16);
             panel22.Location = new Point(3, 748);
             panel22.Name = "panel22";
-            panel22.Size = new Size(135, 143);
+            panel22.Size = new Size(157, 143);
             panel22.TabIndex = 64;
             panel22.Tag = "Snacks";
+            // 
+            // lblPointsCheezy
+            // 
+            lblPointsCheezy.BackColor = Color.Honeydew;
+            lblPointsCheezy.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsCheezy.ForeColor = Color.DarkSlateGray;
+            lblPointsCheezy.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsCheezy.Location = new Point(103, 87);
+            lblPointsCheezy.Name = "lblPointsCheezy";
+            lblPointsCheezy.Size = new Size(49, 20);
+            lblPointsCheezy.TabIndex = 32;
+            lblPointsCheezy.Text = "1 pt";
+            lblPointsCheezy.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox17
             // 
@@ -2456,7 +2789,7 @@
             pictureBox17.Image = (Image)resources.GetObject("pictureBox17.Image");
             pictureBox17.Location = new Point(2, 0);
             pictureBox17.Name = "pictureBox17";
-            pictureBox17.Size = new Size(131, 84);
+            pictureBox17.Size = new Size(150, 84);
             pictureBox17.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox17.TabIndex = 14;
             pictureBox17.TabStop = false;
@@ -2506,7 +2839,7 @@
             button16.ForeColor = Color.Black;
             button16.Location = new Point(79, 114);
             button16.Name = "button16";
-            button16.Size = new Size(50, 25);
+            button16.Size = new Size(73, 25);
             button16.TabIndex = 15;
             button16.Text = "+ Add";
             button16.TextAlign = ContentAlignment.BottomRight;
@@ -2516,16 +2849,30 @@
             // 
             panel23.BackColor = Color.White;
             panel23.BorderStyle = BorderStyle.FixedSingle;
+            panel23.Controls.Add(lblPointsPillows);
             panel23.Controls.Add(pictureBox18);
             panel23.Controls.Add(label51);
             panel23.Controls.Add(label52);
             panel23.Controls.Add(label53);
             panel23.Controls.Add(button17);
-            panel23.Location = new Point(144, 748);
+            panel23.Location = new Point(166, 748);
             panel23.Name = "panel23";
-            panel23.Size = new Size(135, 143);
+            panel23.Size = new Size(157, 143);
             panel23.TabIndex = 65;
             panel23.Tag = "Snacks";
+            // 
+            // lblPointsPillows
+            // 
+            lblPointsPillows.BackColor = Color.Honeydew;
+            lblPointsPillows.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsPillows.ForeColor = Color.DarkSlateGray;
+            lblPointsPillows.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsPillows.Location = new Point(103, 87);
+            lblPointsPillows.Name = "lblPointsPillows";
+            lblPointsPillows.Size = new Size(49, 20);
+            lblPointsPillows.TabIndex = 33;
+            lblPointsPillows.Text = "1 pt";
+            lblPointsPillows.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox18
             // 
@@ -2533,7 +2880,7 @@
             pictureBox18.Image = (Image)resources.GetObject("pictureBox18.Image");
             pictureBox18.Location = new Point(2, 0);
             pictureBox18.Name = "pictureBox18";
-            pictureBox18.Size = new Size(131, 84);
+            pictureBox18.Size = new Size(150, 84);
             pictureBox18.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox18.TabIndex = 14;
             pictureBox18.TabStop = false;
@@ -2583,7 +2930,7 @@
             button17.ForeColor = Color.Black;
             button17.Location = new Point(79, 114);
             button17.Name = "button17";
-            button17.Size = new Size(50, 25);
+            button17.Size = new Size(73, 25);
             button17.TabIndex = 15;
             button17.Text = "+ Add";
             button17.TextAlign = ContentAlignment.BottomRight;
@@ -2593,16 +2940,30 @@
             // 
             panel24.BackColor = Color.White;
             panel24.BorderStyle = BorderStyle.FixedSingle;
+            panel24.Controls.Add(lblPointsOishiPrawnCrackers);
             panel24.Controls.Add(pictureBox19);
             panel24.Controls.Add(label54);
             panel24.Controls.Add(label55);
             panel24.Controls.Add(label56);
             panel24.Controls.Add(button18);
-            panel24.Location = new Point(285, 748);
+            panel24.Location = new Point(329, 748);
             panel24.Name = "panel24";
-            panel24.Size = new Size(135, 143);
+            panel24.Size = new Size(157, 143);
             panel24.TabIndex = 66;
             panel24.Tag = "Snacks";
+            // 
+            // lblPointsOishiPrawnCrackers
+            // 
+            lblPointsOishiPrawnCrackers.BackColor = Color.Honeydew;
+            lblPointsOishiPrawnCrackers.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsOishiPrawnCrackers.ForeColor = Color.DarkSlateGray;
+            lblPointsOishiPrawnCrackers.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsOishiPrawnCrackers.Location = new Point(107, 87);
+            lblPointsOishiPrawnCrackers.Name = "lblPointsOishiPrawnCrackers";
+            lblPointsOishiPrawnCrackers.Size = new Size(49, 20);
+            lblPointsOishiPrawnCrackers.TabIndex = 34;
+            lblPointsOishiPrawnCrackers.Text = "1 pt";
+            lblPointsOishiPrawnCrackers.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox19
             // 
@@ -2610,7 +2971,7 @@
             pictureBox19.Image = (Image)resources.GetObject("pictureBox19.Image");
             pictureBox19.Location = new Point(2, 0);
             pictureBox19.Name = "pictureBox19";
-            pictureBox19.Size = new Size(131, 84);
+            pictureBox19.Size = new Size(150, 84);
             pictureBox19.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox19.TabIndex = 14;
             pictureBox19.TabStop = false;
@@ -2622,9 +2983,9 @@
             label54.ForeColor = Color.Black;
             label54.Location = new Point(9, 87);
             label54.Name = "label54";
-            label54.Size = new Size(123, 15);
+            label54.Size = new Size(85, 15);
             label54.TabIndex = 16;
-            label54.Text = "Oishi Prawn Crackers";
+            label54.Text = "Oishi Crackers";
             // 
             // label55
             // 
@@ -2660,7 +3021,7 @@
             button18.ForeColor = Color.Black;
             button18.Location = new Point(79, 114);
             button18.Name = "button18";
-            button18.Size = new Size(50, 25);
+            button18.Size = new Size(73, 25);
             button18.TabIndex = 15;
             button18.Text = "+ Add";
             button18.TextAlign = ContentAlignment.BottomRight;
@@ -2670,16 +3031,30 @@
             // 
             panel25.BackColor = Color.White;
             panel25.BorderStyle = BorderStyle.FixedSingle;
+            panel25.Controls.Add(lblPointsNagaraya);
             panel25.Controls.Add(pictureBox20);
             panel25.Controls.Add(label57);
             panel25.Controls.Add(label58);
             panel25.Controls.Add(label59);
             panel25.Controls.Add(button19);
-            panel25.Location = new Point(426, 748);
+            panel25.Location = new Point(492, 748);
             panel25.Name = "panel25";
-            panel25.Size = new Size(135, 143);
+            panel25.Size = new Size(157, 143);
             panel25.TabIndex = 67;
             panel25.Tag = "Snacks";
+            // 
+            // lblPointsNagaraya
+            // 
+            lblPointsNagaraya.BackColor = Color.Honeydew;
+            lblPointsNagaraya.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsNagaraya.ForeColor = Color.DarkSlateGray;
+            lblPointsNagaraya.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsNagaraya.Location = new Point(103, 87);
+            lblPointsNagaraya.Name = "lblPointsNagaraya";
+            lblPointsNagaraya.Size = new Size(49, 20);
+            lblPointsNagaraya.TabIndex = 35;
+            lblPointsNagaraya.Text = "5 pts";
+            lblPointsNagaraya.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox20
             // 
@@ -2687,7 +3062,7 @@
             pictureBox20.Image = (Image)resources.GetObject("pictureBox20.Image");
             pictureBox20.Location = new Point(2, 0);
             pictureBox20.Name = "pictureBox20";
-            pictureBox20.Size = new Size(131, 84);
+            pictureBox20.Size = new Size(150, 84);
             pictureBox20.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox20.TabIndex = 14;
             pictureBox20.TabStop = false;
@@ -2737,7 +3112,7 @@
             button19.ForeColor = Color.Black;
             button19.Location = new Point(79, 114);
             button19.Name = "button19";
-            button19.Size = new Size(50, 25);
+            button19.Size = new Size(73, 25);
             button19.TabIndex = 15;
             button19.Text = "+ Add";
             button19.TextAlign = ContentAlignment.BottomRight;
@@ -2747,6 +3122,7 @@
             // 
             panel26.BackColor = Color.White;
             panel26.BorderStyle = BorderStyle.FixedSingle;
+            panel26.Controls.Add(lblPointsMobys);
             panel26.Controls.Add(pictureBox21);
             panel26.Controls.Add(label64);
             panel26.Controls.Add(label65);
@@ -2754,9 +3130,22 @@
             panel26.Controls.Add(button20);
             panel26.Location = new Point(3, 897);
             panel26.Name = "panel26";
-            panel26.Size = new Size(135, 143);
+            panel26.Size = new Size(157, 143);
             panel26.TabIndex = 68;
             panel26.Tag = "Snacks";
+            // 
+            // lblPointsMobys
+            // 
+            lblPointsMobys.BackColor = Color.Honeydew;
+            lblPointsMobys.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsMobys.ForeColor = Color.DarkSlateGray;
+            lblPointsMobys.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsMobys.Location = new Point(103, 87);
+            lblPointsMobys.Name = "lblPointsMobys";
+            lblPointsMobys.Size = new Size(49, 20);
+            lblPointsMobys.TabIndex = 36;
+            lblPointsMobys.Text = "5 pts";
+            lblPointsMobys.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox21
             // 
@@ -2764,7 +3153,7 @@
             pictureBox21.Image = (Image)resources.GetObject("pictureBox21.Image");
             pictureBox21.Location = new Point(2, 0);
             pictureBox21.Name = "pictureBox21";
-            pictureBox21.Size = new Size(131, 84);
+            pictureBox21.Size = new Size(150, 84);
             pictureBox21.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox21.TabIndex = 14;
             pictureBox21.TabStop = false;
@@ -2814,7 +3203,7 @@
             button20.ForeColor = Color.Black;
             button20.Location = new Point(79, 114);
             button20.Name = "button20";
-            button20.Size = new Size(50, 25);
+            button20.Size = new Size(73, 25);
             button20.TabIndex = 15;
             button20.Text = "+ Add";
             button20.TextAlign = ContentAlignment.BottomRight;
@@ -2824,16 +3213,30 @@
             // 
             panel27.BackColor = Color.White;
             panel27.BorderStyle = BorderStyle.FixedSingle;
+            panel27.Controls.Add(lblPointsHamCheeseBread);
             panel27.Controls.Add(label67);
             panel27.Controls.Add(pictureBox22);
             panel27.Controls.Add(label68);
             panel27.Controls.Add(label69);
             panel27.Controls.Add(button21);
-            panel27.Location = new Point(144, 897);
+            panel27.Location = new Point(166, 897);
             panel27.Name = "panel27";
-            panel27.Size = new Size(135, 143);
+            panel27.Size = new Size(157, 143);
             panel27.TabIndex = 69;
             panel27.Tag = "Snacks";
+            // 
+            // lblPointsHamCheeseBread
+            // 
+            lblPointsHamCheeseBread.BackColor = Color.Honeydew;
+            lblPointsHamCheeseBread.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsHamCheeseBread.ForeColor = Color.DarkSlateGray;
+            lblPointsHamCheeseBread.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsHamCheeseBread.Location = new Point(107, 87);
+            lblPointsHamCheeseBread.Name = "lblPointsHamCheeseBread";
+            lblPointsHamCheeseBread.Size = new Size(44, 20);
+            lblPointsHamCheeseBread.TabIndex = 37;
+            lblPointsHamCheeseBread.Text = "2 pts";
+            lblPointsHamCheeseBread.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label67
             // 
@@ -2842,9 +3245,9 @@
             label67.ForeColor = Color.Black;
             label67.Location = new Point(9, 87);
             label67.Name = "label67";
-            label67.Size = new Size(114, 15);
+            label67.Size = new Size(88, 15);
             label67.TabIndex = 19;
-            label67.Text = "Ham/Cheese Bread";
+            label67.Text = "Ham N Cheese";
             // 
             // pictureBox22
             // 
@@ -2852,7 +3255,7 @@
             pictureBox22.Image = (Image)resources.GetObject("pictureBox22.Image");
             pictureBox22.Location = new Point(2, 0);
             pictureBox22.Name = "pictureBox22";
-            pictureBox22.Size = new Size(131, 84);
+            pictureBox22.Size = new Size(150, 84);
             pictureBox22.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox22.TabIndex = 14;
             pictureBox22.TabStop = false;
@@ -2891,7 +3294,7 @@
             button21.ForeColor = Color.Black;
             button21.Location = new Point(79, 114);
             button21.Name = "button21";
-            button21.Size = new Size(50, 25);
+            button21.Size = new Size(73, 25);
             button21.TabIndex = 15;
             button21.Text = "+ Add";
             button21.TextAlign = ContentAlignment.BottomRight;
@@ -2901,16 +3304,30 @@
             // 
             panel28.BackColor = Color.White;
             panel28.BorderStyle = BorderStyle.FixedSingle;
+            panel28.Controls.Add(lblPointsCubhouseSandwich);
             panel28.Controls.Add(pictureBox23);
             panel28.Controls.Add(label70);
             panel28.Controls.Add(label71);
             panel28.Controls.Add(label72);
             panel28.Controls.Add(button22);
-            panel28.Location = new Point(285, 897);
+            panel28.Location = new Point(329, 897);
             panel28.Name = "panel28";
-            panel28.Size = new Size(135, 143);
+            panel28.Size = new Size(157, 143);
             panel28.TabIndex = 70;
             panel28.Tag = "Snacks";
+            // 
+            // lblPointsCubhouseSandwich
+            // 
+            lblPointsCubhouseSandwich.BackColor = Color.Honeydew;
+            lblPointsCubhouseSandwich.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsCubhouseSandwich.ForeColor = Color.DarkSlateGray;
+            lblPointsCubhouseSandwich.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsCubhouseSandwich.Location = new Point(115, 87);
+            lblPointsCubhouseSandwich.Name = "lblPointsCubhouseSandwich";
+            lblPointsCubhouseSandwich.Size = new Size(37, 20);
+            lblPointsCubhouseSandwich.TabIndex = 38;
+            lblPointsCubhouseSandwich.Text = "4 pts";
+            lblPointsCubhouseSandwich.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox23
             // 
@@ -2918,7 +3335,7 @@
             pictureBox23.Image = (Image)resources.GetObject("pictureBox23.Image");
             pictureBox23.Location = new Point(2, 0);
             pictureBox23.Name = "pictureBox23";
-            pictureBox23.Size = new Size(131, 84);
+            pictureBox23.Size = new Size(150, 84);
             pictureBox23.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox23.TabIndex = 14;
             pictureBox23.TabStop = false;
@@ -2930,9 +3347,9 @@
             label70.ForeColor = Color.Black;
             label70.Location = new Point(9, 87);
             label70.Name = "label70";
-            label70.Size = new Size(120, 15);
+            label70.Size = new Size(100, 15);
             label70.TabIndex = 16;
-            label70.Text = "Clubhouse Sandwich";
+            label70.Text = "Clubhouse Bread";
             // 
             // label71
             // 
@@ -2968,7 +3385,7 @@
             button22.ForeColor = Color.Black;
             button22.Location = new Point(79, 114);
             button22.Name = "button22";
-            button22.Size = new Size(50, 25);
+            button22.Size = new Size(73, 25);
             button22.TabIndex = 15;
             button22.Text = "+ Add";
             button22.TextAlign = ContentAlignment.BottomRight;
@@ -2978,16 +3395,30 @@
             // 
             panel29.BackColor = Color.White;
             panel29.BorderStyle = BorderStyle.FixedSingle;
+            panel29.Controls.Add(lblPointsEggSandwich);
             panel29.Controls.Add(pictureBox24);
             panel29.Controls.Add(label73);
             panel29.Controls.Add(label74);
             panel29.Controls.Add(label75);
             panel29.Controls.Add(button23);
-            panel29.Location = new Point(426, 897);
+            panel29.Location = new Point(492, 897);
             panel29.Name = "panel29";
-            panel29.Size = new Size(135, 143);
+            panel29.Size = new Size(157, 143);
             panel29.TabIndex = 71;
             panel29.Tag = "Snacks";
+            // 
+            // lblPointsEggSandwich
+            // 
+            lblPointsEggSandwich.BackColor = Color.Honeydew;
+            lblPointsEggSandwich.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsEggSandwich.ForeColor = Color.DarkSlateGray;
+            lblPointsEggSandwich.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsEggSandwich.Location = new Point(103, 87);
+            lblPointsEggSandwich.Name = "lblPointsEggSandwich";
+            lblPointsEggSandwich.Size = new Size(49, 20);
+            lblPointsEggSandwich.TabIndex = 39;
+            lblPointsEggSandwich.Text = "2 pts";
+            lblPointsEggSandwich.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox24
             // 
@@ -2995,7 +3426,7 @@
             pictureBox24.Image = (Image)resources.GetObject("pictureBox24.Image");
             pictureBox24.Location = new Point(2, 0);
             pictureBox24.Name = "pictureBox24";
-            pictureBox24.Size = new Size(131, 84);
+            pictureBox24.Size = new Size(150, 84);
             pictureBox24.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox24.TabIndex = 14;
             pictureBox24.TabStop = false;
@@ -3045,7 +3476,7 @@
             button23.ForeColor = Color.Black;
             button23.Location = new Point(79, 114);
             button23.Name = "button23";
-            button23.Size = new Size(50, 25);
+            button23.Size = new Size(73, 25);
             button23.TabIndex = 15;
             button23.Text = "+ Add";
             button23.TextAlign = ContentAlignment.BottomRight;
@@ -3055,6 +3486,7 @@
             // 
             panel30.BackColor = Color.White;
             panel30.BorderStyle = BorderStyle.FixedSingle;
+            panel30.Controls.Add(lblPointsBurger);
             panel30.Controls.Add(pictureBox25);
             panel30.Controls.Add(label76);
             panel30.Controls.Add(label77);
@@ -3062,9 +3494,22 @@
             panel30.Controls.Add(button24);
             panel30.Location = new Point(3, 1046);
             panel30.Name = "panel30";
-            panel30.Size = new Size(135, 143);
+            panel30.Size = new Size(157, 143);
             panel30.TabIndex = 72;
             panel30.Tag = "Snacks";
+            // 
+            // lblPointsBurger
+            // 
+            lblPointsBurger.BackColor = Color.Honeydew;
+            lblPointsBurger.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsBurger.ForeColor = Color.DarkSlateGray;
+            lblPointsBurger.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsBurger.Location = new Point(103, 87);
+            lblPointsBurger.Name = "lblPointsBurger";
+            lblPointsBurger.Size = new Size(49, 20);
+            lblPointsBurger.TabIndex = 40;
+            lblPointsBurger.Text = "3 pts";
+            lblPointsBurger.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox25
             // 
@@ -3072,7 +3517,7 @@
             pictureBox25.Image = (Image)resources.GetObject("pictureBox25.Image");
             pictureBox25.Location = new Point(2, 0);
             pictureBox25.Name = "pictureBox25";
-            pictureBox25.Size = new Size(131, 84);
+            pictureBox25.Size = new Size(150, 84);
             pictureBox25.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox25.TabIndex = 14;
             pictureBox25.TabStop = false;
@@ -3122,7 +3567,7 @@
             button24.ForeColor = Color.Black;
             button24.Location = new Point(79, 114);
             button24.Name = "button24";
-            button24.Size = new Size(50, 25);
+            button24.Size = new Size(73, 25);
             button24.TabIndex = 15;
             button24.Text = "+ Add";
             button24.TextAlign = ContentAlignment.BottomRight;
@@ -3132,16 +3577,30 @@
             // 
             panel31.BackColor = Color.White;
             panel31.BorderStyle = BorderStyle.FixedSingle;
+            panel31.Controls.Add(lblPointsCoke);
             panel31.Controls.Add(pictureBox26);
             panel31.Controls.Add(label79);
             panel31.Controls.Add(label80);
             panel31.Controls.Add(label81);
             panel31.Controls.Add(button25);
-            panel31.Location = new Point(144, 1046);
+            panel31.Location = new Point(166, 1046);
             panel31.Name = "panel31";
-            panel31.Size = new Size(135, 143);
+            panel31.Size = new Size(157, 143);
             panel31.TabIndex = 73;
             panel31.Tag = "Beverages";
+            // 
+            // lblPointsCoke
+            // 
+            lblPointsCoke.BackColor = Color.Honeydew;
+            lblPointsCoke.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsCoke.ForeColor = Color.DarkSlateGray;
+            lblPointsCoke.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsCoke.Location = new Point(102, 87);
+            lblPointsCoke.Name = "lblPointsCoke";
+            lblPointsCoke.Size = new Size(49, 20);
+            lblPointsCoke.TabIndex = 41;
+            lblPointsCoke.Text = "2 pts";
+            lblPointsCoke.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox26
             // 
@@ -3149,7 +3608,7 @@
             pictureBox26.Image = (Image)resources.GetObject("pictureBox26.Image");
             pictureBox26.Location = new Point(2, 0);
             pictureBox26.Name = "pictureBox26";
-            pictureBox26.Size = new Size(131, 84);
+            pictureBox26.Size = new Size(149, 84);
             pictureBox26.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox26.TabIndex = 14;
             pictureBox26.TabStop = false;
@@ -3199,7 +3658,7 @@
             button25.ForeColor = Color.Black;
             button25.Location = new Point(79, 114);
             button25.Name = "button25";
-            button25.Size = new Size(50, 25);
+            button25.Size = new Size(72, 25);
             button25.TabIndex = 15;
             button25.Text = "+ Add";
             button25.TextAlign = ContentAlignment.BottomRight;
@@ -3209,16 +3668,30 @@
             // 
             panel32.BackColor = Color.White;
             panel32.BorderStyle = BorderStyle.FixedSingle;
+            panel32.Controls.Add(lblPointsRoyal);
             panel32.Controls.Add(pictureBox27);
             panel32.Controls.Add(label82);
             panel32.Controls.Add(label83);
             panel32.Controls.Add(label84);
             panel32.Controls.Add(button26);
-            panel32.Location = new Point(285, 1046);
+            panel32.Location = new Point(329, 1046);
             panel32.Name = "panel32";
-            panel32.Size = new Size(135, 143);
+            panel32.Size = new Size(157, 143);
             panel32.TabIndex = 74;
             panel32.Tag = "Beverages";
+            // 
+            // lblPointsRoyal
+            // 
+            lblPointsRoyal.BackColor = Color.Honeydew;
+            lblPointsRoyal.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsRoyal.ForeColor = Color.DarkSlateGray;
+            lblPointsRoyal.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsRoyal.Location = new Point(103, 87);
+            lblPointsRoyal.Name = "lblPointsRoyal";
+            lblPointsRoyal.Size = new Size(49, 20);
+            lblPointsRoyal.TabIndex = 40;
+            lblPointsRoyal.Text = "2 pts";
+            lblPointsRoyal.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox27
             // 
@@ -3226,7 +3699,7 @@
             pictureBox27.Image = (Image)resources.GetObject("pictureBox27.Image");
             pictureBox27.Location = new Point(2, 0);
             pictureBox27.Name = "pictureBox27";
-            pictureBox27.Size = new Size(131, 84);
+            pictureBox27.Size = new Size(150, 84);
             pictureBox27.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox27.TabIndex = 14;
             pictureBox27.TabStop = false;
@@ -3276,7 +3749,7 @@
             button26.ForeColor = Color.Black;
             button26.Location = new Point(79, 114);
             button26.Name = "button26";
-            button26.Size = new Size(50, 25);
+            button26.Size = new Size(73, 25);
             button26.TabIndex = 15;
             button26.Text = "+ Add";
             button26.TextAlign = ContentAlignment.BottomRight;
@@ -3286,16 +3759,30 @@
             // 
             panel33.BackColor = Color.White;
             panel33.BorderStyle = BorderStyle.FixedSingle;
+            panel33.Controls.Add(lblPointsMountainDew);
             panel33.Controls.Add(pictureBox28);
             panel33.Controls.Add(label85);
             panel33.Controls.Add(label86);
             panel33.Controls.Add(label87);
             panel33.Controls.Add(button27);
-            panel33.Location = new Point(426, 1046);
+            panel33.Location = new Point(492, 1046);
             panel33.Name = "panel33";
-            panel33.Size = new Size(135, 143);
+            panel33.Size = new Size(157, 143);
             panel33.TabIndex = 75;
             panel33.Tag = "Beverages";
+            // 
+            // lblPointsMountainDew
+            // 
+            lblPointsMountainDew.BackColor = Color.Honeydew;
+            lblPointsMountainDew.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsMountainDew.ForeColor = Color.DarkSlateGray;
+            lblPointsMountainDew.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsMountainDew.Location = new Point(99, 87);
+            lblPointsMountainDew.Name = "lblPointsMountainDew";
+            lblPointsMountainDew.Size = new Size(49, 20);
+            lblPointsMountainDew.TabIndex = 41;
+            lblPointsMountainDew.Text = "2 pts";
+            lblPointsMountainDew.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox28
             // 
@@ -3303,7 +3790,7 @@
             pictureBox28.Image = (Image)resources.GetObject("pictureBox28.Image");
             pictureBox28.Location = new Point(2, 0);
             pictureBox28.Name = "pictureBox28";
-            pictureBox28.Size = new Size(131, 84);
+            pictureBox28.Size = new Size(150, 84);
             pictureBox28.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox28.TabIndex = 14;
             pictureBox28.TabStop = false;
@@ -3353,7 +3840,7 @@
             button27.ForeColor = Color.Black;
             button27.Location = new Point(79, 114);
             button27.Name = "button27";
-            button27.Size = new Size(50, 25);
+            button27.Size = new Size(67, 25);
             button27.TabIndex = 15;
             button27.Text = "+ Add";
             button27.TextAlign = ContentAlignment.BottomRight;
@@ -3363,6 +3850,7 @@
             // 
             panel34.BackColor = Color.White;
             panel34.BorderStyle = BorderStyle.FixedSingle;
+            panel34.Controls.Add(lblPointsHealthTea);
             panel34.Controls.Add(pictureBox29);
             panel34.Controls.Add(label88);
             panel34.Controls.Add(label89);
@@ -3370,9 +3858,22 @@
             panel34.Controls.Add(button28);
             panel34.Location = new Point(3, 1195);
             panel34.Name = "panel34";
-            panel34.Size = new Size(135, 143);
+            panel34.Size = new Size(157, 143);
             panel34.TabIndex = 76;
             panel34.Tag = "Beverages";
+            // 
+            // lblPointsHealthTea
+            // 
+            lblPointsHealthTea.BackColor = Color.Honeydew;
+            lblPointsHealthTea.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsHealthTea.ForeColor = Color.DarkSlateGray;
+            lblPointsHealthTea.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsHealthTea.Location = new Point(103, 87);
+            lblPointsHealthTea.Name = "lblPointsHealthTea";
+            lblPointsHealthTea.Size = new Size(49, 20);
+            lblPointsHealthTea.TabIndex = 42;
+            lblPointsHealthTea.Text = "1 pts";
+            lblPointsHealthTea.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox29
             // 
@@ -3380,7 +3881,7 @@
             pictureBox29.Image = (Image)resources.GetObject("pictureBox29.Image");
             pictureBox29.Location = new Point(2, 0);
             pictureBox29.Name = "pictureBox29";
-            pictureBox29.Size = new Size(131, 84);
+            pictureBox29.Size = new Size(150, 84);
             pictureBox29.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox29.TabIndex = 14;
             pictureBox29.TabStop = false;
@@ -3430,7 +3931,7 @@
             button28.ForeColor = Color.Black;
             button28.Location = new Point(79, 114);
             button28.Name = "button28";
-            button28.Size = new Size(50, 25);
+            button28.Size = new Size(73, 25);
             button28.TabIndex = 15;
             button28.Text = "+ Add";
             button28.TextAlign = ContentAlignment.BottomRight;
@@ -3440,16 +3941,30 @@
             // 
             panel35.BackColor = Color.White;
             panel35.BorderStyle = BorderStyle.FixedSingle;
+            panel35.Controls.Add(lblPointsSprite);
             panel35.Controls.Add(pictureBox30);
             panel35.Controls.Add(label91);
             panel35.Controls.Add(label92);
             panel35.Controls.Add(label93);
             panel35.Controls.Add(button29);
-            panel35.Location = new Point(144, 1195);
+            panel35.Location = new Point(166, 1195);
             panel35.Name = "panel35";
-            panel35.Size = new Size(135, 143);
+            panel35.Size = new Size(157, 143);
             panel35.TabIndex = 77;
             panel35.Tag = "Beverages";
+            // 
+            // lblPointsSprite
+            // 
+            lblPointsSprite.BackColor = Color.Honeydew;
+            lblPointsSprite.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsSprite.ForeColor = Color.DarkSlateGray;
+            lblPointsSprite.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsSprite.Location = new Point(102, 87);
+            lblPointsSprite.Name = "lblPointsSprite";
+            lblPointsSprite.Size = new Size(49, 20);
+            lblPointsSprite.TabIndex = 43;
+            lblPointsSprite.Text = "2 pts";
+            lblPointsSprite.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox30
             // 
@@ -3457,7 +3972,7 @@
             pictureBox30.Image = (Image)resources.GetObject("pictureBox30.Image");
             pictureBox30.Location = new Point(2, 0);
             pictureBox30.Name = "pictureBox30";
-            pictureBox30.Size = new Size(131, 84);
+            pictureBox30.Size = new Size(149, 84);
             pictureBox30.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox30.TabIndex = 14;
             pictureBox30.TabStop = false;
@@ -3507,7 +4022,7 @@
             button29.ForeColor = Color.Black;
             button29.Location = new Point(79, 114);
             button29.Name = "button29";
-            button29.Size = new Size(50, 25);
+            button29.Size = new Size(72, 25);
             button29.TabIndex = 15;
             button29.Text = "+ Add";
             button29.TextAlign = ContentAlignment.BottomRight;
@@ -3517,16 +4032,30 @@
             // 
             panel36.BackColor = Color.White;
             panel36.BorderStyle = BorderStyle.FixedSingle;
+            panel36.Controls.Add(lblPointsChuckie);
             panel36.Controls.Add(pictureBox31);
             panel36.Controls.Add(label94);
             panel36.Controls.Add(label95);
             panel36.Controls.Add(label96);
             panel36.Controls.Add(button30);
-            panel36.Location = new Point(285, 1195);
+            panel36.Location = new Point(329, 1195);
             panel36.Name = "panel36";
-            panel36.Size = new Size(135, 143);
+            panel36.Size = new Size(157, 143);
             panel36.TabIndex = 78;
             panel36.Tag = "Beverages";
+            // 
+            // lblPointsChuckie
+            // 
+            lblPointsChuckie.BackColor = Color.Honeydew;
+            lblPointsChuckie.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsChuckie.ForeColor = Color.DarkSlateGray;
+            lblPointsChuckie.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsChuckie.Location = new Point(103, 87);
+            lblPointsChuckie.Name = "lblPointsChuckie";
+            lblPointsChuckie.Size = new Size(49, 20);
+            lblPointsChuckie.TabIndex = 44;
+            lblPointsChuckie.Text = "3 pts";
+            lblPointsChuckie.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox31
             // 
@@ -3534,7 +4063,7 @@
             pictureBox31.Image = (Image)resources.GetObject("pictureBox31.Image");
             pictureBox31.Location = new Point(2, 0);
             pictureBox31.Name = "pictureBox31";
-            pictureBox31.Size = new Size(131, 84);
+            pictureBox31.Size = new Size(150, 84);
             pictureBox31.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox31.TabIndex = 14;
             pictureBox31.TabStop = false;
@@ -3584,7 +4113,7 @@
             button30.ForeColor = Color.Black;
             button30.Location = new Point(79, 114);
             button30.Name = "button30";
-            button30.Size = new Size(50, 25);
+            button30.Size = new Size(73, 25);
             button30.TabIndex = 15;
             button30.Text = "+ Add";
             button30.TextAlign = ContentAlignment.BottomRight;
@@ -3594,16 +4123,30 @@
             // 
             panel37.BackColor = Color.White;
             panel37.BorderStyle = BorderStyle.FixedSingle;
+            panel37.Controls.Add(lblPointsZestoJuice);
             panel37.Controls.Add(pictureBox32);
             panel37.Controls.Add(label97);
             panel37.Controls.Add(label98);
             panel37.Controls.Add(label99);
             panel37.Controls.Add(button31);
-            panel37.Location = new Point(426, 1195);
+            panel37.Location = new Point(492, 1195);
             panel37.Name = "panel37";
-            panel37.Size = new Size(135, 143);
+            panel37.Size = new Size(157, 143);
             panel37.TabIndex = 79;
             panel37.Tag = "Beverages";
+            // 
+            // lblPointsZestoJuice
+            // 
+            lblPointsZestoJuice.BackColor = Color.Honeydew;
+            lblPointsZestoJuice.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsZestoJuice.ForeColor = Color.DarkSlateGray;
+            lblPointsZestoJuice.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsZestoJuice.Location = new Point(100, 87);
+            lblPointsZestoJuice.Name = "lblPointsZestoJuice";
+            lblPointsZestoJuice.Size = new Size(49, 20);
+            lblPointsZestoJuice.TabIndex = 45;
+            lblPointsZestoJuice.Text = "2 pts";
+            lblPointsZestoJuice.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox32
             // 
@@ -3611,7 +4154,7 @@
             pictureBox32.Image = (Image)resources.GetObject("pictureBox32.Image");
             pictureBox32.Location = new Point(2, 0);
             pictureBox32.Name = "pictureBox32";
-            pictureBox32.Size = new Size(131, 84);
+            pictureBox32.Size = new Size(150, 84);
             pictureBox32.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox32.TabIndex = 14;
             pictureBox32.TabStop = false;
@@ -3661,7 +4204,7 @@
             button31.ForeColor = Color.Black;
             button31.Location = new Point(79, 114);
             button31.Name = "button31";
-            button31.Size = new Size(50, 25);
+            button31.Size = new Size(73, 25);
             button31.TabIndex = 15;
             button31.Text = "+ Add";
             button31.TextAlign = ContentAlignment.BottomRight;
@@ -3671,6 +4214,7 @@
             // 
             panel38.BackColor = Color.White;
             panel38.BorderStyle = BorderStyle.FixedSingle;
+            panel38.Controls.Add(lblPointsC2GreenTea);
             panel38.Controls.Add(pictureBox33);
             panel38.Controls.Add(label100);
             panel38.Controls.Add(label101);
@@ -3678,9 +4222,22 @@
             panel38.Controls.Add(button32);
             panel38.Location = new Point(3, 1344);
             panel38.Name = "panel38";
-            panel38.Size = new Size(135, 143);
+            panel38.Size = new Size(157, 143);
             panel38.TabIndex = 80;
             panel38.Tag = "Beverages";
+            // 
+            // lblPointsC2GreenTea
+            // 
+            lblPointsC2GreenTea.BackColor = Color.Honeydew;
+            lblPointsC2GreenTea.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblPointsC2GreenTea.ForeColor = Color.DarkSlateGray;
+            lblPointsC2GreenTea.ImageAlign = ContentAlignment.TopLeft;
+            lblPointsC2GreenTea.Location = new Point(103, 87);
+            lblPointsC2GreenTea.Name = "lblPointsC2GreenTea";
+            lblPointsC2GreenTea.Size = new Size(49, 20);
+            lblPointsC2GreenTea.TabIndex = 46;
+            lblPointsC2GreenTea.Text = "2 pts";
+            lblPointsC2GreenTea.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox33
             // 
@@ -3688,7 +4245,7 @@
             pictureBox33.Image = (Image)resources.GetObject("pictureBox33.Image");
             pictureBox33.Location = new Point(2, 0);
             pictureBox33.Name = "pictureBox33";
-            pictureBox33.Size = new Size(131, 84);
+            pictureBox33.Size = new Size(150, 84);
             pictureBox33.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox33.TabIndex = 14;
             pictureBox33.TabStop = false;
@@ -3700,9 +4257,9 @@
             label100.ForeColor = Color.Black;
             label100.Location = new Point(9, 87);
             label100.Name = "label100";
-            label100.Size = new Size(81, 15);
+            label100.Size = new Size(59, 15);
             label100.TabIndex = 16;
-            label100.Text = "C2 Green Tea";
+            label100.Text = "C2 Green";
             // 
             // label101
             // 
@@ -3738,7 +4295,7 @@
             button32.ForeColor = Color.Black;
             button32.Location = new Point(79, 114);
             button32.Name = "button32";
-            button32.Size = new Size(50, 25);
+            button32.Size = new Size(73, 25);
             button32.TabIndex = 15;
             button32.Text = "+ Add";
             button32.TextAlign = ContentAlignment.BottomRight;
@@ -3748,16 +4305,30 @@
             // 
             panel39.BackColor = Color.White;
             panel39.BorderStyle = BorderStyle.FixedSingle;
+            panel39.Controls.Add(label142);
             panel39.Controls.Add(pictureBox34);
             panel39.Controls.Add(label103);
             panel39.Controls.Add(label104);
             panel39.Controls.Add(label105);
             panel39.Controls.Add(button33);
-            panel39.Location = new Point(144, 1344);
+            panel39.Location = new Point(166, 1344);
             panel39.Name = "panel39";
-            panel39.Size = new Size(135, 143);
+            panel39.Size = new Size(157, 143);
             panel39.TabIndex = 81;
             panel39.Tag = "Beverages";
+            // 
+            // label142
+            // 
+            label142.BackColor = Color.Honeydew;
+            label142.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label142.ForeColor = Color.DarkSlateGray;
+            label142.ImageAlign = ContentAlignment.TopLeft;
+            label142.Location = new Point(102, 87);
+            label142.Name = "label142";
+            label142.Size = new Size(49, 20);
+            label142.TabIndex = 47;
+            label142.Text = "1 pt";
+            label142.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pictureBox34
             // 
@@ -3765,7 +4336,7 @@
             pictureBox34.Image = (Image)resources.GetObject("pictureBox34.Image");
             pictureBox34.Location = new Point(2, 0);
             pictureBox34.Name = "pictureBox34";
-            pictureBox34.Size = new Size(131, 84);
+            pictureBox34.Size = new Size(149, 84);
             pictureBox34.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox34.TabIndex = 14;
             pictureBox34.TabStop = false;
@@ -3777,9 +4348,9 @@
             label103.ForeColor = Color.Black;
             label103.Location = new Point(9, 87);
             label103.Name = "label103";
-            label103.Size = new Size(87, 15);
+            label103.Size = new Size(42, 15);
             label103.TabIndex = 16;
-            label103.Text = "Bottled Water";
+            label103.Text = "Water";
             // 
             // label104
             // 
@@ -3815,7 +4386,7 @@
             button33.ForeColor = Color.Black;
             button33.Location = new Point(79, 114);
             button33.Name = "button33";
-            button33.Size = new Size(50, 25);
+            button33.Size = new Size(72, 25);
             button33.TabIndex = 15;
             button33.Text = "+ Add";
             button33.TextAlign = ContentAlignment.BottomRight;
@@ -4060,7 +4631,7 @@
         private Button button2;
         private Panel panel9;
         private PictureBox pictureBox4;
-        private Label label9;
+        private Label lblPointsShanghaisilog;
         private Label label10;
         private Label label11;
         private Button button3;
@@ -4249,5 +4820,43 @@
         private DataGridViewTextBoxColumn colPrice;
         private DataGridViewTextBoxColumn colCalories;
         private DataGridViewButtonColumn colRemove;
+        private Label lblPointsHotsilog;
+        private Label lblPointsLongsilog;
+        private Label lblPointsTapsilog;
+        private Label lblPointsTocilog;
+        private Label lblPointsCornsilog;
+        private Label lblPointsBangsilog;
+        private Label lblPointsSpamsilog;
+        private Label label112;
+        private Label lblPointsMalingsilog;
+        private Label lblPointsHamonadosilog;
+        private Label lblPointsPorksilog;
+        private Label lblPointsChicksilog;
+        private Label lblPointsAdobosilog;
+        private Label lblPointsBurgersilog;
+        private Label lblPointsSisigsilog;
+        private Label lblPointsVcut;
+        private Label lblPointsPiattos;
+        private Label lblPointsCloverChips;
+        private Label lblPointsNova;
+        private Label lblPointsChippy;
+        private Label lblPointsCheezy;
+        private Label lblPointsPillows;
+        private Label lblPointsOishiPrawnCrackers;
+        private Label lblPointsNagaraya;
+        private Label lblPointsMobys;
+        private Label lblPointsHamCheeseBread;
+        private Label lblPointsCubhouseSandwich;
+        private Label lblPointsEggSandwich;
+        private Label lblPointsBurger;
+        private Label lblPointsCoke;
+        private Label lblPointsRoyal;
+        private Label lblPointsMountainDew;
+        private Label lblPointsHealthTea;
+        private Label lblPointsSprite;
+        private Label lblPointsChuckie;
+        private Label lblPointsZestoJuice;
+        private Label lblPointsC2GreenTea;
+        private Label label142;
     }
 }

@@ -443,6 +443,21 @@ namespace MealCal
                 "Beverages"
                 );
         }
+
+        private void label112_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label109_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label107_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
         
