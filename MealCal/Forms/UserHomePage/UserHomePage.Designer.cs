@@ -93,6 +93,7 @@
             // 
             // btnLogout
             // 
+            btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnLogout.BackColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
             btnLogout.FlatAppearance.BorderColor = Color.Gainsboro;

@@ -13,6 +13,9 @@ namespace MealCal
         {
             this.userId = userId;
             InitializeComponent();
+            AutoSize = false;
+            Resize += UserHomePage_Resize;
+            ResizeFoodContent();
             btnLogout.Click += btnLogout_Click;
 
             pnlToastNotifications.Anchor =
@@ -99,6 +102,18 @@ namespace MealCal
         }
 
         // SWITCH PAGES
+        private void UserHomePage_Resize(object? sender, EventArgs e) => ResizeFoodContent();
+
+        private void ResizeFoodContent()
+        {
+            int left = pnlSidebar.Right;
+            int top = pnlProfile.Bottom;
+            pnlFoodContent.Location = new Point(left, top);
+            pnlFoodContent.Size = new Size(
+                Math.Max(1, ClientSize.Width - left),
+                Math.Max(1, ClientSize.Height - top));
+        }
+
         private void LoadPage(UserControl page)
         {
             pnlFoodContent.SuspendLayout();
@@ -183,7 +198,7 @@ namespace MealCal
         // REWARDS
         private void btnRewards_Click(object sender, EventArgs e)
         {
-            LoadPage(new RewardsControl());
+            LoadPage(new RewardsControl(userId));
             SetActiveButton(btnRewards);
         }
 

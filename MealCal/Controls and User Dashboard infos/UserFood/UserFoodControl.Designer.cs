@@ -1621,7 +1621,7 @@
             lblPointsShanghaisilog.Name = "lblPointsShanghaisilog";
             lblPointsShanghaisilog.Size = new Size(81, 13);
             lblPointsShanghaisilog.TabIndex = 16;
-            lblPointsShanghaisilog.Text = "Shanghaisilog";
+            lblPointsShanghaisilog.Text = "6 pts";
             // 
             // label10
             // 

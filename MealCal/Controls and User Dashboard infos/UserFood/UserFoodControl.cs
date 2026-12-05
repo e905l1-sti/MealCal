@@ -4,17 +4,23 @@ using System.Drawing;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
 using System.Linq;
+using System.Collections.Generic;
 
 namespace MealCal
 {
     public partial class UserFoodControl : UserControl
     {
         private readonly int userId;
+        private int currentPointBalance;
+        private readonly Dictionary<string, int> pointsByFoodName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<int, int> pointsByMenuItemId = new Dictionary<int, int>();
 
         public UserFoodControl(int userId)
         {
             this.userId = userId;
             InitializeComponent();
+            SizeChanged += UserFoodControl_SizeChanged;
+            LayoutOrderPage();
 
             txtSearchMenu.TextChanged += txtSearchMenu_TextChanged;
 
@@ -26,6 +32,8 @@ namespace MealCal
             timePickUp.ShowUpDown = true;
 
             ConnectAddButtons();
+            LoadPointBalance();
+            UpdateTotals();
         }
 
         // FOOD NAMES AND CALORIES
@@ -36,29 +44,89 @@ namespace MealCal
         {
             foreach (Control card in flpFoodItems.Controls)
             {
-                if (card is Panel panel)
+                if (card is not Panel panel) continue;
+
+                Button? addButton = panel.Controls.OfType<Button>().FirstOrDefault();
+                Label? foodLabel = panel.Controls.OfType<Label>()
+                    .Where(label => !IsPointsLabel(label.Text))
+                    .OrderBy(label => label.Top).FirstOrDefault();
+                Label? pointsLabel = panel.Controls.OfType<Label>()
+                    .FirstOrDefault(label => IsPointsLabel(label.Text));
+
+                if (addButton != null && foodLabel != null)
                 {
-                    Button? addButton = panel.Controls
-                        .OfType<Button>()
-                        .FirstOrDefault();
-
-                    Label? foodLabel = panel.Controls
-                        .OfType<Label>()
-                        .OrderBy(label => label.Top)
-                        .FirstOrDefault();
-
-                    if (addButton != null && foodLabel != null)
-                    {
-                        AddButton(addButton, foodLabel.Text.Trim());
-                    }
+                    string foodName = foodLabel.Text.Trim();
+                    pointsByFoodName[foodName] = ReadPoints(pointsLabel?.Text);
+                    AddButton(addButton, foodName);
                 }
             }
+        }
+
+        private static bool IsPointsLabel(string? text)
+        {
+            string value = text?.Trim() ?? "";
+            return value.EndsWith("pt", StringComparison.OrdinalIgnoreCase)
+                || value.EndsWith("pts", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static int ReadPoints(string? text)
+        {
+            string firstWord = (text ?? "").Trim().Split(' ')[0];
+            return int.TryParse(firstWord, out int points) ? points : 0;
         }
 
         private void AddButton(Button button, string foodName)
         {
             button.Tag = foodName;
             button.Click += AddFood_Click;
+        }
+
+        private void UserFoodControl_SizeChanged(object? sender, EventArgs e) => LayoutOrderPage();
+
+        private void LayoutOrderPage()
+        {
+            int layoutWidth = Math.Max(1156, Width);
+            int layoutHeight = Math.Max(560, Height);
+            AutoScroll = true;
+            AutoScrollMinSize = new Size(layoutWidth > Width ? layoutWidth : 0, 0);
+
+            pnlOrderSummary.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
+            pnlOrderSummary.Location = new Point(layoutWidth - pnlOrderSummary.Width - 20, 69);
+            pnlOrderSummary.Height = Math.Max(540, layoutHeight - 82);
+
+            flpFoodItems.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            flpFoodItems.AutoScroll = true;
+            flpFoodItems.Size = new Size(
+                Math.Max(655, pnlOrderSummary.Left - 42),
+                Math.Max(300, layoutHeight - 170));
+        }
+
+        private void LoadPointBalance()
+        {
+            using (SqlConnection con = Database.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(@"
+                SELECT ISNULL(SUM(CASE
+                    WHEN transaction_type IN ('Redeem', 'Redeemed') THEN -ISNULL(points, 0)
+                    ELSE ISNULL(points, 0) END), 0)
+                FROM dbo.PointTransactions WHERE user_id = @userId;", con))
+            {
+                cmd.Parameters.AddWithValue("@userId", userId);
+                con.Open();
+                currentPointBalance = Convert.ToInt32(cmd.ExecuteScalar());
+            }
+        }
+
+        private int GetPointsForOrder()
+        {
+            int totalPoints = 0;
+            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+            {
+                int menuItemId = Convert.ToInt32(row.Tag);
+                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                if (pointsByMenuItemId.TryGetValue(menuItemId, out int points))
+                    totalPoints += points * quantity;
+            }
+            return totalPoints;
         }
 
         // WHEN + ADD IS CLICKED
@@ -105,6 +173,8 @@ namespace MealCal
                         }
 
                         id = Convert.ToInt32(reader["menu_item_id"]);
+                        if (pointsByFoodName.TryGetValue(foodName, out int itemPoints))
+                            pointsByMenuItemId[id] = itemPoints;
                         price = Convert.ToDecimal(reader["price"]);
                         calories = Convert.ToInt32(reader["calories"]);
                         stock = Convert.ToInt32(reader["stock_quantity"]);
@@ -188,6 +258,7 @@ namespace MealCal
         {
             int items = 0, calories = 0;
             decimal subtotal = 0;
+            int pendingPoints = GetPointsForOrder();
 
             foreach (DataGridViewRow row in dgvOrderSummary.Rows)
             {
@@ -202,6 +273,8 @@ namespace MealCal
             lblSubtotal.Text = "₱" + subtotal.ToString("N2");
             lblTotalCalories.Text = calories + " kcal";
             lblCalorieCount.Text = calories + " kcal";
+            lblPoints.Text = currentPointBalance.ToString("N0") + " pts | +"
+                + pendingPoints + " this order";
 
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
@@ -290,6 +363,8 @@ namespace MealCal
                 return;
             }
 
+            int pointsEarned = GetPointsForOrder();
+
             try
             {
                 using (SqlConnection con = Database.GetConnection())
@@ -336,6 +411,28 @@ namespace MealCal
                                 cmd.Parameters.AddWithValue("@amount", totalAmount);
                                 cmd.Parameters.AddWithValue("@calories", totalCalories);
                                 orderId = Convert.ToInt32(cmd.ExecuteScalar());
+                            }
+
+                            if (pointsEarned > 0)
+                            {
+                                string pointsSql = @"
+                                    DECLARE @transactionId INT;
+                                    SELECT @transactionId = ISNULL(MAX(transaction_id), 0) + 1
+                                    FROM dbo.PointTransactions WITH (UPDLOCK, HOLDLOCK);
+                                    INSERT INTO dbo.PointTransactions
+                                        (transaction_id, user_id, reward_id, points,
+                                         transaction_type, transaction_date)
+                                    VALUES
+                                        (@transactionId, @userId, NULL, @points,
+                                         'Earned', @date);";
+
+                                using (SqlCommand cmd = new SqlCommand(pointsSql, con, transaction))
+                                {
+                                    cmd.Parameters.AddWithValue("@userId", userId);
+                                    cmd.Parameters.AddWithValue("@points", pointsEarned);
+                                    cmd.Parameters.AddWithValue("@date", DateTime.Today);
+                                    cmd.ExecuteNonQuery();
+                                }
                             }
 
                             // Add each item and reduce its inventory stock.
@@ -398,9 +495,10 @@ namespace MealCal
                     }
                 }
 
+                currentPointBalance += pointsEarned;
                 dgvOrderSummary.Rows.Clear();
                 UpdateTotals();
-                MessageBox.Show("Order placed and inventory updated.");
+                MessageBox.Show("Order placed and inventory updated. You earned " + pointsEarned + " points.");
             }
             catch (Exception ex)
             {
