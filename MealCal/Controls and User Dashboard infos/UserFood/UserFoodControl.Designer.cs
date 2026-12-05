@@ -416,10 +416,11 @@
             // 
             // btnAll
             // 
-            btnAll.BackColor = Color.White;
+            btnAll.BackColor = Color.WhiteSmoke;
             btnAll.Cursor = Cursors.Hand;
+            btnAll.FlatAppearance.BorderColor = Color.Gainsboro;
             btnAll.FlatStyle = FlatStyle.Flat;
-            btnAll.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnAll.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnAll.ForeColor = Color.DarkSlateGray;
             btnAll.Location = new Point(24, 115);
             btnAll.Name = "btnAll";
@@ -431,10 +432,11 @@
             // 
             // btnRiceMeals
             // 
-            btnRiceMeals.BackColor = Color.White;
+            btnRiceMeals.BackColor = Color.WhiteSmoke;
             btnRiceMeals.Cursor = Cursors.Hand;
+            btnRiceMeals.FlatAppearance.BorderColor = Color.Gainsboro;
             btnRiceMeals.FlatStyle = FlatStyle.Flat;
-            btnRiceMeals.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnRiceMeals.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnRiceMeals.ForeColor = Color.DarkSlateGray;
             btnRiceMeals.Location = new Point(98, 115);
             btnRiceMeals.Name = "btnRiceMeals";
@@ -446,10 +448,11 @@
             // 
             // btnSnacks
             // 
-            btnSnacks.BackColor = Color.White;
+            btnSnacks.BackColor = Color.WhiteSmoke;
             btnSnacks.Cursor = Cursors.Hand;
+            btnSnacks.FlatAppearance.BorderColor = Color.Gainsboro;
             btnSnacks.FlatStyle = FlatStyle.Flat;
-            btnSnacks.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnSnacks.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSnacks.ForeColor = Color.DarkSlateGray;
             btnSnacks.Location = new Point(189, 115);
             btnSnacks.Name = "btnSnacks";
@@ -461,10 +464,11 @@
             // 
             // btnBeverages
             // 
-            btnBeverages.BackColor = Color.White;
+            btnBeverages.BackColor = Color.WhiteSmoke;
             btnBeverages.Cursor = Cursors.Hand;
+            btnBeverages.FlatAppearance.BorderColor = Color.Gainsboro;
             btnBeverages.FlatStyle = FlatStyle.Flat;
-            btnBeverages.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            btnBeverages.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnBeverages.ForeColor = Color.DarkSlateGray;
             btnBeverages.Location = new Point(256, 115);
             btnBeverages.Name = "btnBeverages";
@@ -493,7 +497,7 @@
             pnlOrderSummary.Controls.Add(label60);
             pnlOrderSummary.Location = new Point(595, 69);
             pnlOrderSummary.Name = "pnlOrderSummary";
-            pnlOrderSummary.Size = new Size(453, 609);
+            pnlOrderSummary.Size = new Size(439, 609);
             pnlOrderSummary.TabIndex = 11;
             // 
             // btnPlaceOrder
@@ -530,6 +534,7 @@
             // 
             // pnlPickupDetails
             // 
+            pnlPickupDetails.BorderStyle = BorderStyle.FixedSingle;
             pnlPickupDetails.Controls.Add(lblByPickUp);
             pnlPickupDetails.Controls.Add(lblPickUpTime);
             pnlPickupDetails.Controls.Add(lblPickUp);
@@ -887,7 +892,7 @@
             flpFoodItems.Controls.Add(panel39);
             flpFoodItems.Location = new Point(14, 150);
             flpFoodItems.Name = "flpFoodItems";
-            flpFoodItems.Size = new Size(575, 1693);
+            flpFoodItems.Size = new Size(575, 1511);
             flpFoodItems.TabIndex = 10;
             // 
             // panel2
@@ -907,7 +912,7 @@
             // 
             // pictureBox80
             // 
-            pictureBox80.BackColor = Color.WhiteSmoke;
+            pictureBox80.BackColor = Color.Transparent;
             pictureBox80.Image = (Image)resources.GetObject("pictureBox80.Image");
             pictureBox80.Location = new Point(2, 0);
             pictureBox80.Name = "pictureBox80";
@@ -969,7 +974,7 @@
             // 
             // panel3
             // 
-            panel3.BackColor = Color.White;
+            panel3.BackColor = Color.Transparent;
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(pictureBox1);
             panel3.Controls.Add(label1);
@@ -984,7 +989,7 @@
             // 
             // pictureBox1
             // 
-            pictureBox1.BackColor = Color.WhiteSmoke;
+            pictureBox1.BackColor = Color.Transparent;
             pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
             pictureBox1.Location = new Point(2, 0);
             pictureBox1.Name = "pictureBox1";
@@ -1046,7 +1051,7 @@
             // 
             // panel4
             // 
-            panel4.BackColor = Color.White;
+            panel4.BackColor = Color.Transparent;
             panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Controls.Add(pictureBox81);
             panel4.Controls.Add(label245);
@@ -1061,7 +1066,7 @@
             // 
             // pictureBox81
             // 
-            pictureBox81.BackColor = Color.WhiteSmoke;
+            pictureBox81.BackColor = Color.Transparent;
             pictureBox81.Image = (Image)resources.GetObject("pictureBox81.Image");
             pictureBox81.Location = new Point(2, 0);
             pictureBox81.Name = "pictureBox81";
@@ -1123,7 +1128,7 @@
             // 
             // panel5
             // 
-            panel5.BackColor = Color.White;
+            panel5.BackColor = Color.Transparent;
             panel5.BorderStyle = BorderStyle.FixedSingle;
             panel5.Controls.Add(pictureBox2);
             panel5.Controls.Add(label3);
@@ -1138,7 +1143,7 @@
             // 
             // pictureBox2
             // 
-            pictureBox2.BackColor = Color.WhiteSmoke;
+            pictureBox2.BackColor = Color.Transparent;
             pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
             pictureBox2.Location = new Point(2, 0);
             pictureBox2.Name = "pictureBox2";
@@ -1215,7 +1220,7 @@
             // 
             // pictureBox87
             // 
-            pictureBox87.BackColor = Color.WhiteSmoke;
+            pictureBox87.BackColor = Color.Transparent;
             pictureBox87.Image = (Image)resources.GetObject("pictureBox87.Image");
             pictureBox87.Location = new Point(2, 0);
             pictureBox87.Name = "pictureBox87";
@@ -1292,7 +1297,7 @@
             // 
             // pictureBox88
             // 
-            pictureBox88.BackColor = Color.WhiteSmoke;
+            pictureBox88.BackColor = Color.Transparent;
             pictureBox88.Image = (Image)resources.GetObject("pictureBox88.Image");
             pictureBox88.Location = new Point(2, 0);
             pictureBox88.Name = "pictureBox88";
@@ -1369,7 +1374,7 @@
             // 
             // pictureBox3
             // 
-            pictureBox3.BackColor = Color.WhiteSmoke;
+            pictureBox3.BackColor = Color.Transparent;
             pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
             pictureBox3.Location = new Point(2, 0);
             pictureBox3.Name = "pictureBox3";
@@ -1446,7 +1451,7 @@
             // 
             // pictureBox4
             // 
-            pictureBox4.BackColor = Color.WhiteSmoke;
+            pictureBox4.BackColor = Color.Transparent;
             pictureBox4.Image = (Image)resources.GetObject("pictureBox4.Image");
             pictureBox4.Location = new Point(2, 0);
             pictureBox4.Name = "pictureBox4";
@@ -1523,7 +1528,7 @@
             // 
             // pictureBox5
             // 
-            pictureBox5.BackColor = Color.WhiteSmoke;
+            pictureBox5.BackColor = Color.Transparent;
             pictureBox5.Image = (Image)resources.GetObject("pictureBox5.Image");
             pictureBox5.Location = new Point(2, 0);
             pictureBox5.Name = "pictureBox5";
@@ -1600,7 +1605,7 @@
             // 
             // pictureBox6
             // 
-            pictureBox6.BackColor = Color.WhiteSmoke;
+            pictureBox6.BackColor = Color.Transparent;
             pictureBox6.Image = (Image)resources.GetObject("pictureBox6.Image");
             pictureBox6.Location = new Point(2, 0);
             pictureBox6.Name = "pictureBox6";
@@ -1677,7 +1682,7 @@
             // 
             // pictureBox7
             // 
-            pictureBox7.BackColor = Color.WhiteSmoke;
+            pictureBox7.BackColor = Color.Transparent;
             pictureBox7.Image = (Image)resources.GetObject("pictureBox7.Image");
             pictureBox7.Location = new Point(2, 0);
             pictureBox7.Name = "pictureBox7";
@@ -1754,7 +1759,7 @@
             // 
             // pictureBox8
             // 
-            pictureBox8.BackColor = Color.WhiteSmoke;
+            pictureBox8.BackColor = Color.Transparent;
             pictureBox8.Image = (Image)resources.GetObject("pictureBox8.Image");
             pictureBox8.Location = new Point(2, 0);
             pictureBox8.Name = "pictureBox8";
@@ -1831,7 +1836,7 @@
             // 
             // pictureBox9
             // 
-            pictureBox9.BackColor = Color.WhiteSmoke;
+            pictureBox9.BackColor = Color.Transparent;
             pictureBox9.Image = (Image)resources.GetObject("pictureBox9.Image");
             pictureBox9.Location = new Point(2, 0);
             pictureBox9.Name = "pictureBox9";
@@ -1908,7 +1913,7 @@
             // 
             // pictureBox10
             // 
-            pictureBox10.BackColor = Color.WhiteSmoke;
+            pictureBox10.BackColor = Color.Transparent;
             pictureBox10.Image = (Image)resources.GetObject("pictureBox10.Image");
             pictureBox10.Location = new Point(2, 0);
             pictureBox10.Name = "pictureBox10";
@@ -1985,7 +1990,7 @@
             // 
             // pictureBox11
             // 
-            pictureBox11.BackColor = Color.WhiteSmoke;
+            pictureBox11.BackColor = Color.Transparent;
             pictureBox11.Image = (Image)resources.GetObject("pictureBox11.Image");
             pictureBox11.Location = new Point(2, 0);
             pictureBox11.Name = "pictureBox11";
@@ -2062,7 +2067,7 @@
             // 
             // pictureBox12
             // 
-            pictureBox12.BackColor = Color.WhiteSmoke;
+            pictureBox12.BackColor = Color.Transparent;
             pictureBox12.Image = (Image)resources.GetObject("pictureBox12.Image");
             pictureBox12.Location = new Point(2, 0);
             pictureBox12.Name = "pictureBox12";
@@ -2139,7 +2144,7 @@
             // 
             // pictureBox13
             // 
-            pictureBox13.BackColor = Color.WhiteSmoke;
+            pictureBox13.BackColor = Color.Transparent;
             pictureBox13.Image = (Image)resources.GetObject("pictureBox13.Image");
             pictureBox13.Location = new Point(2, 0);
             pictureBox13.Name = "pictureBox13";
@@ -2216,7 +2221,7 @@
             // 
             // pictureBox14
             // 
-            pictureBox14.BackColor = Color.WhiteSmoke;
+            pictureBox14.BackColor = Color.Transparent;
             pictureBox14.Image = (Image)resources.GetObject("pictureBox14.Image");
             pictureBox14.Location = new Point(2, 0);
             pictureBox14.Name = "pictureBox14";
@@ -2293,7 +2298,7 @@
             // 
             // pictureBox15
             // 
-            pictureBox15.BackColor = Color.WhiteSmoke;
+            pictureBox15.BackColor = Color.Transparent;
             pictureBox15.Image = (Image)resources.GetObject("pictureBox15.Image");
             pictureBox15.Location = new Point(2, 0);
             pictureBox15.Name = "pictureBox15";
@@ -2370,7 +2375,7 @@
             // 
             // pictureBox16
             // 
-            pictureBox16.BackColor = Color.WhiteSmoke;
+            pictureBox16.BackColor = Color.Transparent;
             pictureBox16.Image = (Image)resources.GetObject("pictureBox16.Image");
             pictureBox16.Location = new Point(2, 0);
             pictureBox16.Name = "pictureBox16";
@@ -2447,7 +2452,7 @@
             // 
             // pictureBox17
             // 
-            pictureBox17.BackColor = Color.WhiteSmoke;
+            pictureBox17.BackColor = Color.Transparent;
             pictureBox17.Image = (Image)resources.GetObject("pictureBox17.Image");
             pictureBox17.Location = new Point(2, 0);
             pictureBox17.Name = "pictureBox17";
@@ -2524,7 +2529,7 @@
             // 
             // pictureBox18
             // 
-            pictureBox18.BackColor = Color.WhiteSmoke;
+            pictureBox18.BackColor = Color.Transparent;
             pictureBox18.Image = (Image)resources.GetObject("pictureBox18.Image");
             pictureBox18.Location = new Point(2, 0);
             pictureBox18.Name = "pictureBox18";
@@ -2601,7 +2606,7 @@
             // 
             // pictureBox19
             // 
-            pictureBox19.BackColor = Color.WhiteSmoke;
+            pictureBox19.BackColor = Color.Transparent;
             pictureBox19.Image = (Image)resources.GetObject("pictureBox19.Image");
             pictureBox19.Location = new Point(2, 0);
             pictureBox19.Name = "pictureBox19";
@@ -2678,7 +2683,7 @@
             // 
             // pictureBox20
             // 
-            pictureBox20.BackColor = Color.WhiteSmoke;
+            pictureBox20.BackColor = Color.Transparent;
             pictureBox20.Image = (Image)resources.GetObject("pictureBox20.Image");
             pictureBox20.Location = new Point(2, 0);
             pictureBox20.Name = "pictureBox20";
@@ -2755,7 +2760,7 @@
             // 
             // pictureBox21
             // 
-            pictureBox21.BackColor = Color.WhiteSmoke;
+            pictureBox21.BackColor = Color.Transparent;
             pictureBox21.Image = (Image)resources.GetObject("pictureBox21.Image");
             pictureBox21.Location = new Point(2, 0);
             pictureBox21.Name = "pictureBox21";
@@ -2843,7 +2848,7 @@
             // 
             // pictureBox22
             // 
-            pictureBox22.BackColor = Color.WhiteSmoke;
+            pictureBox22.BackColor = Color.Transparent;
             pictureBox22.Image = (Image)resources.GetObject("pictureBox22.Image");
             pictureBox22.Location = new Point(2, 0);
             pictureBox22.Name = "pictureBox22";
@@ -2909,7 +2914,7 @@
             // 
             // pictureBox23
             // 
-            pictureBox23.BackColor = Color.WhiteSmoke;
+            pictureBox23.BackColor = Color.Transparent;
             pictureBox23.Image = (Image)resources.GetObject("pictureBox23.Image");
             pictureBox23.Location = new Point(2, 0);
             pictureBox23.Name = "pictureBox23";
@@ -2986,7 +2991,7 @@
             // 
             // pictureBox24
             // 
-            pictureBox24.BackColor = Color.WhiteSmoke;
+            pictureBox24.BackColor = Color.Transparent;
             pictureBox24.Image = (Image)resources.GetObject("pictureBox24.Image");
             pictureBox24.Location = new Point(2, 0);
             pictureBox24.Name = "pictureBox24";
@@ -3063,7 +3068,7 @@
             // 
             // pictureBox25
             // 
-            pictureBox25.BackColor = Color.WhiteSmoke;
+            pictureBox25.BackColor = Color.Transparent;
             pictureBox25.Image = (Image)resources.GetObject("pictureBox25.Image");
             pictureBox25.Location = new Point(2, 0);
             pictureBox25.Name = "pictureBox25";
@@ -3140,7 +3145,7 @@
             // 
             // pictureBox26
             // 
-            pictureBox26.BackColor = Color.WhiteSmoke;
+            pictureBox26.BackColor = Color.Transparent;
             pictureBox26.Image = (Image)resources.GetObject("pictureBox26.Image");
             pictureBox26.Location = new Point(2, 0);
             pictureBox26.Name = "pictureBox26";
@@ -3217,7 +3222,7 @@
             // 
             // pictureBox27
             // 
-            pictureBox27.BackColor = Color.WhiteSmoke;
+            pictureBox27.BackColor = Color.Transparent;
             pictureBox27.Image = (Image)resources.GetObject("pictureBox27.Image");
             pictureBox27.Location = new Point(2, 0);
             pictureBox27.Name = "pictureBox27";
@@ -3294,7 +3299,7 @@
             // 
             // pictureBox28
             // 
-            pictureBox28.BackColor = Color.WhiteSmoke;
+            pictureBox28.BackColor = Color.Transparent;
             pictureBox28.Image = (Image)resources.GetObject("pictureBox28.Image");
             pictureBox28.Location = new Point(2, 0);
             pictureBox28.Name = "pictureBox28";
@@ -3371,7 +3376,7 @@
             // 
             // pictureBox29
             // 
-            pictureBox29.BackColor = Color.WhiteSmoke;
+            pictureBox29.BackColor = Color.Transparent;
             pictureBox29.Image = (Image)resources.GetObject("pictureBox29.Image");
             pictureBox29.Location = new Point(2, 0);
             pictureBox29.Name = "pictureBox29";
@@ -3448,7 +3453,7 @@
             // 
             // pictureBox30
             // 
-            pictureBox30.BackColor = Color.WhiteSmoke;
+            pictureBox30.BackColor = Color.Transparent;
             pictureBox30.Image = (Image)resources.GetObject("pictureBox30.Image");
             pictureBox30.Location = new Point(2, 0);
             pictureBox30.Name = "pictureBox30";
@@ -3525,7 +3530,7 @@
             // 
             // pictureBox31
             // 
-            pictureBox31.BackColor = Color.WhiteSmoke;
+            pictureBox31.BackColor = Color.Transparent;
             pictureBox31.Image = (Image)resources.GetObject("pictureBox31.Image");
             pictureBox31.Location = new Point(2, 0);
             pictureBox31.Name = "pictureBox31";
@@ -3602,7 +3607,7 @@
             // 
             // pictureBox32
             // 
-            pictureBox32.BackColor = Color.WhiteSmoke;
+            pictureBox32.BackColor = Color.Transparent;
             pictureBox32.Image = (Image)resources.GetObject("pictureBox32.Image");
             pictureBox32.Location = new Point(2, 0);
             pictureBox32.Name = "pictureBox32";
@@ -3679,7 +3684,7 @@
             // 
             // pictureBox33
             // 
-            pictureBox33.BackColor = Color.WhiteSmoke;
+            pictureBox33.BackColor = Color.Transparent;
             pictureBox33.Image = (Image)resources.GetObject("pictureBox33.Image");
             pictureBox33.Location = new Point(2, 0);
             pictureBox33.Name = "pictureBox33";
@@ -3756,7 +3761,7 @@
             // 
             // pictureBox34
             // 
-            pictureBox34.BackColor = Color.WhiteSmoke;
+            pictureBox34.BackColor = Color.Transparent;
             pictureBox34.Image = (Image)resources.GetObject("pictureBox34.Image");
             pictureBox34.Location = new Point(2, 0);
             pictureBox34.Name = "pictureBox34";
@@ -3819,6 +3824,7 @@
             // panel1
             // 
             panel1.BackColor = Color.White;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Location = new Point(14, 69);
             panel1.Name = "panel1";
             panel1.Size = new Size(575, 100);
@@ -3843,7 +3849,7 @@
             Controls.Add(flpFoodItems);
             Controls.Add(panel1);
             Name = "UserFoodControl";
-            Size = new Size(1060, 1846);
+            Size = new Size(1110, 1701);
             pnlOrderSummary.ResumeLayout(false);
             pnlOrderSummary.PerformLayout();
             pnlPickupDetails.ResumeLayout(false);

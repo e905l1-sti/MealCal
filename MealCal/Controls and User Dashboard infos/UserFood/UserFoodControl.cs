@@ -3,6 +3,7 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
+using System.Linq;
 
 namespace MealCal
 {
@@ -15,29 +16,43 @@ namespace MealCal
             this.userId = userId;
             InitializeComponent();
 
+            txtSearchMenu.TextChanged += txtSearchMenu_TextChanged;
+
             SetActiveCategory(btnAll);
+            FilterFoodItems("All");
 
             timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
             timePickUp.ShowUpDown = true;
+
             ConnectAddButtons();
         }
+
+        // FOOD NAMES AND CALORIES
+
 
         // CONNECT ADD BUTTONS
         private void ConnectAddButtons()
         {
-            AddButton(button10, "Sisigsilog");
-            AddButton(button79, "Hotsilog");
-            AddButton(button6, "Porksilog");
-            AddButton(button5, "Hamonado-silog");
-            AddButton(button1, "Tocilog");
-            AddButton(button88, "Bangsilog");
-            AddButton(button81, "Tapsilog");
-            AddButton(button3, "Shanghaisilog");
-            AddButton(button80, "Longsilog");
-            AddButton(button87, "Cornsilog");
-            AddButton(button2, "Spamsilog");
-            AddButton(button4, "Maling-silog");
+            foreach (Control card in flpFoodItems.Controls)
+            {
+                if (card is Panel panel)
+                {
+                    Button addButton = panel.Controls
+                        .OfType<Button>()
+                        .FirstOrDefault();
+
+                    Label foodLabel = panel.Controls
+                        .OfType<Label>()
+                        .OrderBy(label => label.Top)
+                        .FirstOrDefault();
+
+                    if (addButton != null && foodLabel != null)
+                    {
+                        AddButton(addButton, foodLabel.Text.Trim());
+                    }
+                }
+            }
         }
 
         private void AddButton(Button button, string foodName)
@@ -234,16 +249,28 @@ namespace MealCal
         }
 
         private void btnAll_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnAll);
+        {
+            SetActiveCategory(btnAll);
+            FilterFoodItems("All");
+        }
 
         private void btnRiceMeals_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnRiceMeals);
+        {
+            SetActiveCategory(btnRiceMeals);
+            FilterFoodItems("Rice Meals");
+        }
 
         private void btnSnacks_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnSnacks);
+        {
+            SetActiveCategory(btnSnacks);
+            FilterFoodItems("Snacks");
+        }
 
         private void btnBeverages_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnBeverages);
+        {
+            SetActiveCategory(btnBeverages);
+            FilterFoodItems("Beverages");
+        }
 
         private void btnRedeemReward_Click(object sender, EventArgs e)
             => SetActiveActionButton(btnRedeemReward);
@@ -380,5 +407,56 @@ namespace MealCal
                 MessageBox.Show("Order was not placed: " + ex.Message);
             }
         }
+        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0)
+                return;
+
+            if (dgvOrderSummary.Columns[e.ColumnIndex].Name == "colRemove")
+            {
+                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+                UpdateTotals();
+            }
+        }
+
+            private void FilterFoodItems(string category)
+        {
+            string searchText = txtSearchMenu.Text.Trim().ToLower();
+
+            foreach (Control control in flpFoodItems.Controls)
+            {
+                if (control is Panel foodCard)
+                {
+                    Label foodNameLabel = foodCard.Controls
+                        .OfType<Label>()
+                        .OrderBy(label => label.Top)
+                        .FirstOrDefault();
+
+                    bool matchesCategory =
+                        category == "All" ||
+                        foodCard.Tag?.ToString() == category;
+
+                    bool matchesSearch =
+                        foodNameLabel != null &&
+                        foodNameLabel.Text.ToLower().Contains(searchText);
+
+                    foodCard.Visible = matchesCategory && matchesSearch;
+                }
+            }
+        }
+        
+        private void txtSearchMenu_TextChanged(object sender, EventArgs e)
+        {
+            FilterFoodItems(
+                btnAll.BackColor == Color.OrangeRed ? "All" :
+                btnRiceMeals.BackColor == Color.OrangeRed ? "Rice Meals" :
+                btnSnacks.BackColor == Color.OrangeRed ? "Snacks" :
+                "Beverages"
+                );
+        }
     }
 }
+        
+    
+
+

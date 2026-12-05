@@ -13,6 +13,7 @@ namespace MealCal
         {
             this.userId = userId;
             InitializeComponent();
+            btnLogout.Click += btnLogout_Click;
 
             pnlToastNotifications.Anchor =
                 AnchorStyles.Top | AnchorStyles.Right;
@@ -151,19 +152,19 @@ namespace MealCal
                     9.5F,
                     FontStyle.Regular
                 );
-
-                if (isActive)
-                {
-                    btn.BackColor = Color.MistyRose;
-
-                    btn.Font = new Font(
-                        "Segoe UI",
-                        9.5F,
-                        FontStyle.Bold
-                    );
-                }
             }
-        }
+
+
+            // Highlight selected button
+            activeButton.BackColor = Color.OrangeRed;
+            activeButton.ForeColor = Color.White;
+
+            activeButton.Font = new Font(
+                "Segoe UI",
+                9.5F,
+                FontStyle.Bold
+            );
+            }
 
         // MY ORDERS
         private void btnMyOrders_Click(object sender, EventArgs e)
