@@ -8,8 +8,11 @@ namespace MealCal
 {
     public partial class UserFoodControl : UserControl
     {
-        public UserFoodControl()
+        private readonly int userId;
+
+        public UserFoodControl(int userId)
         {
+            this.userId = userId;
             InitializeComponent();
 
             SetActiveCategory(btnAll);
@@ -17,66 +20,24 @@ namespace MealCal
             timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
             timePickUp.ShowUpDown = true;
-
-            SetFoodDetails();
             ConnectAddButtons();
-        }
-
-        // FOOD NAMES AND CALORIES
-        private void SetFoodDetails()
-        {
-            label1.Text = "Sisigsilog";
-            lblCalorie.Text = "640 kcal";
-
-            label3.Text = "Hotsilog";
-            label4.Text = "470 kcal";
-
-            label6.Text = "Porksilog";
-            label7.Text = "620 kcal";
-
-            label9.Text = "Hamonado-silog";
-            label10.Text = "600 kcal";
-
-            label21.Text = "Tocilog";
-            label22.Text = "510 kcal";
-
-            label30.Text = "Bangsilog";
-            label31.Text = "560 kcal";
-
-            label12.Text = "Tapsilog";
-            label13.Text = "520 kcal";
-
-            label15.Text = "Shanghaisilog";
-            label16.Text = "540 kcal";
-
-            label18.Text = "Longsilog";
-            label19.Text = "500 kcal";
-
-            label36.Text = "Cornsilog";
-            label37.Text = "530 kcal";
-
-            label48.Text = "Spamsilog";
-            label49.Text = "590 kcal";
-
-            label54.Text = "Maling-silog";
-            label55.Text = "570 kcal";
         }
 
         // CONNECT ADD BUTTONS
         private void ConnectAddButtons()
         {
-            AddButton(btnAddSisigsilog, "Sisigsilog");
-            AddButton(button1, "Hotsilog");
-            AddButton(button2, "Porksilog");
-            AddButton(button3, "Hamonado-silog");
-            AddButton(button7, "Tocilog");
-            AddButton(button10, "Bangsilog");
-            AddButton(button4, "Tapsilog");
-            AddButton(button5, "Shanghaisilog");
-            AddButton(button6, "Longsilog");
-            AddButton(button12, "Cornsilog");
-            AddButton(button16, "Spamsilog");
-            AddButton(button18, "Maling-silog");
+            AddButton(button10, "Sisigsilog");
+            AddButton(button79, "Hotsilog");
+            AddButton(button6, "Porksilog");
+            AddButton(button5, "Hamonado-silog");
+            AddButton(button1, "Tocilog");
+            AddButton(button88, "Bangsilog");
+            AddButton(button81, "Tapsilog");
+            AddButton(button3, "Shanghaisilog");
+            AddButton(button80, "Longsilog");
+            AddButton(button87, "Cornsilog");
+            AddButton(button2, "Spamsilog");
+            AddButton(button4, "Maling-silog");
         }
 
         private void AddButton(Button button, string foodName)
@@ -149,7 +110,7 @@ namespace MealCal
                     // CHECK IF ALREADY IN ORDER
                     DataGridViewRow existingRow = null;
 
-                    foreach (DataGridViewRow row in dgvOrderItems.Rows)
+                    foreach (DataGridViewRow row in dgvOrderSummary.Rows)
                     {
                         if (Convert.ToInt32(row.Tag) == id)
                         {
@@ -174,10 +135,10 @@ namespace MealCal
                     }
                     else
                     {
-                        int row = dgvOrderItems.Rows.Add(
+                        int row = dgvOrderSummary.Rows.Add(
                             foodName, 1, price, calories);
 
-                        dgvOrderItems.Rows[row].Tag = id;
+                        dgvOrderSummary.Rows[row].Tag = id;
                     }
 
                     UpdateTotals();
@@ -213,7 +174,7 @@ namespace MealCal
             int items = 0, calories = 0;
             decimal subtotal = 0;
 
-            foreach (DataGridViewRow row in dgvOrderItems.Rows)
+            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
             {
                 int qty = Convert.ToInt32(row.Cells["colQty"].Value);
 
@@ -230,6 +191,14 @@ namespace MealCal
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
+        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex == colRemove.Index)
+            {
+                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+                UpdateTotals();
+            }
+        }
         // CATEGORY BUTTONS
         private void SetActiveCategory(Button activeButton)
         {
@@ -282,20 +251,134 @@ namespace MealCal
         private void btnClearOrder_Click(object sender, EventArgs e)
         {
             SetActiveActionButton(btnClearOrder);
-            dgvOrderItems.Rows.Clear();
+            dgvOrderSummary.Rows.Clear();
             UpdateTotals();
         }
 
         private void btnPlaceOrder_Click(object sender, EventArgs e)
         {
-            if (dgvOrderItems.Rows.Count == 0)
+            if (dgvOrderSummary.Rows.Count == 0)
             {
                 MessageBox.Show("Please add food first.");
                 return;
             }
 
-            SetActiveActionButton(btnPlaceOrder);
-            MessageBox.Show("Your order is being processed!");
+            try
+            {
+                using (SqlConnection con = Database.GetConnection())
+                {
+                    con.Open();
+
+                    // Keep order records and stock changes together.
+                    using (SqlTransaction transaction = con.BeginTransaction())
+                    {
+                        try
+                        {
+                            int totalAmount = 0;
+                            int totalCalories = 0;
+
+                            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+                            {
+                                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                                totalAmount += Convert.ToInt32(row.Cells["colPrice"].Value) * quantity;
+                                totalCalories += Convert.ToInt32(row.Cells["colCalories"].Value) * quantity;
+                            }
+
+                            // Add the order and get its new ID.
+                            string orderSql = @"
+                                DECLARE @id INT;
+                                SELECT @id = ISNULL(MAX(order_id), 0) + 1
+                                FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK);
+
+                                INSERT INTO dbo.Orders
+                                    (order_id, user_id, order_date, pickup_time,
+                                     total_amount, total_calories, order_status)
+                                VALUES
+                                    (@id, @userId, @date, @pickupTime,
+                                     @amount, @calories, 'Pending');
+
+                                SELECT @id;";
+
+                            int orderId;
+                            using (SqlCommand cmd = new SqlCommand(orderSql, con, transaction))
+                            {
+                                cmd.Parameters.AddWithValue("@userId", userId);
+                                cmd.Parameters.AddWithValue("@date", DateTime.Today);
+                                cmd.Parameters.AddWithValue("@pickupTime",
+                                    timePickUp.Value.ToString("hh:mm tt"));
+                                cmd.Parameters.AddWithValue("@amount", totalAmount);
+                                cmd.Parameters.AddWithValue("@calories", totalCalories);
+                                orderId = Convert.ToInt32(cmd.ExecuteScalar());
+                            }
+
+                            // Add each item and reduce its inventory stock.
+                            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+                            {
+                                int menuItemId = Convert.ToInt32(row.Tag);
+                                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                                int price = Convert.ToInt32(row.Cells["colPrice"].Value);
+                                int calories = Convert.ToInt32(row.Cells["colCalories"].Value);
+
+                                string stockSql = @"
+                                    UPDATE dbo.Inventory
+                                    SET stock_quantity = stock_quantity - @quantity
+                                    WHERE menu_item_id = @menuItemId
+                                      AND stock_quantity >= @quantity
+                                      AND EXISTS (
+                                          SELECT 1 FROM dbo.MenuItems
+                                          WHERE menu_item_id = @menuItemId
+                                            AND availability = 'Available'
+                                      );";
+
+                                using (SqlCommand cmd = new SqlCommand(stockSql, con, transaction))
+                                {
+                                    cmd.Parameters.AddWithValue("@menuItemId", menuItemId);
+                                    cmd.Parameters.AddWithValue("@quantity", quantity);
+                                    if (cmd.ExecuteNonQuery() != 1)
+                                        throw new Exception("Not enough stock for one of the items.");
+                                }
+
+                                string itemSql = @"
+                                    DECLARE @itemId INT;
+                                    SELECT @itemId = ISNULL(MAX(order_item_id), 0) + 1
+                                    FROM dbo.OrderItems WITH (UPDLOCK, HOLDLOCK);
+
+                                    INSERT INTO dbo.OrderItems
+                                        (order_item_id, order_id, menu_item_id,
+                                         quantity, price, calories)
+                                    VALUES
+                                        (@itemId, @orderId, @menuItemId,
+                                         @quantity, @price, @calories);";
+
+                                using (SqlCommand cmd = new SqlCommand(itemSql, con, transaction))
+                                {
+                                    cmd.Parameters.AddWithValue("@orderId", orderId);
+                                    cmd.Parameters.AddWithValue("@menuItemId", menuItemId);
+                                    cmd.Parameters.AddWithValue("@quantity", quantity);
+                                    cmd.Parameters.AddWithValue("@price", price);
+                                    cmd.Parameters.AddWithValue("@calories", calories);
+                                    cmd.ExecuteNonQuery();
+                                }
+                            }
+
+                            transaction.Commit();
+                        }
+                        catch
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
+                }
+
+                dgvOrderSummary.Rows.Clear();
+                UpdateTotals();
+                MessageBox.Show("Order placed and inventory updated.");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Order was not placed: " + ex.Message);
+            }
         }
     }
 }

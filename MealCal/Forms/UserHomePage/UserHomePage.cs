@@ -7,9 +7,11 @@ namespace MealCal
     public partial class UserHomePage : Form
     {
         private Color toastBorderColor = Color.DarkOrange;
+        private readonly int userId;
 
-        public UserHomePage()
+        public UserHomePage(int userId)
         {
+            this.userId = userId;
             InitializeComponent();
 
             pnlToastNotifications.Anchor =
@@ -36,7 +38,7 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            LoadPage(new UserFoodControl());
+            LoadPage(new UserFoodControl(userId));
             SetActiveButton(btnHome);
 
             pnlToastNotifications.BringToFront();
@@ -118,7 +120,7 @@ namespace MealCal
         // ORDER FOOD
         private void btnOrderFood_Click_1(object sender, EventArgs e)
         {
-            LoadPage(new UserFoodControl());
+            LoadPage(new UserFoodControl(userId));
             SetActiveButton(btnOrderFood);
         }
 

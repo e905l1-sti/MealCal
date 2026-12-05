@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Microsoft.Data.SqlClient;
 
 namespace MealCal
@@ -56,7 +56,7 @@ namespace MealCal
 
                     // Get the account role
                     string query = @"
-                SELECT role_id
+                SELECT user_id, role_id
                 FROM Users
                 WHERE email = @email
                 AND password_hash = @password";
@@ -66,15 +66,19 @@ namespace MealCal
                         cmd.Parameters.AddWithValue("@email", email);
                         cmd.Parameters.AddWithValue("@password", password);
 
-                        object? result = cmd.ExecuteScalar();
-
-                        if (result == null || result == DBNull.Value)
+                        int userId;
+                        int roleId;
+                        using (SqlDataReader reader = cmd.ExecuteReader())
                         {
-                            MessageBox.Show("Invalid email or password.");
-                            return;
-                        }
+                            if (!reader.Read())
+                            {
+                                MessageBox.Show("Invalid email or password.");
+                                return;
+                            }
 
-                        int roleId = Convert.ToInt32(result);
+                            userId = Convert.ToInt32(reader["user_id"]);
+                            roleId = Convert.ToInt32(reader["role_id"]);
+                        }
 
                         Form? dashboard = null;
 
@@ -83,7 +87,7 @@ namespace MealCal
                         {
                             case 1:
                                 // Student
-                                dashboard = new UserHomePage();
+                                dashboard = new UserHomePage(userId);
                                 break;
 
                             case 2:
