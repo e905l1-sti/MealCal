@@ -939,8 +939,5 @@
         private Label label23;
         private Label label22;
         private Label lblRewardPoints;
-        private Button button4;
-        private Button button5;
-        private ProgressBar progressDailyCalories;
     }
 }

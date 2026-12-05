@@ -133,7 +133,7 @@ namespace MealCal
             }
 
         // opens the registration form when create account is clicked
-        private void lblCreateAccount_Click(object sender, EventArgs e)
+        private void lblCreateAccount_Click(object? sender, EventArgs e)
         {
             using (RegisterForm register = new RegisterForm())
             {

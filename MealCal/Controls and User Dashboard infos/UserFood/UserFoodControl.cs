@@ -38,11 +38,11 @@ namespace MealCal
             {
                 if (card is Panel panel)
                 {
-                    Button addButton = panel.Controls
+                    Button? addButton = panel.Controls
                         .OfType<Button>()
                         .FirstOrDefault();
 
-                    Label foodLabel = panel.Controls
+                    Label? foodLabel = panel.Controls
                         .OfType<Label>()
                         .OrderBy(label => label.Top)
                         .FirstOrDefault();
@@ -62,10 +62,10 @@ namespace MealCal
         }
 
         // WHEN + ADD IS CLICKED
-        private void AddFood_Click(object sender, EventArgs e)
+        private void AddFood_Click(object? sender, EventArgs e)
         {
-            Button button = (Button)sender;
-            string foodName = button.Tag.ToString();
+            if (sender is not Button button || button.Tag is not string foodName)
+                return;
 
             try
             {
@@ -110,7 +110,7 @@ namespace MealCal
                         stock = Convert.ToInt32(reader["stock_quantity"]);
                         lowStock = Convert.ToInt32(reader["low_stock_level"]);
 
-                        if (reader["availability"].ToString() != "Available")
+                        if (!string.Equals(Convert.ToString(reader.GetValue(3)), "Available", StringComparison.Ordinal))
                             stock = 0;
                     }
 
@@ -123,7 +123,7 @@ namespace MealCal
                     }
 
                     // CHECK IF ALREADY IN ORDER
-                    DataGridViewRow existingRow = null;
+                    DataGridViewRow? existingRow = null;
 
                     foreach (DataGridViewRow row in dgvOrderSummary.Rows)
                     {
@@ -177,7 +177,7 @@ namespace MealCal
         private void ShowToast(string title, string message,
             bool isOutOfStock = false)
         {
-            UserHomePage home = FindForm() as UserHomePage;
+            UserHomePage? home = FindForm() as UserHomePage;
 
             if (home != null)
                 home.ShowToast(title, message, isOutOfStock);
@@ -407,19 +407,8 @@ namespace MealCal
                 MessageBox.Show("Order was not placed: " + ex.Message);
             }
         }
-        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0)
-                return;
 
-            if (dgvOrderSummary.Columns[e.ColumnIndex].Name == "colRemove")
-            {
-                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
-                UpdateTotals();
-            }
-        }
-
-            private void FilterFoodItems(string category)
+        private void FilterFoodItems(string category)
         {
             string searchText = txtSearchMenu.Text.Trim().ToLower();
 
@@ -427,7 +416,7 @@ namespace MealCal
             {
                 if (control is Panel foodCard)
                 {
-                    Label foodNameLabel = foodCard.Controls
+                    Label? foodNameLabel = foodCard.Controls
                         .OfType<Label>()
                         .OrderBy(label => label.Top)
                         .FirstOrDefault();
@@ -445,7 +434,7 @@ namespace MealCal
             }
         }
         
-        private void txtSearchMenu_TextChanged(object sender, EventArgs e)
+        private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
         {
             FilterFoodItems(
                 btnAll.BackColor == Color.OrangeRed ? "All" :
