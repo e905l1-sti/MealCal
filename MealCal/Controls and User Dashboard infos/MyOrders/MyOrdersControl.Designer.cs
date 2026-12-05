@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             lblOrderDescription = new Label();
             lblOrderTitle = new Label();
             btnActiveOrders = new Button();
@@ -146,6 +146,7 @@
             // pnlOrderProgress
             // 
             pnlOrderProgress.BackColor = Color.White;
+            pnlOrderProgress.BorderStyle = BorderStyle.FixedSingle;
             pnlOrderProgress.Controls.Add(button1);
             pnlOrderProgress.Controls.Add(btnCancelOrder);
             pnlOrderProgress.Controls.Add(lblAmount);
@@ -368,14 +369,15 @@
             // dgvOrderItems
             // 
             dgvOrderItems.BackgroundColor = Color.White;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.DarkSlateGray;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvOrderItems.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = Color.DarkSlateGray;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvOrderItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrderItems.Columns.AddRange(new DataGridViewColumn[] { colItem, colQty, colPrice, colCalories, colTotal });
             dgvOrderItems.Location = new Point(18, 185);
@@ -494,7 +496,7 @@
             // 
             // pnlPickupReminder
             // 
-            pnlPickupReminder.BackColor = Color.AliceBlue;
+            pnlPickupReminder.BackColor = Color.PowderBlue;
             pnlPickupReminder.Controls.Add(label12);
             pnlPickupReminder.Controls.Add(label11);
             pnlPickupReminder.Location = new Point(20, 548);
@@ -529,20 +531,21 @@
             // pnlCalorieRewards
             // 
             pnlCalorieRewards.BackColor = Color.White;
+            pnlCalorieRewards.BorderStyle = BorderStyle.FixedSingle;
             pnlCalorieRewards.Controls.Add(panel1);
             pnlCalorieRewards.Controls.Add(label13);
             pnlCalorieRewards.Controls.Add(panel2);
             pnlCalorieRewards.Controls.Add(panel3);
             pnlCalorieRewards.Location = new Point(637, 143);
             pnlCalorieRewards.Name = "pnlCalorieRewards";
-            pnlCalorieRewards.Size = new Size(405, 350);
+            pnlCalorieRewards.Size = new Size(405, 480);
             pnlCalorieRewards.TabIndex = 28;
             // 
             // panel1
             // 
-            panel1.BackColor = Color.AliceBlue;
+            panel1.BackColor = Color.PowderBlue;
             panel1.Controls.Add(label19);
-            panel1.Location = new Point(20, 283);
+            panel1.Location = new Point(20, 275);
             panel1.Name = "panel1";
             panel1.Size = new Size(361, 50);
             panel1.TabIndex = 42;
@@ -661,7 +664,7 @@
             // lblPointsFromOrder
             // 
             lblPointsFromOrder.AutoSize = true;
-            lblPointsFromOrder.BackColor = Color.WhiteSmoke;
+            lblPointsFromOrder.BackColor = Color.Transparent;
             lblPointsFromOrder.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPointsFromOrder.ForeColor = Color.OrangeRed;
             lblPointsFromOrder.Location = new Point(265, 12);
@@ -706,7 +709,7 @@
             Controls.Add(lblOrderTitle);
             Controls.Add(pnlOrderProgress);
             Name = "MyOrdersControl";
-            Size = new Size(1060, 667);
+            Size = new Size(1070, 690);
             pnlOrderProgress.ResumeLayout(false);
             pnlOrderProgress.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvOrderItems).EndInit();

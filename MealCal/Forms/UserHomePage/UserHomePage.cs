@@ -11,6 +11,7 @@ namespace MealCal
         public UserHomePage()
         {
             InitializeComponent();
+            btnLogout.Click += btnLogout_Click;
 
             pnlToastNotifications.Anchor =
                 AnchorStyles.Top | AnchorStyles.Right;
@@ -36,7 +37,7 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            LoadPage(new UserFoodControl());
+            LoadPage(new HomeControl());
             SetActiveButton(btnHome);
 
             pnlToastNotifications.BringToFront();
@@ -149,19 +150,19 @@ namespace MealCal
                     9.5F,
                     FontStyle.Regular
                 );
-
-                if (isActive)
-                {
-                    btn.BackColor = Color.MistyRose;
-
-                    btn.Font = new Font(
-                        "Segoe UI",
-                        9.5F,
-                        FontStyle.Bold
-                    );
-                }
             }
-        }
+
+
+            // Highlight selected button
+            activeButton.BackColor = Color.OrangeRed;
+            activeButton.ForeColor = Color.White;
+
+            activeButton.Font = new Font(
+                "Segoe UI",
+                9.5F,
+                FontStyle.Bold
+            );
+            }
 
         // MY ORDERS
         private void btnMyOrders_Click(object sender, EventArgs e)

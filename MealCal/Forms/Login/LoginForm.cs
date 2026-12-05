@@ -68,7 +68,7 @@ namespace MealCal
                     // checks if matching account was found then logged in to the ordering form/dashboard
                     if (count > 0)
                     {
-                        OrderingForm ordering = new OrderingForm();
+                        UserHomePage ordering = new UserHomePage();
 
                         ordering.FormClosed += (s, args) => this.Close();
 

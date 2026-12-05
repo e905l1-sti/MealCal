@@ -545,7 +545,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FloralWhite;
+            BackColor = Color.WhiteSmoke;
             Controls.Add(pnlSubmitFeedback);
             Controls.Add(lblRewardsDescription);
             Controls.Add(lblFeedbackTitle);
