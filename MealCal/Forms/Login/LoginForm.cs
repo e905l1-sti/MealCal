@@ -54,9 +54,9 @@ namespace MealCal
                 {
                     con.Open();
 
-                    // Get the account role
+                    // Keep the signed-in account identity for orders and feedback.
                     string query = @"
-                SELECT role_id
+                SELECT user_id, role_id, full_name, email
                 FROM Users
                 WHERE email = @email
                 AND password_hash = @password";
@@ -66,15 +66,18 @@ namespace MealCal
                         cmd.Parameters.AddWithValue("@email", email);
                         cmd.Parameters.AddWithValue("@password", password);
 
-                        object? result = cmd.ExecuteScalar();
-
-                        if (result == null || result == DBNull.Value)
+                        using SqlDataReader reader = cmd.ExecuteReader();
+                        if (!reader.Read())
                         {
                             MessageBox.Show("Invalid email or password.");
                             return;
                         }
 
-                        int roleId = Convert.ToInt32(result);
+                        int userId = Convert.ToInt32(reader["user_id"]);
+                        int roleId = Convert.ToInt32(reader["role_id"]);
+                        string fullName = Convert.ToString(reader["full_name"]) ?? email;
+                        string accountEmail = Convert.ToString(reader["email"]) ?? email;
+                        UserSession.Start(userId, roleId, fullName, accountEmail);
 
                         Form? dashboard = null;
 
@@ -104,6 +107,7 @@ namespace MealCal
                         // Return to LoginForm when dashboard closes
                         dashboard.FormClosed += (s, args) =>
                         {
+                            UserSession.End();
                             this.Show();
                             txtPassword.Clear();
                         };
@@ -129,7 +133,7 @@ namespace MealCal
             }
 
         // opens the registration form when create account is clicked
-        private void lblCreateAccount_Click(object sender, EventArgs e)
+        private void lblCreateAccount_Click(object? sender, EventArgs e)
         {
             using (RegisterForm register = new RegisterForm())
             {

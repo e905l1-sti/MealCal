@@ -26,7 +26,6 @@ namespace MealCal
         private void SetFoodDetails()
         {
             label1.Text = "Sisigsilog";
-            lblCalorie.Text = "640 kcal";
 
             label3.Text = "Hotsilog";
             label4.Text = "470 kcal";
@@ -65,7 +64,7 @@ namespace MealCal
         // CONNECT ADD BUTTONS
         private void ConnectAddButtons()
         {
-            AddButton(btnAddSisigsilog, "Sisigsilog");
+            AddButton(button79, "Sisigsilog");
             AddButton(button1, "Hotsilog");
             AddButton(button2, "Porksilog");
             AddButton(button3, "Hamonado-silog");
@@ -86,10 +85,9 @@ namespace MealCal
         }
 
         // WHEN + ADD IS CLICKED
-        private void AddFood_Click(object sender, EventArgs e)
+        private void AddFood_Click(object? sender, EventArgs e)
         {
-            Button button = (Button)sender;
-            string foodName = button.Tag.ToString();
+            if (sender is not Button button || button.Tag is not string foodName) return;
 
             try
             {
@@ -134,7 +132,7 @@ namespace MealCal
                         stock = Convert.ToInt32(reader["stock_quantity"]);
                         lowStock = Convert.ToInt32(reader["low_stock_level"]);
 
-                        if (reader["availability"].ToString() != "Available")
+                        if (Convert.ToString(reader["availability"]) != "Available")
                             stock = 0;
                     }
 
@@ -147,9 +145,9 @@ namespace MealCal
                     }
 
                     // CHECK IF ALREADY IN ORDER
-                    DataGridViewRow existingRow = null;
+                    DataGridViewRow? existingRow = null;
 
-                    foreach (DataGridViewRow row in dgvOrderItems.Rows)
+                    foreach (DataGridViewRow row in dgvOrderSummary.Rows)
                     {
                         if (Convert.ToInt32(row.Tag) == id)
                         {
@@ -174,10 +172,10 @@ namespace MealCal
                     }
                     else
                     {
-                        int row = dgvOrderItems.Rows.Add(
+                        int row = dgvOrderSummary.Rows.Add(
                             foodName, 1, price, calories);
 
-                        dgvOrderItems.Rows[row].Tag = id;
+                        dgvOrderSummary.Rows[row].Tag = id;
                     }
 
                     UpdateTotals();
@@ -201,7 +199,7 @@ namespace MealCal
         private void ShowToast(string title, string message,
             bool isOutOfStock = false)
         {
-            UserHomePage home = FindForm() as UserHomePage;
+            UserHomePage? home = FindForm() as UserHomePage;
 
             if (home != null)
                 home.ShowToast(title, message, isOutOfStock);
@@ -213,7 +211,7 @@ namespace MealCal
             int items = 0, calories = 0;
             decimal subtotal = 0;
 
-            foreach (DataGridViewRow row in dgvOrderItems.Rows)
+            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
             {
                 int qty = Convert.ToInt32(row.Cells["colQty"].Value);
 
@@ -282,20 +280,99 @@ namespace MealCal
         private void btnClearOrder_Click(object sender, EventArgs e)
         {
             SetActiveActionButton(btnClearOrder);
-            dgvOrderItems.Rows.Clear();
+            dgvOrderSummary.Rows.Clear();
             UpdateTotals();
         }
 
         private void btnPlaceOrder_Click(object sender, EventArgs e)
         {
-            if (dgvOrderItems.Rows.Count == 0)
+            if (dgvOrderSummary.Rows.Count == 0)
             {
                 MessageBox.Show("Please add food first.");
                 return;
             }
 
             SetActiveActionButton(btnPlaceOrder);
-            MessageBox.Show("Your order is being processed!");
+            try
+            {
+                Database.EnsureManagementTables();
+                using SqlConnection connection = Database.GetConnection();
+                connection.Open();
+                using SqlTransaction transaction = connection.BeginTransaction();
+                if (UserSession.UserId is null)
+                    throw new InvalidOperationException("Your account session expired. Sign in again before placing an order.");
+
+                int orderId;
+                using (SqlCommand createOrder = new(
+                    "INSERT dbo.PickupOrders(user_id,customer_name,customer_email,pickup_time,order_status) OUTPUT INSERTED.order_id VALUES(@user,@name,@email,@pickup,'Pending')", connection, transaction))
+                {
+                    createOrder.Parameters.AddWithValue("@user", UserSession.UserId.Value);
+                    createOrder.Parameters.AddWithValue("@name", UserSession.FullName);
+                    createOrder.Parameters.AddWithValue("@email", UserSession.Email);
+                    createOrder.Parameters.AddWithValue("@pickup", timePickUp.Value);
+                    orderId = Convert.ToInt32(createOrder.ExecuteScalar());
+                }
+                foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+                {
+                    int menuItemId = Convert.ToInt32(row.Tag);
+                    string itemName = Convert.ToString(row.Cells["colItem"].Value) ?? "Meal";
+                    int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                    decimal unitPrice = Convert.ToDecimal(row.Cells["colPrice"].Value);
+
+                    using (SqlCommand updateStock = new(
+                        "UPDATE dbo.Inventory SET stock_quantity=stock_quantity-@qty WHERE menu_item_id=@id AND stock_quantity>=@qty", connection, transaction))
+                    {
+                        updateStock.Parameters.AddWithValue("@qty", quantity);
+                        updateStock.Parameters.AddWithValue("@id", menuItemId);
+                        if (updateStock.ExecuteNonQuery() != 1)
+                            throw new InvalidOperationException($"There is not enough stock for {itemName}. Please review your order.");
+                    }
+                    using (SqlCommand updateAvailability = new("UPDATE dbo.MenuItems SET availability=CASE WHEN (SELECT stock_quantity FROM dbo.Inventory WHERE menu_item_id=@id)=0 THEN 'Sold Out' ELSE 'Available' END WHERE menu_item_id=@id", connection, transaction))
+                    {
+                        updateAvailability.Parameters.AddWithValue("@id", menuItemId);
+                        updateAvailability.ExecuteNonQuery();
+                    }
+
+                    using (SqlCommand saveItem = new(
+                        "INSERT dbo.PickupOrderItems(order_id,menu_item_id,item_name,quantity,unit_price,calories) VALUES(@order,@menu,@item,@qty,@price,@calories)", connection, transaction))
+                    {
+                        saveItem.Parameters.AddWithValue("@order", orderId);
+                        saveItem.Parameters.AddWithValue("@menu", menuItemId);
+                        saveItem.Parameters.AddWithValue("@item", itemName);
+                        saveItem.Parameters.AddWithValue("@qty", quantity);
+                        saveItem.Parameters.AddWithValue("@price", unitPrice);
+                        saveItem.Parameters.AddWithValue("@calories", Convert.ToInt32(row.Cells["colCalories"].Value));
+                        saveItem.ExecuteNonQuery();
+                    }
+
+                    using SqlCommand saveSale = new(
+                        "INSERT dbo.Sales(user_id,order_id,customer_name,item_name,quantity,unit_price,calories,payment_status) VALUES(@user,@order,@customer,@item,@qty,@price,@calories,'Pending')", connection, transaction);
+                    saveSale.Parameters.AddWithValue("@user", UserSession.UserId.Value);
+                    saveSale.Parameters.AddWithValue("@order", orderId);
+                    saveSale.Parameters.AddWithValue("@customer", UserSession.FullName);
+                    saveSale.Parameters.AddWithValue("@item", itemName);
+                    saveSale.Parameters.AddWithValue("@qty", quantity);
+                    saveSale.Parameters.AddWithValue("@price", unitPrice);
+                    saveSale.Parameters.AddWithValue("@calories", Convert.ToInt32(row.Cells["colCalories"].Value));
+                    saveSale.ExecuteNonQuery();
+                }
+                transaction.Commit();
+                dgvOrderSummary.Rows.Clear();
+                UpdateTotals();
+                MessageBox.Show(this, $"Order #{orderId} has been sent to the pick-up queue.", "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(this, "The order could not be saved.\n\n" + ex.Message, "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
+                dgvOrderSummary.Columns[e.ColumnIndex].Name != "colRemove") return;
+            dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+            UpdateTotals();
         }
     }
 }

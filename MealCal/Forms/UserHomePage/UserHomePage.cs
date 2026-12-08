@@ -12,6 +12,9 @@ namespace MealCal
         {
             InitializeComponent();
 
+            lblUserName.Text = UserSession.FullName;
+            lblUserRole.Text = UserSession.RoleId == 1 ? "Student" : "Role";
+
             pnlToastNotifications.Anchor =
                 AnchorStyles.Top | AnchorStyles.Right;
 
