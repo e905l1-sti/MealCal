@@ -32,10 +32,13 @@ internal static class ManagementUi
             AllowUserToDeleteRows = false, ReadOnly = true, MultiSelect = false,
             SelectionMode = DataGridViewSelectionMode.FullRowSelect, AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
             RowHeadersVisible = false, Dock = DockStyle.Fill, Font = new Font("Segoe UI", 9),
+            GridColor = Color.FromArgb(214, 222, 231), CellBorderStyle = DataGridViewCellBorderStyle.Single,
+            ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single,
             ColumnHeadersHeight = 38, EnableHeadersVisualStyles = false,
             ColumnHeadersDefaultCellStyle = { BackColor = Green, ForeColor = Color.White, Font = new Font("Segoe UI", 9, FontStyle.Bold) },
             AlternatingRowsDefaultCellStyle = { BackColor = Color.FromArgb(247, 248, 249) }
         };
+        grid.AdvancedColumnHeadersBorderStyle.All = DataGridViewAdvancedCellBorderStyle.Single;
         grid.CellFormatting += (_, e) =>
         {
             if (e.ColumnIndex < 0 || e.Value is null || grid.Columns[e.ColumnIndex].Name is not ("Status" or "Pick-Up Status")) return;
@@ -70,19 +73,8 @@ internal static class ManagementUi
         var title = new Label { Text = caption.ToUpperInvariant(), AutoSize = false, Dock = DockStyle.Top, Height = 22, Font = new Font("Segoe UI", 8, FontStyle.Bold), ForeColor = Color.Gray };
         number.AutoSize = false; number.Dock = DockStyle.Top; number.Height = 40; number.Font = new Font("Segoe UI", 19, FontStyle.Bold); number.ForeColor = accent;
         card.Controls.Add(number); card.Controls.Add(title); card.Controls.Add(stripe);
+        card.Controls.Add(new Panel { Dock = DockStyle.Bottom, Height = 1, BackColor = Color.FromArgb(100, 100, 100) });
         return card;
-    }
-
-    public static Control StaffTabs(string active, Action<string> navigate)
-    {
-        var tabs = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, BackColor = ManagementUi.Canvas, Padding = new Padding(0, 3, 0, 0) };
-        foreach (var tab in new[] { ("Inventory", "Inventory"), ("Pick-Up Orders", "Orders"), ("Feedback", "Feedback"), ("Settings", "Settings") })
-        {
-            var button = new Button { Text = tab.Item1, Width = 150, Height = 36, FlatStyle = FlatStyle.Flat, FlatAppearance = { BorderSize = 0 }, Font = new Font("Segoe UI", 9, FontStyle.Bold), Cursor = Cursors.Hand, Margin = new Padding(0, 0, 8, 0), BackColor = tab.Item1 == active ? Color.FromArgb(255, 239, 226) : Color.FromArgb(239, 241, 244), ForeColor = tab.Item1 == active ? ManagementUi.Accent : Color.Gray };
-            button.Click += (_, _) => navigate(tab.Item2);
-            tabs.Controls.Add(button);
-        }
-        return tabs;
     }
 
     public static void ConfigureSplit(SplitContainer split, double leftPercent)
@@ -113,15 +105,13 @@ public sealed class SalesManagementView : UserControl
     {
         BackColor = ManagementUi.Canvas;
         Controls.Add(ManagementUi.Heading("Sales Management"));
-        var summary = new Label { Location = new Point(26, 58), AutoSize = true, ForeColor = Color.Gray, Text = "Record and review counter sales" };
-        Controls.Add(summary);
         status.Items.AddRange(new object[] { "Paid", "Pending", "Refunded" }); status.SelectedIndex = 0;
-        var form = new FlowLayoutPanel { Location = new Point(24, 94), Height = 44, Width = 1100, WrapContents = false, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+        var form = new FlowLayoutPanel { Location = new Point(24, 94), Height = 44, Width = 1100, WrapContents = false, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(6, 3, 3, 3) };
         form.Controls.AddRange(new Control[] { customer, item, quantity, price, status });
         var add = ManagementUi.Action("Add sale"); add.Click += (_, _) => AddSale(); form.Controls.Add(add);
         var delete = ManagementUi.Action("Delete selected"); delete.BackColor = ManagementUi.Ink; delete.Click += (_, _) => DeleteSale(); form.Controls.Add(delete);
         Controls.Add(form);
-        var box = new Panel { Location = new Point(24, 150), Size = new Size(1100, 430), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, Padding = new Padding(1), BackColor = Color.White };
+        var box = new Panel { Location = new Point(24, 150), Size = new Size(1100, 430), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, Padding = new Padding(1), BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
         box.Controls.Add(grid); Controls.Add(box);
         total.Location = new Point(28, 590); total.Anchor = AnchorStyles.Bottom | AnchorStyles.Left; Controls.Add(total);
         Load += (_, _) => RefreshSales();
@@ -159,41 +149,37 @@ public sealed class FeedbackManagementView : UserControl
     private readonly Label totalValue = new();
     private readonly Label pendingValue = new();
 
-    public FeedbackManagementView(Action<string>? navigate = null)
+    public FeedbackManagementView()
     {
         BackColor = ManagementUi.Canvas;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 18), ColumnCount = 1, RowCount = navigate is null ? 4 : 5 };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 68));
-        if (navigate is not null) layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40));
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 62)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 18), ColumnCount = 1, RowCount = 4 };
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 48));
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 104)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 62)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         var header = new Panel { Dock = DockStyle.Fill };
         var title = ManagementUi.Heading("Customer Feedback"); title.Location = new Point(3, 0); header.Controls.Add(title);
-        header.Controls.Add(new Label { Text = "Review student ratings, acknowledge feedback, and share responses.", AutoSize = true, Location = new Point(4, 43), ForeColor = Color.Gray });
         layout.Controls.Add(header, 0, 0);
 
-        int row = 1;
-        if (navigate is not null) { layout.Controls.Add(ManagementUi.StaffTabs("Feedback", navigate), 0, row); row++; }
         var cards = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = ManagementUi.Canvas };
         for (int i = 0; i < 3; i++) cards.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.33F));
         cards.Controls.Add(CreateMetric("Average Rating", averageValue, Color.FromArgb(45, 145, 92)), 0, 0);
         cards.Controls.Add(CreateMetric("Total Feedback", totalValue, ManagementUi.Accent), 1, 0);
         cards.Controls.Add(CreateMetric("Pending Reviews", pendingValue, Color.FromArgb(56, 119, 190)), 2, 0);
-        layout.Controls.Add(cards, 0, row++);
+        layout.Controls.Add(cards, 0, 1);
 
-        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Padding = new Padding(0, 12, 0, 0) };
+        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false, Padding = new Padding(8, 12, 0, 0), BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
         statusFilter.Items.AddRange(new object[] { "All Statuses", "Unread", "Acknowledged", "Flagged" }); statusFilter.SelectedIndex = 0;
         filters.Controls.Add(new Label { Text = "Review status", Width = 90, Height = 30, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.Gray });
         filters.Controls.Add(statusFilter); filters.Controls.Add(search);
         var refresh = ManagementUi.Action("Refresh"); refresh.Width = 100; refresh.Click += (_, _) => RefreshFeedback(); filters.Controls.Add(refresh);
-        layout.Controls.Add(filters, 0, row++);
+        layout.Controls.Add(filters, 0, 2);
 
         var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Vertical, BackColor = ManagementUi.Canvas, BorderStyle = BorderStyle.None };
         ManagementUi.ConfigureSplit(split, 0.62);
-        var listPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10) };
+        var listPanel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(10), BorderStyle = BorderStyle.FixedSingle };
         var listTitle = new Label { Text = "Feedback Records", Dock = DockStyle.Top, Height = 38, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink };
         listPanel.Controls.Add(grid); listPanel.Controls.Add(listTitle); split.Panel1.Controls.Add(listPanel);
 
-        var detailPanel = new TableLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(16), ColumnCount = 1, RowCount = 6 };
+        var detailPanel = new TableLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(16), ColumnCount = 1, RowCount = 6, BorderStyle = BorderStyle.FixedSingle };
         detailPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 34)); detailPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 52)); detailPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 24)); detailPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 40)); detailPanel.RowStyles.Add(new RowStyle(SizeType.Absolute, 40)); detailPanel.RowStyles.Add(new RowStyle(SizeType.Percent, 60));
         detailPanel.Controls.Add(new Label { Text = "Selected Feedback", Dock = DockStyle.Fill, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }, 0, 0);
         detailPanel.Controls.Add(student, 0, 1);
@@ -208,7 +194,7 @@ public sealed class FeedbackManagementView : UserControl
         var reply = ManagementUi.Action("Send Reply"); reply.Width = 100; reply.Click += (_, _) => SendResponse(); buttons.Controls.Add(reply);
         var flag = ManagementUi.Action("Flag"); flag.Width = 75; flag.BackColor = Color.FromArgb(191, 67, 60); flag.Click += (_, _) => SetFeedback("Flagged", keepResponse: true); buttons.Controls.Add(flag);
         actionPanel.Controls.Add(buttons, 0, 1); detailPanel.Controls.Add(actionPanel, 0, 5); split.Panel2.Controls.Add(detailPanel);
-        layout.Controls.Add(split, 0, row); Controls.Add(layout);
+        layout.Controls.Add(split, 0, 3); Controls.Add(layout);
 
         grid.SelectionChanged += (_, _) => ShowSelectedFeedback();
         statusFilter.SelectedIndexChanged += (_, _) => ApplyFilter(); search.TextChanged += (_, _) => ApplyFilter();
@@ -217,11 +203,13 @@ public sealed class FeedbackManagementView : UserControl
 
     private Control CreateMetric(string caption, Label value, Color color)
     {
-        var panel = new Panel { Dock = DockStyle.Fill, Margin = new Padding(5), BackColor = Color.White, Padding = new Padding(16, 10, 10, 5) };
+        var panel = new Panel { Dock = DockStyle.Fill, Margin = new Padding(5), BackColor = Color.White, Padding = new Padding(16, 10, 10, 5), BorderStyle = BorderStyle.FixedSingle };
         var stripe = new Panel { Dock = DockStyle.Left, Width = 7, BackColor = color };
         var title = new Label { Text = caption.ToUpperInvariant(), Dock = DockStyle.Top, Height = 20, Font = new Font("Segoe UI", 8, FontStyle.Bold), ForeColor = Color.Gray };
         value.Dock = DockStyle.Top; value.Height = 42; value.Font = new Font("Segoe UI", 18, FontStyle.Bold); value.ForeColor = color;
-        panel.Controls.Add(value); panel.Controls.Add(title); panel.Controls.Add(stripe); return panel;
+        panel.Controls.Add(value); panel.Controls.Add(title); panel.Controls.Add(stripe);
+        panel.Controls.Add(new Panel { Dock = DockStyle.Bottom, Height = 1, BackColor = Color.FromArgb(100, 100, 100) });
+        return panel;
     }
 
     private void RefreshFeedback()
@@ -293,13 +281,12 @@ public sealed class UsersManagementView : UserControl
     public UsersManagementView()
     {
         BackColor = ManagementUi.Canvas; Controls.Add(ManagementUi.Heading("Users / Accounts"));
-        Controls.Add(new Label { Text = "Update account details and access roles", AutoSize = true, Location = new Point(26, 58), ForeColor = Color.Gray });
         role.Items.AddRange(new object[] { "Student", "Staff", "Admin" }); role.SelectedIndex = 0;
-        var form = new FlowLayoutPanel { Location = new Point(24, 94), Height = 42, Width = 1100, WrapContents = false, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right };
+        var form = new FlowLayoutPanel { Location = new Point(24, 94), Height = 42, Width = 1100, WrapContents = false, Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(6, 2, 3, 2) };
         form.Controls.AddRange(new Control[] { name, email, role });
         var save = ManagementUi.Action("Save changes"); save.Click += (_, _) => SaveUser(); form.Controls.Add(save);
         var delete = ManagementUi.Action("Delete user"); delete.BackColor = ManagementUi.Ink; delete.Click += (_, _) => DeleteUser(); form.Controls.Add(delete); Controls.Add(form);
-        var box = new Panel { Location = new Point(24, 150), Size = new Size(1100, 430), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, Padding = new Padding(1), BackColor = Color.White }; box.Controls.Add(grid); Controls.Add(box);
+        var box = new Panel { Location = new Point(24, 150), Size = new Size(1100, 430), Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right, Padding = new Padding(1), BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle }; box.Controls.Add(grid); Controls.Add(box);
         grid.SelectionChanged += (_, _) => SelectUser(); Load += (_, _) => RefreshUsers();
     }
     private void RefreshUsers()
@@ -342,33 +329,30 @@ public sealed class InventoryManagementView : UserControl
     private readonly Label countLow = new();
     private readonly Label countSold = new();
     private readonly Label alertText = new() { Dock = DockStyle.Fill, Font = new Font("Segoe UI", 9), ForeColor = ManagementUi.Ink };
-    private readonly Label recentFeedback = new() { Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleLeft, ForeColor = ManagementUi.Ink, Font = new Font("Segoe UI", 9) };
-    private readonly Action<string>? navigate;
     private int? selectedId;
     private DataTable allItems = new();
-    public InventoryManagementView(Action<string>? navigate = null)
+    public InventoryManagementView()
     {
-        this.navigate = navigate; BackColor = ManagementUi.Canvas;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 6 };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 65)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 54));
+        BackColor = ManagementUi.Canvas;
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 4 };
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 45)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 104)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
         var header = new Panel { Dock = DockStyle.Fill }; var title = ManagementUi.Heading("Inventory Management"); title.Location = new Point(2, 0); header.Controls.Add(title);
-        header.Controls.Add(new Label { Text = "Manage menu items, monitor stock levels, and update inventory details.", AutoSize = true, Location = new Point(4, 42), ForeColor = Color.Gray }); layout.Controls.Add(header, 0, 0);
-        layout.Controls.Add(navigate is null ? new Panel() : ManagementUi.StaffTabs("Inventory", navigate), 0, 1);
+        layout.Controls.Add(header, 0, 0);
         var metrics = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 3, RowCount = 1, BackColor = ManagementUi.Canvas };
         for (int i = 0; i < 3; i++) metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.333F));
         metrics.Controls.Add(ManagementUi.Metric("Total menu items", countItems, Color.FromArgb(56, 119, 190)), 0, 0);
         metrics.Controls.Add(ManagementUi.Metric("Low stock alerts", countLow, Color.FromArgb(190, 133, 18)), 1, 0);
         metrics.Controls.Add(ManagementUi.Metric("Sold out items", countSold, Color.FromArgb(197, 67, 60)), 2, 0);
-        layout.Controls.Add(metrics, 0, 2);
-        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(12, 8, 8, 4), WrapContents = false };
+        layout.Controls.Add(metrics, 0, 1);
+        var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(12, 8, 8, 4), WrapContents = false, BorderStyle = BorderStyle.FixedSingle };
         filters.Controls.Add(new Label { Text = "Search inventory", Width = 125, Height = 32, TextAlign = ContentAlignment.MiddleLeft, ForeColor = Color.Gray });
         filters.Controls.Add(search); stockFilter.Items.AddRange(new object[] { "All stock statuses", "In Stock", "Low Stock", "Sold Out" }); stockFilter.SelectedIndex = 0; filters.Controls.Add(stockFilter);
         var add = ManagementUi.Action("+ Add Item"); add.Click += (_, _) => { selectedId = null; ClearEditor(); item.Focus(); }; filters.Controls.Add(add);
-        layout.Controls.Add(filters, 0, 3);
+        layout.Controls.Add(filters, 0, 2);
 
         var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Vertical, BorderStyle = BorderStyle.None };
         ManagementUi.ConfigureSplit(split, 0.70);
-        var list = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.White, Padding = new Padding(10) };
+        var list = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 3, BackColor = Color.White, Padding = new Padding(10), BorderStyle = BorderStyle.FixedSingle };
         list.RowStyles.Add(new RowStyle(SizeType.Absolute, 34)); list.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); list.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
         list.Controls.Add(new Label { Text = "Inventory Items", Dock = DockStyle.Fill, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }, 0, 0); list.Controls.Add(grid, 0, 1);
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = false };
@@ -378,13 +362,12 @@ public sealed class InventoryManagementView : UserControl
 
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Padding = new Padding(8), BackColor = ManagementUi.Canvas };
         right.RowStyles.Add(new RowStyle(SizeType.Percent, 35)); right.RowStyles.Add(new RowStyle(SizeType.Percent, 65));
-        var alerts = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(14) }; alerts.Controls.Add(new Label { Text = "Stock Alerts", Dock = DockStyle.Top, Height = 30, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }); alerts.Controls.Add(alertText); right.Controls.Add(alerts, 0, 0);
-        var editor = new TableLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(14), ColumnCount = 1, RowCount = 11 };
+        var alerts = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(14), BorderStyle = BorderStyle.FixedSingle }; alerts.Controls.Add(new Label { Text = "Stock Alerts", Dock = DockStyle.Top, Height = 30, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }); alerts.Controls.Add(alertText); right.Controls.Add(alerts, 0, 0);
+        var editor = new TableLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(14), ColumnCount = 1, RowCount = 11, BorderStyle = BorderStyle.FixedSingle };
         editor.Controls.Add(new Label { Text = "Quick Item Editor", Dock = DockStyle.Fill, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }, 0, 0);
         editor.Controls.Add(Field("Item name", item), 0, 1); editor.Controls.Add(Field("Price (₱)", price), 0, 2); editor.Controls.Add(Field("Calories (kcal)", calories), 0, 3); editor.Controls.Add(Field("Stock quantity", stock), 0, 4); editor.Controls.Add(Field("Low stock threshold", low), 0, 5);
         var restock = ManagementUi.Action("+ Restock selected"); restock.Width = 190; restock.Click += (_, _) => RestockSelected(); editor.Controls.Add(restock, 0, 6);
-        right.Controls.Add(editor, 0, 1); split.Panel2.Controls.Add(right); layout.Controls.Add(split, 0, 4);
-        var recent = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(8) }; recent.Controls.Add(new Label { Text = "RECENT FEEDBACK", Dock = DockStyle.Left, Width = 150, ForeColor = Color.Gray, Font = new Font("Segoe UI", 8, FontStyle.Bold), TextAlign = ContentAlignment.MiddleLeft }); recent.Controls.Add(recentFeedback); layout.Controls.Add(recent, 0, 5);
+        right.Controls.Add(editor, 0, 1); split.Panel2.Controls.Add(right); layout.Controls.Add(split, 0, 3);
         Controls.Add(layout);
         grid.SelectionChanged += (_, _) => SelectItem(); search.TextChanged += (_, _) => ApplyFilter(); stockFilter.SelectedIndexChanged += (_, _) => ApplyFilter();
         Load += (_, _) => RefreshItems();
@@ -405,8 +388,6 @@ public sealed class InventoryManagementView : UserControl
             allItems = new DataTable(); a.Fill(allItems); grid.DataSource = allItems;
             countItems.Text = allItems.Rows.Count.ToString(); countLow.Text = allItems.AsEnumerable().Count(r => Convert.ToInt32(r["Stock"]) > 0 && Convert.ToInt32(r["Stock"]) <= Convert.ToInt32(r["Threshold"])).ToString(); countSold.Text = allItems.AsEnumerable().Count(r => Convert.ToInt32(r["Stock"]) == 0).ToString();
             alertText.Text = $"Sold out: {countSold.Text}\r\n\r\nBelow threshold: {countLow.Text}\r\n\r\nItems at or below their low-stock level appear here.";
-            using var feedback = new SqlCommand("SELECT TOP 1 COALESCE(u.full_name,'Account unavailable'),f.order_item,CAST((f.food_rating+f.portion_rating+f.pickup_rating)/3.0 AS DECIMAL(3,1)),COALESCE(f.comments,'') FROM dbo.Feedback f LEFT JOIN dbo.Users u ON u.user_id=f.user_id ORDER BY f.submitted_at DESC", c);
-            using var reader = feedback.ExecuteReader(); recentFeedback.Text = reader.Read() ? $"{reader.GetString(0)} · {reader.GetString(1)} · {reader.GetDecimal(2):0.0}/5 · {reader.GetString(3)}" : "No feedback has been submitted yet.";
             ApplyFilter();
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }

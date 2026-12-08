@@ -14,11 +14,13 @@ namespace MealCal
         private int currentPointBalance;
         private readonly Dictionary<string, int> pointsByFoodName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<int, int> pointsByMenuItemId = new Dictionary<int, int>();
+        private readonly Panel pnlMenuFilters = new Panel();
 
         public UserFoodControl(int userId)
         {
             this.userId = userId;
             InitializeComponent();
+            InitializeMenuFilters();
             SizeChanged += UserFoodControl_SizeChanged;
             LayoutOrderPage();
 
@@ -35,12 +37,6 @@ namespace MealCal
             LoadPointBalance();
             UpdateTotals();
         }
-
-        // FOOD NAMES AND CALORIES
-        private void SetFoodDetails()
-        {
-            label1.Text = "Sisigsilog";
-
 
         // CONNECT ADD BUTTONS
         private void ConnectAddButtons()
@@ -86,6 +82,25 @@ namespace MealCal
 
         private void UserFoodControl_SizeChanged(object? sender, EventArgs e) => LayoutOrderPage();
 
+        private void InitializeMenuFilters()
+        {
+            pnlMenuFilters.Name = "pnlMenuFilters";
+            pnlMenuFilters.BackColor = Color.White;
+            pnlMenuFilters.BorderStyle = BorderStyle.FixedSingle;
+            pnlMenuFilters.Location = new Point(14, 78);
+            pnlMenuFilters.Size = new Size(655, 72);
+
+            Control[] filterControls = { txtSearchMenu, btnAll, btnRiceMeals, btnSnacks, btnBeverages, label63, timePickUp };
+            foreach (Control control in filterControls)
+            {
+                control.Location = new Point(control.Left - pnlMenuFilters.Left, control.Top - pnlMenuFilters.Top);
+                pnlMenuFilters.Controls.Add(control);
+            }
+
+            Controls.Add(pnlMenuFilters);
+            pnlMenuFilters.BringToFront();
+        }
+
         private void LayoutOrderPage()
         {
             int layoutWidth = Math.Max(1156, Width);
@@ -102,24 +117,67 @@ namespace MealCal
             flpFoodItems.Size = new Size(
                 Math.Max(655, pnlOrderSummary.Left - 42),
                 Math.Max(300, layoutHeight - 170));
+
+            // Span the full menu column with a defined filter box, ending just
+            // before the fixed order summary instead of stopping at the time picker.
+            pnlMenuFilters.Location = new Point(flpFoodItems.Left, 78);
+            pnlMenuFilters.Size = new Size(flpFoodItems.Width, 72);
+            txtSearchMenu.Location = new Point(10, 8);
+            txtSearchMenu.Width = Math.Max(394, pnlMenuFilters.ClientSize.Width - 20);
+            label63.Location = new Point(pnlMenuFilters.ClientSize.Width - 185, 47);
+            timePickUp.Location = new Point(pnlMenuFilters.ClientSize.Width - 119, 41);
         }
 
-        // CONNECT ADD BUTTONS
-        private void ConnectAddButtons()
+        private void LoadPointBalance()
         {
-            AddButton(button79, "Sisigsilog");
-            AddButton(button1, "Hotsilog");
-            AddButton(button2, "Porksilog");
-            AddButton(button3, "Hamonado-silog");
-            AddButton(button7, "Tocilog");
-            AddButton(button10, "Bangsilog");
-            AddButton(button4, "Tapsilog");
-            AddButton(button5, "Shanghaisilog");
-            AddButton(button6, "Longsilog");
-            AddButton(button12, "Cornsilog");
-            AddButton(button16, "Spamsilog");
-            AddButton(button18, "Maling-silog");
+            using (SqlConnection con = Database.GetConnection())
+            using (SqlCommand cmd = new SqlCommand(@"
+                SELECT ISNULL(SUM(CASE
+                    WHEN transaction_type IN ('Redeem', 'Redeemed') THEN -ISNULL(points, 0)
+                    ELSE ISNULL(points, 0) END), 0)
+                FROM dbo.PointTransactions WHERE user_id = @userId;", con))
+            {
+                cmd.Parameters.AddWithValue("@userId", userId);
+                con.Open();
+                currentPointBalance = Convert.ToInt32(cmd.ExecuteScalar());
+            }
         }
+
+        private void FilterFoodItems(string category)
+        {
+            string searchText = txtSearchMenu.Text.Trim();
+
+            foreach (Control control in flpFoodItems.Controls)
+            {
+                if (control is not Panel foodCard) continue;
+
+                Label? foodNameLabel = foodCard.Controls
+                    .OfType<Label>()
+                    .Where(label => !IsPointsLabel(label.Text))
+                    .OrderBy(label => label.Top)
+                    .FirstOrDefault();
+
+                bool matchesCategory = category == "All"
+                    || string.Equals(foodCard.Tag?.ToString(), category, StringComparison.OrdinalIgnoreCase);
+                bool matchesSearch = foodNameLabel != null
+                    && foodNameLabel.Text.Contains(searchText, StringComparison.OrdinalIgnoreCase);
+
+                foodCard.Visible = matchesCategory && matchesSearch;
+            }
+        }
+
+        private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
+        {
+            string category = btnAll.BackColor == Color.OrangeRed ? "All"
+                : btnRiceMeals.BackColor == Color.OrangeRed ? "Rice Meals"
+                : btnSnacks.BackColor == Color.OrangeRed ? "Snacks"
+                : "Beverages";
+            FilterFoodItems(category);
+        }
+
+        private void label112_Click(object sender, EventArgs e) { }
+        private void label109_Click(object sender, EventArgs e) { }
+        private void label107_Click(object sender, EventArgs e) { }
 
         private int GetPointsForOrder()
         {
@@ -185,7 +243,6 @@ namespace MealCal
                         lowStock = Convert.ToInt32(reader["low_stock_level"]);
 
                         if (!string.Equals(Convert.ToString(reader.GetValue(3)), "Available", StringComparison.Ordinal))
-                        if (Convert.ToString(reader["availability"]) != "Available")
                             stock = 0;
                     }
 
@@ -284,13 +341,12 @@ namespace MealCal
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
-        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex == colRemove.Index)
-            {
-                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
-                UpdateTotals();
-            }
+            if (e.RowIndex < 0 || e.ColumnIndex < 0
+                || dgvOrderSummary.Columns[e.ColumnIndex].Name != "colRemove") return;
+            dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+            UpdateTotals();
         }
         // CATEGORY BUTTONS
         private void SetActiveCategory(Button activeButton)
@@ -369,6 +425,7 @@ namespace MealCal
             }
 
             SetActiveActionButton(btnPlaceOrder);
+            int pointsEarned = GetPointsForOrder();
             try
             {
                 Database.EnsureManagementTables();
@@ -432,7 +489,10 @@ namespace MealCal
                     saveSale.Parameters.AddWithValue("@calories", Convert.ToInt32(row.Cells["colCalories"].Value));
                     saveSale.ExecuteNonQuery();
                 }
+                Database.RecordPointTransaction(connection, transaction, UserSession.UserId.Value,
+                    pointsEarned, "Earned");
                 transaction.Commit();
+                currentPointBalance += pointsEarned;
                 dgvOrderSummary.Rows.Clear();
                 UpdateTotals();
                 MessageBox.Show(this, $"Order #{orderId} has been sent to the pick-up queue.", "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -443,13 +503,6 @@ namespace MealCal
             }
         }
 
-        private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
-        {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0 ||
-                dgvOrderSummary.Columns[e.ColumnIndex].Name != "colRemove") return;
-            dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
-            UpdateTotals();
-        }
     }
 }
         

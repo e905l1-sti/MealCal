@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -16,6 +16,7 @@ namespace MealCal.Forms.AdminHomePage
 
             pnlSidebar.Width = 275;
             pnlSidebar.BackColor = Color.FromArgb(250, 250, 252);
+            menuStripOrder.Visible = false;
             pictureBox3.Location = new Point(18, 18);
             pictureBox3.Size = new Size(239, 132);
             lblAccount.Location = new Point(20, 420);
@@ -33,6 +34,14 @@ namespace MealCal.Forms.AdminHomePage
             btnLogout.FlatAppearance.BorderColor = Color.LightCoral;
             btnLogout.ForeColor = Color.Firebrick;
 
+            foreach (Button button in new[] { btnAdminSalesManagement, btnAdminOrderFood, btnCalorieTracker, btnAdminFeedback, btnAdminSettings, btnAdminProfile })
+            {
+                button.BackColor = pnlSidebar.BackColor;
+                button.UseVisualStyleBackColor = false;
+                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 243, 245);
+                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(236, 237, 239);
+            }
+
             // Open dashboard in full screen
             this.WindowState = FormWindowState.Maximized;
             this.StartPosition = FormStartPosition.CenterScreen;
@@ -46,14 +55,9 @@ namespace MealCal.Forms.AdminHomePage
             btnAdminOrderFood.Click += (_, _) => ShowPage(new InventoryManagementView());
             btnAdminSettings.Click += (_, _) => ShowPage(new AdminSystemSettingsView());
             btnAdminProfile.Click += (_, _) => ShowPage(new AdminProfileView());
-            if (menuStripOrder.Items.Count >= 2)
-            {
-                menuStripOrder.Items[0].Text = "File";
-                menuStripOrder.Items[1].Text = "Account";
-            }
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 3 ? "Admin" : "Role";
-            Text = "MealCal - Canteen Operations";
+            Text = "AdminHomePage";
             pnlProfile.Dock = DockStyle.Fill;
             pnlContent.Dock = DockStyle.None;
             pnlContent.Location = new Point(0, 57);
@@ -91,7 +95,7 @@ namespace MealCal.Forms.AdminHomePage
             foreach (Button button in buttons)
             {
                 bool selected = button == active;
-                button.BackColor = selected ? Color.FromArgb(255, 239, 226) : Color.White;
+                button.BackColor = selected ? Color.FromArgb(255, 239, 226) : pnlSidebar.BackColor;
                 button.ForeColor = selected ? Color.OrangeRed : Color.DarkSlateGray;
                 button.Font = new Font("Segoe UI", 9.5F, selected ? FontStyle.Bold : FontStyle.Regular);
             }

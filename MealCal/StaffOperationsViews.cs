@@ -16,29 +16,27 @@ public sealed class PickupOrdersView : UserControl
     private readonly Label preparingCount = new();
     private readonly Label readyCount = new();
     private readonly Label completedCount = new();
-    private readonly Action<string>? navigate;
     private DataTable allOrders = new();
 
-    public PickupOrdersView(Action<string>? navigate = null)
+    public PickupOrdersView()
     {
-        this.navigate = navigate; BackColor = ManagementUi.Canvas;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 6 };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 65)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 92)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
+        BackColor = ManagementUi.Canvas;
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 5 };
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 45)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 104)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 52)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 42));
         var header = new Panel { Dock = DockStyle.Fill }; var title = ManagementUi.Heading("Student Pick-Up Orders"); title.Location = new Point(2, 0); header.Controls.Add(title);
-        header.Controls.Add(new Label { Text = "Review incoming orders, prepare items, and verify student hand-offs.", AutoSize = true, Location = new Point(4, 42), ForeColor = Color.Gray }); layout.Controls.Add(header, 0, 0);
-        layout.Controls.Add(navigate is null ? new Panel() : ManagementUi.StaffTabs("Pick-Up Orders", navigate), 0, 1);
+        layout.Controls.Add(header, 0, 0);
         var metrics = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 4, RowCount = 1, BackColor = ManagementUi.Canvas };
         for (int i = 0; i < 4; i++) metrics.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25));
         metrics.Controls.Add(ManagementUi.Metric("Pending orders", orderCount, Color.FromArgb(56, 119, 190)), 0, 0);
         metrics.Controls.Add(ManagementUi.Metric("Preparing", preparingCount, Color.FromArgb(190, 133, 18)), 1, 0);
         metrics.Controls.Add(ManagementUi.Metric("Ready for pick-up", readyCount, Color.FromArgb(45, 145, 92)), 2, 0);
         metrics.Controls.Add(ManagementUi.Metric("Completed today", completedCount, ManagementUi.Accent), 3, 0);
-        layout.Controls.Add(metrics, 0, 2);
+        layout.Controls.Add(metrics, 0, 1);
         var filters = new FlowLayoutPanel { Dock = DockStyle.Fill, BackColor = Color.White, Padding = new Padding(12, 8, 8, 4), WrapContents = false };
         filters.Controls.Add(new Label { Text = "Pick-Up Order Queue", Width = 190, Height = 32, TextAlign = ContentAlignment.MiddleLeft, Font = new Font("Segoe UI", 11, FontStyle.Bold), ForeColor = ManagementUi.Ink });
         filter.Items.AddRange(new object[] { "All Orders", "Pending", "Preparing", "Ready", "Completed", "Cancelled" }); filter.SelectedIndex = 0;
         filters.Controls.Add(filter); filters.Controls.Add(search); var refresh = ManagementUi.Action("Refresh"); refresh.Width = 100; refresh.Click += (_, _) => RefreshOrders(); filters.Controls.Add(refresh);
-        layout.Controls.Add(filters, 0, 3);
+        layout.Controls.Add(filters, 0, 2);
 
         var split = new SplitContainer { Dock = DockStyle.Fill, Orientation = Orientation.Vertical, BorderStyle = BorderStyle.None };
         ManagementUi.ConfigureSplit(split, 0.62);
@@ -52,8 +50,8 @@ public sealed class PickupOrdersView : UserControl
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, WrapContents = true, Padding = new Padding(0, 8, 0, 0) };
         AddStatusButton(actions, "Preparing", "Preparing"); AddStatusButton(actions, "Ready for Pick-Up", "Ready"); AddStatusButton(actions, "Complete Hand-Off", "Completed");
         var cancel = ManagementUi.Action("Cancel Order"); cancel.Width = 130; cancel.BackColor = Color.FromArgb(255, 235, 233); cancel.ForeColor = Color.Firebrick; cancel.Click += (_, _) => UpdateStatus("Cancelled"); actions.Controls.Add(cancel);
-        detail.Controls.Add(actions, 0, 4); split.Panel2.Controls.Add(detail); layout.Controls.Add(split, 0, 4);
-        layout.Controls.Add(new Label { Text = "Orders are connected to the account used at checkout. Select an order to view its items and update status.", Dock = DockStyle.Fill, ForeColor = Color.Gray, TextAlign = ContentAlignment.MiddleLeft }, 0, 5);
+        detail.Controls.Add(actions, 0, 4); split.Panel2.Controls.Add(detail); layout.Controls.Add(split, 0, 3);
+        layout.Controls.Add(new Label { Text = "Orders are connected to the account used at checkout. Select an order to view its items and update status.", Dock = DockStyle.Fill, ForeColor = Color.Gray, TextAlign = ContentAlignment.MiddleLeft }, 0, 4);
         Controls.Add(layout);
         orders.SelectionChanged += (_, _) => LoadSelectedItems(); filter.SelectedIndexChanged += (_, _) => ApplyFilter(); search.TextChanged += (_, _) => ApplyFilter();
         Load += (_, _) => RefreshOrders();
@@ -133,7 +131,6 @@ GROUP BY o.order_id,o.order_date,o.user_id,u.full_name,o.customer_name,u.email,o
 
 public sealed class StaffSettingsView : UserControl
 {
-    private readonly Action<string> navigate;
     private readonly TextBox fullName = ManagementUi.Input("Staff name");
     private readonly TextBox email = ManagementUi.Input("Email / contact");
     private readonly TextBox currentPassword = ManagementUi.Input("Current password");
@@ -146,21 +143,20 @@ public sealed class StaffSettingsView : UserControl
     private readonly CheckBox feedbackAlert = new() { Text = "Notify on new student feedback", AutoSize = true };
     private readonly CheckBox orderAlert = new() { Text = "Notify on new pick-up orders", AutoSize = true };
 
-    public StaffSettingsView(Action<string> navigate)
+    public StaffSettingsView()
     {
-        this.navigate = navigate; BackColor = ManagementUi.Canvas;
+        BackColor = ManagementUi.Canvas;
         currentPassword.UseSystemPasswordChar = newPassword.UseSystemPasswordChar = confirmPassword.UseSystemPasswordChar = true;
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 5 };
-        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 65)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 40)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
-        var header = new Panel { Dock = DockStyle.Fill }; var title = ManagementUi.Heading("Settings"); title.Location = new Point(2, 0); header.Controls.Add(title); header.Controls.Add(new Label { Text = "Manage your staff account, inventory alerts, and pick-up preferences.", AutoSize = true, Location = new Point(4, 42), ForeColor = Color.Gray }); layout.Controls.Add(header, 0, 0);
-        layout.Controls.Add(ManagementUi.StaffTabs("Settings", navigate), 0, 1);
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new Padding(18, 12, 18, 14), ColumnCount = 1, RowCount = 4 };
+        layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 45)); layout.RowStyles.Add(new RowStyle(SizeType.Percent, 100)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 56)); layout.RowStyles.Add(new RowStyle(SizeType.Absolute, 20));
+        var header = new Panel { Dock = DockStyle.Fill }; var title = ManagementUi.Heading("Settings"); title.Location = new Point(2, 0); header.Controls.Add(title); layout.Controls.Add(header, 0, 0);
         var grid = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 2, Padding = new Padding(0, 8, 0, 8) }; grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); grid.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50)); grid.RowStyles.Add(new RowStyle(SizeType.Percent, 54)); grid.RowStyles.Add(new RowStyle(SizeType.Percent, 46));
         var profile = Card("Staff Profile & Account Details"); AddField(profile, "STAFF NAME", fullName, 24, 42, 300); AddField(profile, "EMAIL / CONTACT INFO", email, 24, 122, 300); AddField(profile, "ASSIGNED ROLE", new Label { Text = UserSession.RoleId == 2 ? "Canteen Staff" : "Account", AutoSize = true, Font = new Font("Segoe UI", 10), ForeColor = ManagementUi.Ink }, 350, 122, 180); grid.Controls.Add(profile, 0, 0);
         var inventory = Card("Inventory & Alert Preferences"); AddField(inventory, "LOW STOCK ALERT THRESHOLD", threshold, 22, 42, 140); inventory.Controls.Add(lowAlert); lowAlert.Location = new Point(22, 92); inventory.Controls.Add(soldAlert); soldAlert.Location = new Point(22, 124); inventory.Controls.Add(feedbackAlert); feedbackAlert.Location = new Point(22, 156); grid.Controls.Add(inventory, 1, 0);
         var security = Card("Change Password"); AddField(security, "CURRENT PASSWORD", currentPassword, 22, 42, 190); AddField(security, "NEW PASSWORD", newPassword, 230, 42, 190); AddField(security, "CONFIRM PASSWORD", confirmPassword, 22, 122, 190); security.Controls.Add(new Label { Text = "Leave password fields blank to keep your current password.", AutoSize = true, Location = new Point(230, 145), ForeColor = Color.Gray }); grid.Controls.Add(security, 0, 1);
-        var operations = Card("Pick-Up & Operating Preferences"); AddField(operations, "PREPARATION TIME (MINUTES)", prepMinutes, 22, 42, 190); operations.Controls.Add(orderAlert); orderAlert.Location = new Point(22, 98); grid.Controls.Add(operations, 1, 1); layout.Controls.Add(grid, 0, 2);
-        var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, WrapContents = false, Padding = new Padding(0, 8, 0, 0) }; var save = ManagementUi.Action("Save Changes"); save.Width = 150; save.Click += (_, _) => Save(); actions.Controls.Add(save); var reset = ManagementUi.Action("Reset to Default"); reset.Width = 150; reset.BackColor = Color.White; reset.ForeColor = ManagementUi.Ink; reset.Click += (_, _) => ResetDefaults(); actions.Controls.Add(reset); layout.Controls.Add(actions, 0, 3);
-        layout.Controls.Add(new Label { Text = "Changes apply to this staff account and its workstation preferences.", Dock = DockStyle.Fill, ForeColor = Color.Gray }, 0, 4); Controls.Add(layout);
+        var operations = Card("Pick-Up & Operating Preferences"); AddField(operations, "PREPARATION TIME (MINUTES)", prepMinutes, 22, 42, 190); operations.Controls.Add(orderAlert); orderAlert.Location = new Point(22, 98); grid.Controls.Add(operations, 1, 1); layout.Controls.Add(grid, 0, 1);
+        var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, FlowDirection = FlowDirection.RightToLeft, WrapContents = false, Padding = new Padding(0, 8, 0, 0) }; var save = ManagementUi.Action("Save Changes"); save.Width = 150; save.Click += (_, _) => Save(); actions.Controls.Add(save); var reset = ManagementUi.Action("Reset to Default"); reset.Width = 150; reset.BackColor = Color.White; reset.ForeColor = ManagementUi.Ink; reset.Click += (_, _) => ResetDefaults(); actions.Controls.Add(reset); layout.Controls.Add(actions, 0, 2);
+        layout.Controls.Add(new Label { Text = "Changes apply to this staff account and its workstation preferences.", Dock = DockStyle.Fill, ForeColor = Color.Gray }, 0, 3); Controls.Add(layout);
         Load += (_, _) => LoadPreferences();
     }
 

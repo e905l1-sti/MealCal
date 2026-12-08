@@ -308,7 +308,7 @@
             lblUserRole.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblUserRole.ForeColor = Color.Gray;
             lblUserRole.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserRole.Location = new Point(696, 32);
+            lblUserRole.Location = new Point(1103, 25);
             lblUserRole.Name = "lblUserRole";
             lblUserRole.Size = new Size(30, 13);
             lblUserRole.TabIndex = 12;
@@ -320,7 +320,7 @@
             lblUserName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUserName.ForeColor = Color.DarkSlateGray;
             lblUserName.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserName.Location = new Point(696, 15);
+            lblUserName.Location = new Point(1082, 8);
             lblUserName.Name = "lblUserName";
             lblUserName.Size = new Size(69, 17);
             lblUserName.TabIndex = 11;

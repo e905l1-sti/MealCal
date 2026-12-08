@@ -15,11 +15,15 @@ namespace MealCal
             InitializeComponent();
             AutoSize = false;
             Resize += UserHomePage_Resize;
+            pnlFoodContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlProfile.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             ResizeFoodContent();
             btnLogout.Click += btnLogout_Click;
 
-            lblUserName.Text = UserSession.FullName;
+            lblUserName.Text = string.IsNullOrWhiteSpace(UserSession.FullName)
+                ? "Student" : UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 1 ? "Student" : "Role";
+            LayoutProfileLabels();
 
             pnlToastNotifications.Anchor =
                 AnchorStyles.Top | AnchorStyles.Right;
@@ -45,7 +49,7 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            LoadPage(new UserFoodControl(userId));
+            LoadPage(new HomeControl(userId));
             SetActiveButton(btnHome);
 
             pnlToastNotifications.BringToFront();
@@ -115,6 +119,24 @@ namespace MealCal
             pnlFoodContent.Size = new Size(
                 Math.Max(1, ClientSize.Width - left),
                 Math.Max(1, ClientSize.Height - top));
+            LayoutProfileLabels();
+            pnlToastNotifications.Location = new Point(
+                Math.Max(left + 10, ClientSize.Width - pnlToastNotifications.Width - 15),
+                top + 8);
+        }
+
+        private void LayoutProfileLabels()
+        {
+            int right = pnlProfile.ClientSize.Width - 24;
+            lblUserName.Location = new Point(Math.Max(8, right - lblUserName.Width), 8);
+            lblUserRole.Location = new Point(Math.Max(8, right - lblUserRole.Width), 27);
+        }
+
+        public void RefreshUserIdentity()
+        {
+            lblUserName.Text = string.IsNullOrWhiteSpace(UserSession.FullName) ? "Student" : UserSession.FullName;
+            lblUserRole.Text = "Student";
+            LayoutProfileLabels();
         }
 
         private void LoadPage(UserControl page)
@@ -194,7 +216,7 @@ namespace MealCal
         // CALORIE TRACKER
         private void btnCalorieTracker_Click(object sender, EventArgs e)
         {
-            LoadPage(new CalorieTrackerControl());
+            LoadPage(new CalorieTrackerControl(userId));
             SetActiveButton(btnCalorieTracker);
         }
 
@@ -238,12 +260,16 @@ namespace MealCal
 
             if (result == DialogResult.Yes)
             {
-                LoginForm login = new LoginForm();
-                login.Show();
-
+                // LoginForm owns the app lifetime and is shown by its dashboard FormClosed handler.
+                // Reuse that existing instance instead of opening a second login window here.
                 this.Close();
             }
         }
+
+        public void NavigateToOrderFood() => btnOrderFood_Click_1(btnOrderFood, EventArgs.Empty);
+        public void NavigateToCalories() => btnCalorieTracker_Click(btnCalorieTracker, EventArgs.Empty);
+        public void NavigateToRewards() => btnRewards_Click(btnRewards, EventArgs.Empty);
+        public void NavigateToFeedback() => btnFeedback_Click(btnFeedback, EventArgs.Empty);
 
         private void lblToastTittle_Click(object sender, EventArgs e)
         {

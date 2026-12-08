@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Windows.Forms;
 using System.Drawing;
 
@@ -11,7 +11,7 @@ namespace MealCal.Forms.StaffHomePage
         {
             InitializeComponent();
 
-            Text = "MealCal - Canteen Staff";
+            Text = "StaffHomePage";
             menuStripOrder.Visible = false;
             pnlSidebar.Width = 275;
             pnlSidebar.BackColor = Color.FromArgb(250, 250, 252);
@@ -40,10 +40,10 @@ namespace MealCal.Forms.StaffHomePage
             // Connect Logout button
             btnLogout.Click += btnLogout_Click;
 
-            btnMyOrders.Click += (_, _) => ShowPage(new InventoryManagementView(NavigateTo));
-            btnCalorieTracker.Click += (_, _) => ShowPage(new PickupOrdersView(NavigateTo));
-            btnFeedback.Click += (_, _) => ShowPage(new FeedbackManagementView(NavigateTo));
-            btnSettings.Click += (_, _) => ShowPage(new StaffSettingsView(NavigateTo));
+            btnMyOrders.Click += (_, _) => ShowPage(new InventoryManagementView());
+            btnCalorieTracker.Click += (_, _) => ShowPage(new PickupOrdersView());
+            btnFeedback.Click += (_, _) => ShowPage(new FeedbackManagementView());
+            btnSettings.Click += (_, _) => ShowPage(new StaffSettingsView());
             btnMyOrders.Text = "  Inventory";
             btnCalorieTracker.Text = "  Pick-Up Orders";
             lblUserName.Text = UserSession.FullName;
@@ -56,18 +56,7 @@ namespace MealCal.Forms.StaffHomePage
             pnlContent.Size = new System.Drawing.Size(pnlProfile.ClientSize.Width, Math.Max(0, pnlProfile.ClientSize.Height - 57));
             lblUserName.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblUserRole.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            ShowPage(new InventoryManagementView(NavigateTo));
-        }
-
-        private void NavigateTo(string page)
-        {
-            switch (page)
-            {
-                case "Orders": ShowPage(new PickupOrdersView(NavigateTo)); break;
-                case "Feedback": ShowPage(new FeedbackManagementView(NavigateTo)); break;
-                case "Settings": ShowPage(new StaffSettingsView(NavigateTo)); break;
-                default: ShowPage(new InventoryManagementView(NavigateTo)); break;
-            }
+            ShowPage(new InventoryManagementView());
         }
 
         public void RefreshUserIdentity()
@@ -81,7 +70,12 @@ namespace MealCal.Forms.StaffHomePage
             Button[] navigation = { btnMyOrders, btnCalorieTracker, btnFeedback, btnSettings };
             foreach (Button button in navigation)
             {
-                button.BackColor = button == activeButton ? Color.FromArgb(255, 239, 232) : Color.White;
+                button.UseVisualStyleBackColor = false;
+                button.FlatStyle = FlatStyle.Flat;
+                button.FlatAppearance.BorderSize = 0;
+                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 244, 247);
+                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(235, 238, 243);
+                button.BackColor = button == activeButton ? Color.FromArgb(255, 239, 232) : pnlSidebar.BackColor;
                 button.ForeColor = button == activeButton ? Color.OrangeRed : Color.DarkSlateGray;
                 button.Font = new System.Drawing.Font("Segoe UI", 9.5F, button == activeButton ? FontStyle.Bold : FontStyle.Regular);
             }
