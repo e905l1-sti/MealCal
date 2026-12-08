@@ -3,23 +3,37 @@ using System;
 using System.Drawing;
 using System.Windows.Forms;
 using Microsoft.Data.SqlClient;
+using System.Linq;
+using System.Collections.Generic;
 
 namespace MealCal
 {
     public partial class UserFoodControl : UserControl
     {
-        public UserFoodControl()
+        private readonly int userId;
+        private int currentPointBalance;
+        private readonly Dictionary<string, int> pointsByFoodName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        private readonly Dictionary<int, int> pointsByMenuItemId = new Dictionary<int, int>();
+
+        public UserFoodControl(int userId)
         {
+            this.userId = userId;
             InitializeComponent();
+            SizeChanged += UserFoodControl_SizeChanged;
+            LayoutOrderPage();
+
+            txtSearchMenu.TextChanged += txtSearchMenu_TextChanged;
 
             SetActiveCategory(btnAll);
+            FilterFoodItems("All");
 
             timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
             timePickUp.ShowUpDown = true;
 
-            SetFoodDetails();
             ConnectAddButtons();
+            LoadPointBalance();
+            UpdateTotals();
         }
 
         // FOOD NAMES AND CALORIES
@@ -27,38 +41,67 @@ namespace MealCal
         {
             label1.Text = "Sisigsilog";
 
-            label3.Text = "Hotsilog";
-            label4.Text = "470 kcal";
 
-            label6.Text = "Porksilog";
-            label7.Text = "620 kcal";
+        // CONNECT ADD BUTTONS
+        private void ConnectAddButtons()
+        {
+            foreach (Control card in flpFoodItems.Controls)
+            {
+                if (card is not Panel panel) continue;
 
-            label9.Text = "Hamonado-silog";
-            label10.Text = "600 kcal";
+                Button? addButton = panel.Controls.OfType<Button>().FirstOrDefault();
+                Label? foodLabel = panel.Controls.OfType<Label>()
+                    .Where(label => !IsPointsLabel(label.Text))
+                    .OrderBy(label => label.Top).FirstOrDefault();
+                Label? pointsLabel = panel.Controls.OfType<Label>()
+                    .FirstOrDefault(label => IsPointsLabel(label.Text));
 
-            label21.Text = "Tocilog";
-            label22.Text = "510 kcal";
+                if (addButton != null && foodLabel != null)
+                {
+                    string foodName = foodLabel.Text.Trim();
+                    pointsByFoodName[foodName] = ReadPoints(pointsLabel?.Text);
+                    AddButton(addButton, foodName);
+                }
+            }
+        }
 
-            label30.Text = "Bangsilog";
-            label31.Text = "560 kcal";
+        private static bool IsPointsLabel(string? text)
+        {
+            string value = text?.Trim() ?? "";
+            return value.EndsWith("pt", StringComparison.OrdinalIgnoreCase)
+                || value.EndsWith("pts", StringComparison.OrdinalIgnoreCase);
+        }
 
-            label12.Text = "Tapsilog";
-            label13.Text = "520 kcal";
+        private static int ReadPoints(string? text)
+        {
+            string firstWord = (text ?? "").Trim().Split(' ')[0];
+            return int.TryParse(firstWord, out int points) ? points : 0;
+        }
 
-            label15.Text = "Shanghaisilog";
-            label16.Text = "540 kcal";
+        private void AddButton(Button button, string foodName)
+        {
+            button.Tag = foodName;
+            button.Click += AddFood_Click;
+        }
 
-            label18.Text = "Longsilog";
-            label19.Text = "500 kcal";
+        private void UserFoodControl_SizeChanged(object? sender, EventArgs e) => LayoutOrderPage();
 
-            label36.Text = "Cornsilog";
-            label37.Text = "530 kcal";
+        private void LayoutOrderPage()
+        {
+            int layoutWidth = Math.Max(1156, Width);
+            int layoutHeight = Math.Max(560, Height);
+            AutoScroll = true;
+            AutoScrollMinSize = new Size(layoutWidth > Width ? layoutWidth : 0, 0);
 
-            label48.Text = "Spamsilog";
-            label49.Text = "590 kcal";
+            pnlOrderSummary.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
+            pnlOrderSummary.Location = new Point(layoutWidth - pnlOrderSummary.Width - 20, 69);
+            pnlOrderSummary.Height = Math.Max(540, layoutHeight - 82);
 
-            label54.Text = "Maling-silog";
-            label55.Text = "570 kcal";
+            flpFoodItems.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            flpFoodItems.AutoScroll = true;
+            flpFoodItems.Size = new Size(
+                Math.Max(655, pnlOrderSummary.Left - 42),
+                Math.Max(300, layoutHeight - 170));
         }
 
         // CONNECT ADD BUTTONS
@@ -78,10 +121,17 @@ namespace MealCal
             AddButton(button18, "Maling-silog");
         }
 
-        private void AddButton(Button button, string foodName)
+        private int GetPointsForOrder()
         {
-            button.Tag = foodName;
-            button.Click += AddFood_Click;
+            int totalPoints = 0;
+            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+            {
+                int menuItemId = Convert.ToInt32(row.Tag);
+                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                if (pointsByMenuItemId.TryGetValue(menuItemId, out int points))
+                    totalPoints += points * quantity;
+            }
+            return totalPoints;
         }
 
         // WHEN + ADD IS CLICKED
@@ -127,11 +177,14 @@ namespace MealCal
                         }
 
                         id = Convert.ToInt32(reader["menu_item_id"]);
+                        if (pointsByFoodName.TryGetValue(foodName, out int itemPoints))
+                            pointsByMenuItemId[id] = itemPoints;
                         price = Convert.ToDecimal(reader["price"]);
                         calories = Convert.ToInt32(reader["calories"]);
                         stock = Convert.ToInt32(reader["stock_quantity"]);
                         lowStock = Convert.ToInt32(reader["low_stock_level"]);
 
+                        if (!string.Equals(Convert.ToString(reader.GetValue(3)), "Available", StringComparison.Ordinal))
                         if (Convert.ToString(reader["availability"]) != "Available")
                             stock = 0;
                     }
@@ -210,6 +263,7 @@ namespace MealCal
         {
             int items = 0, calories = 0;
             decimal subtotal = 0;
+            int pendingPoints = GetPointsForOrder();
 
             foreach (DataGridViewRow row in dgvOrderSummary.Rows)
             {
@@ -224,10 +278,20 @@ namespace MealCal
             lblSubtotal.Text = "₱" + subtotal.ToString("N2");
             lblTotalCalories.Text = calories + " kcal";
             lblCalorieCount.Text = calories + " kcal";
+            lblPoints.Text = currentPointBalance.ToString("N0") + " pts | +"
+                + pendingPoints + " this order";
 
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
+        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex >= 0 && e.ColumnIndex == colRemove.Index)
+            {
+                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+                UpdateTotals();
+            }
+        }
         // CATEGORY BUTTONS
         private void SetActiveCategory(Button activeButton)
         {
@@ -263,16 +327,28 @@ namespace MealCal
         }
 
         private void btnAll_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnAll);
+        {
+            SetActiveCategory(btnAll);
+            FilterFoodItems("All");
+        }
 
         private void btnRiceMeals_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnRiceMeals);
+        {
+            SetActiveCategory(btnRiceMeals);
+            FilterFoodItems("Rice Meals");
+        }
 
         private void btnSnacks_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnSnacks);
+        {
+            SetActiveCategory(btnSnacks);
+            FilterFoodItems("Snacks");
+        }
 
         private void btnBeverages_Click(object sender, EventArgs e)
-            => SetActiveCategory(btnBeverages);
+        {
+            SetActiveCategory(btnBeverages);
+            FilterFoodItems("Beverages");
+        }
 
         private void btnRedeemReward_Click(object sender, EventArgs e)
             => SetActiveActionButton(btnRedeemReward);
@@ -376,3 +452,7 @@ namespace MealCal
         }
     }
 }
+        
+    
+
+

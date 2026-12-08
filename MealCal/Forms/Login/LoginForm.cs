@@ -1,4 +1,4 @@
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using Microsoft.Data.SqlClient;
 
 namespace MealCal
@@ -73,11 +73,7 @@ namespace MealCal
                             return;
                         }
 
-                        int userId = Convert.ToInt32(reader["user_id"]);
-                        int roleId = Convert.ToInt32(reader["role_id"]);
-                        string fullName = Convert.ToString(reader["full_name"]) ?? email;
-                        string accountEmail = Convert.ToString(reader["email"]) ?? email;
-                        UserSession.Start(userId, roleId, fullName, accountEmail);
+                        int roleId = Convert.ToInt32(result);
 
                         Form? dashboard = null;
 
@@ -86,7 +82,7 @@ namespace MealCal
                         {
                             case 1:
                                 // Student
-                                dashboard = new UserHomePage();
+                                dashboard = new UserHomePage(userId);
                                 break;
 
                             case 2:

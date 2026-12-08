@@ -7,10 +7,16 @@ namespace MealCal
     public partial class UserHomePage : Form
     {
         private Color toastBorderColor = Color.DarkOrange;
+        private readonly int userId;
 
-        public UserHomePage()
+        public UserHomePage(int userId)
         {
+            this.userId = userId;
             InitializeComponent();
+            AutoSize = false;
+            Resize += UserHomePage_Resize;
+            ResizeFoodContent();
+            btnLogout.Click += btnLogout_Click;
 
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 1 ? "Student" : "Role";
@@ -39,7 +45,7 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            LoadPage(new UserFoodControl());
+            LoadPage(new UserFoodControl(userId));
             SetActiveButton(btnHome);
 
             pnlToastNotifications.BringToFront();
@@ -99,6 +105,18 @@ namespace MealCal
         }
 
         // SWITCH PAGES
+        private void UserHomePage_Resize(object? sender, EventArgs e) => ResizeFoodContent();
+
+        private void ResizeFoodContent()
+        {
+            int left = pnlSidebar.Right;
+            int top = pnlProfile.Bottom;
+            pnlFoodContent.Location = new Point(left, top);
+            pnlFoodContent.Size = new Size(
+                Math.Max(1, ClientSize.Width - left),
+                Math.Max(1, ClientSize.Height - top));
+        }
+
         private void LoadPage(UserControl page)
         {
             pnlFoodContent.SuspendLayout();
@@ -121,7 +139,7 @@ namespace MealCal
         // ORDER FOOD
         private void btnOrderFood_Click_1(object sender, EventArgs e)
         {
-            LoadPage(new UserFoodControl());
+            LoadPage(new UserFoodControl(userId));
             SetActiveButton(btnOrderFood);
         }
 
@@ -152,19 +170,19 @@ namespace MealCal
                     9.5F,
                     FontStyle.Regular
                 );
-
-                if (isActive)
-                {
-                    btn.BackColor = Color.MistyRose;
-
-                    btn.Font = new Font(
-                        "Segoe UI",
-                        9.5F,
-                        FontStyle.Bold
-                    );
-                }
             }
-        }
+
+
+            // Highlight selected button
+            activeButton.BackColor = Color.OrangeRed;
+            activeButton.ForeColor = Color.White;
+
+            activeButton.Font = new Font(
+                "Segoe UI",
+                9.5F,
+                FontStyle.Bold
+            );
+            }
 
         // MY ORDERS
         private void btnMyOrders_Click(object sender, EventArgs e)
@@ -183,7 +201,7 @@ namespace MealCal
         // REWARDS
         private void btnRewards_Click(object sender, EventArgs e)
         {
-            LoadPage(new RewardsControl());
+            LoadPage(new RewardsControl(userId));
             SetActiveButton(btnRewards);
         }
 
