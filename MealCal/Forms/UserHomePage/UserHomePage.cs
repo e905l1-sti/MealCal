@@ -42,7 +42,7 @@ namespace MealCal
             btnToastClose.Click -= btnToastClose_Click;
             btnToastClose.Click += btnToastClose_Click;
 
-            LoadPage(new UserFoodControl(userId));
+            LoadPage(new HomeControl());
             SetActiveButton(btnHome);
 
             pnlToastNotifications.BringToFront();

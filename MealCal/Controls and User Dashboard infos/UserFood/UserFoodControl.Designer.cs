@@ -1619,7 +1619,7 @@
             lblPointsShanghaisilog.ForeColor = Color.Black;
             lblPointsShanghaisilog.Location = new Point(9, 87);
             lblPointsShanghaisilog.Name = "lblPointsShanghaisilog";
-            lblPointsShanghaisilog.Size = new Size(81, 13);
+            lblPointsShanghaisilog.Size = new Size(32, 13);
             lblPointsShanghaisilog.TabIndex = 16;
             lblPointsShanghaisilog.Text = "6 pts";
             // 
@@ -4348,9 +4348,9 @@
             label103.ForeColor = Color.Black;
             label103.Location = new Point(9, 87);
             label103.Name = "label103";
-            label103.Size = new Size(42, 15);
+            label103.Size = new Size(87, 15);
             label103.TabIndex = 16;
-            label103.Text = "Water";
+            label103.Text = "Bottled Water";
             // 
             // label104
             // 
@@ -4398,7 +4398,7 @@
             panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Location = new Point(14, 69);
             panel1.Name = "panel1";
-            panel1.Size = new Size(575, 100);
+            panel1.Size = new Size(655, 100);
             panel1.TabIndex = 23;
             // 
             // UserFoodControl

@@ -303,6 +303,7 @@
             // 
             // pictureBox1
             // 
+            pictureBox1.BorderStyle = BorderStyle.FixedSingle;
             pictureBox1.Location = new Point(26, 52);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(95, 95);

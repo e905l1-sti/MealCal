@@ -508,7 +508,7 @@ namespace MealCal
 
         private void FilterFoodItems(string category)
         {
-            string searchText = txtSearchMenu.Text.Trim().ToLower();
+            string searchText = txtSearchMenu.Text.Trim();
 
             foreach (Control control in flpFoodItems.Controls)
             {
@@ -516,16 +516,22 @@ namespace MealCal
                 {
                     Label? foodNameLabel = foodCard.Controls
                         .OfType<Label>()
+                        .Where(label => !IsPointsLabel(label.Text))
                         .OrderBy(label => label.Top)
                         .FirstOrDefault();
 
                     bool matchesCategory =
                         category == "All" ||
-                        foodCard.Tag?.ToString() == category;
+                        string.Equals(
+                            foodCard.Tag?.ToString(),
+                            category,
+                            StringComparison.OrdinalIgnoreCase);
 
                     bool matchesSearch =
                         foodNameLabel != null &&
-                        foodNameLabel.Text.ToLower().Contains(searchText);
+                        foodNameLabel.Text.Contains(
+                            searchText,
+                            StringComparison.OrdinalIgnoreCase);
 
                     foodCard.Visible = matchesCategory && matchesSearch;
                 }
