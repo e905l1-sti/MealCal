@@ -14,11 +14,13 @@ namespace MealCal
         private int currentPointBalance;
         private readonly Dictionary<string, int> pointsByFoodName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<int, int> pointsByMenuItemId = new Dictionary<int, int>();
+        private readonly Panel pnlMenuFilters = new Panel();
 
         public UserFoodControl(int userId)
         {
             this.userId = userId;
             InitializeComponent();
+            InitializeMenuFilters();
             SizeChanged += UserFoodControl_SizeChanged;
             LayoutOrderPage();
 
@@ -35,9 +37,6 @@ namespace MealCal
             LoadPointBalance();
             UpdateTotals();
         }
-
-        // FOOD NAMES AND CALORIES
-
 
         // CONNECT ADD BUTTONS
         private void ConnectAddButtons()
@@ -83,6 +82,25 @@ namespace MealCal
 
         private void UserFoodControl_SizeChanged(object? sender, EventArgs e) => LayoutOrderPage();
 
+        private void InitializeMenuFilters()
+        {
+            pnlMenuFilters.Name = "pnlMenuFilters";
+            pnlMenuFilters.BackColor = Color.White;
+            pnlMenuFilters.BorderStyle = BorderStyle.FixedSingle;
+            pnlMenuFilters.Location = new Point(14, 78);
+            pnlMenuFilters.Size = new Size(655, 72);
+
+            Control[] filterControls = { txtSearchMenu, btnAll, btnRiceMeals, btnSnacks, btnBeverages, label63, timePickUp };
+            foreach (Control control in filterControls)
+            {
+                control.Location = new Point(control.Left - pnlMenuFilters.Left, control.Top - pnlMenuFilters.Top);
+                pnlMenuFilters.Controls.Add(control);
+            }
+
+            Controls.Add(pnlMenuFilters);
+            pnlMenuFilters.BringToFront();
+        }
+
         private void LayoutOrderPage()
         {
             int layoutWidth = Math.Max(1156, Width);
@@ -99,6 +117,15 @@ namespace MealCal
             flpFoodItems.Size = new Size(
                 Math.Max(655, pnlOrderSummary.Left - 42),
                 Math.Max(300, layoutHeight - 170));
+
+            // Span the full menu column with a defined filter box, ending just
+            // before the fixed order summary instead of stopping at the time picker.
+            pnlMenuFilters.Location = new Point(flpFoodItems.Left, 78);
+            pnlMenuFilters.Size = new Size(flpFoodItems.Width, 72);
+            txtSearchMenu.Location = new Point(10, 8);
+            txtSearchMenu.Width = Math.Max(394, pnlMenuFilters.ClientSize.Width - 20);
+            label63.Location = new Point(pnlMenuFilters.ClientSize.Width - 185, 47);
+            timePickUp.Location = new Point(pnlMenuFilters.ClientSize.Width - 119, 41);
         }
 
         private void LoadPointBalance()
@@ -116,6 +143,42 @@ namespace MealCal
             }
         }
 
+        private void FilterFoodItems(string category)
+        {
+            string searchText = txtSearchMenu.Text.Trim();
+
+            foreach (Control control in flpFoodItems.Controls)
+            {
+                if (control is not Panel foodCard) continue;
+
+                Label? foodNameLabel = foodCard.Controls
+                    .OfType<Label>()
+                    .Where(label => !IsPointsLabel(label.Text))
+                    .OrderBy(label => label.Top)
+                    .FirstOrDefault();
+
+                bool matchesCategory = category == "All"
+                    || string.Equals(foodCard.Tag?.ToString(), category, StringComparison.OrdinalIgnoreCase);
+                bool matchesSearch = foodNameLabel != null
+                    && foodNameLabel.Text.Contains(searchText, StringComparison.OrdinalIgnoreCase);
+
+                foodCard.Visible = matchesCategory && matchesSearch;
+            }
+        }
+
+        private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
+        {
+            string category = btnAll.BackColor == Color.OrangeRed ? "All"
+                : btnRiceMeals.BackColor == Color.OrangeRed ? "Rice Meals"
+                : btnSnacks.BackColor == Color.OrangeRed ? "Snacks"
+                : "Beverages";
+            FilterFoodItems(category);
+        }
+
+        private void label112_Click(object sender, EventArgs e) { }
+        private void label109_Click(object sender, EventArgs e) { }
+        private void label107_Click(object sender, EventArgs e) { }
+
         private int GetPointsForOrder()
         {
             int totalPoints = 0;
@@ -132,8 +195,7 @@ namespace MealCal
         // WHEN + ADD IS CLICKED
         private void AddFood_Click(object? sender, EventArgs e)
         {
-            if (sender is not Button button || button.Tag is not string foodName)
-                return;
+            if (sender is not Button button || button.Tag is not string foodName) return;
 
             try
             {
@@ -279,13 +341,12 @@ namespace MealCal
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
-        private void dgvOrderItems_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex == colRemove.Index)
-            {
-                dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
-                UpdateTotals();
-            }
+            if (e.RowIndex < 0 || e.ColumnIndex < 0
+                || dgvOrderSummary.Columns[e.ColumnIndex].Name != "colRemove") return;
+            dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+            UpdateTotals();
         }
         // CATEGORY BUTTONS
         private void SetActiveCategory(Button activeButton)
@@ -363,142 +424,78 @@ namespace MealCal
                 return;
             }
 
+            SetActiveActionButton(btnPlaceOrder);
             int pointsEarned = GetPointsForOrder();
-
             try
             {
-                using (SqlConnection con = Database.GetConnection())
+                Database.EnsureManagementTables();
+                using SqlConnection connection = Database.GetConnection();
+                connection.Open();
+                using SqlTransaction transaction = connection.BeginTransaction();
+                if (UserSession.UserId is null)
+                    throw new InvalidOperationException("Your account session expired. Sign in again before placing an order.");
+
+                int orderId;
+                using (SqlCommand createOrder = new(
+                    "INSERT dbo.PickupOrders(user_id,customer_name,customer_email,pickup_time,order_status) OUTPUT INSERTED.order_id VALUES(@user,@name,@email,@pickup,'Pending')", connection, transaction))
                 {
-                    con.Open();
-
-                    // Keep order records and stock changes together.
-                    using (SqlTransaction transaction = con.BeginTransaction())
-                    {
-                        try
-                        {
-                            int totalAmount = 0;
-                            int totalCalories = 0;
-
-                            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
-                            {
-                                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
-                                totalAmount += Convert.ToInt32(row.Cells["colPrice"].Value) * quantity;
-                                totalCalories += Convert.ToInt32(row.Cells["colCalories"].Value) * quantity;
-                            }
-
-                            // Add the order and get its new ID.
-                            string orderSql = @"
-                                DECLARE @id INT;
-                                SELECT @id = ISNULL(MAX(order_id), 0) + 1
-                                FROM dbo.Orders WITH (UPDLOCK, HOLDLOCK);
-
-                                INSERT INTO dbo.Orders
-                                    (order_id, user_id, order_date, pickup_time,
-                                     total_amount, total_calories, order_status)
-                                VALUES
-                                    (@id, @userId, @date, @pickupTime,
-                                     @amount, @calories, 'Pending');
-
-                                SELECT @id;";
-
-                            int orderId;
-                            using (SqlCommand cmd = new SqlCommand(orderSql, con, transaction))
-                            {
-                                cmd.Parameters.AddWithValue("@userId", userId);
-                                cmd.Parameters.AddWithValue("@date", DateTime.Today);
-                                cmd.Parameters.AddWithValue("@pickupTime",
-                                    timePickUp.Value.ToString("hh:mm tt"));
-                                cmd.Parameters.AddWithValue("@amount", totalAmount);
-                                cmd.Parameters.AddWithValue("@calories", totalCalories);
-                                orderId = Convert.ToInt32(cmd.ExecuteScalar());
-                            }
-
-                            if (pointsEarned > 0)
-                            {
-                                string pointsSql = @"
-                                    DECLARE @transactionId INT;
-                                    SELECT @transactionId = ISNULL(MAX(transaction_id), 0) + 1
-                                    FROM dbo.PointTransactions WITH (UPDLOCK, HOLDLOCK);
-                                    INSERT INTO dbo.PointTransactions
-                                        (transaction_id, user_id, reward_id, points,
-                                         transaction_type, transaction_date)
-                                    VALUES
-                                        (@transactionId, @userId, NULL, @points,
-                                         'Earned', @date);";
-
-                                using (SqlCommand cmd = new SqlCommand(pointsSql, con, transaction))
-                                {
-                                    cmd.Parameters.AddWithValue("@userId", userId);
-                                    cmd.Parameters.AddWithValue("@points", pointsEarned);
-                                    cmd.Parameters.AddWithValue("@date", DateTime.Today);
-                                    cmd.ExecuteNonQuery();
-                                }
-                            }
-
-                            // Add each item and reduce its inventory stock.
-                            foreach (DataGridViewRow row in dgvOrderSummary.Rows)
-                            {
-                                int menuItemId = Convert.ToInt32(row.Tag);
-                                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
-                                int price = Convert.ToInt32(row.Cells["colPrice"].Value);
-                                int calories = Convert.ToInt32(row.Cells["colCalories"].Value);
-
-                                string stockSql = @"
-                                    UPDATE dbo.Inventory
-                                    SET stock_quantity = stock_quantity - @quantity
-                                    WHERE menu_item_id = @menuItemId
-                                      AND stock_quantity >= @quantity
-                                      AND EXISTS (
-                                          SELECT 1 FROM dbo.MenuItems
-                                          WHERE menu_item_id = @menuItemId
-                                            AND availability = 'Available'
-                                      );";
-
-                                using (SqlCommand cmd = new SqlCommand(stockSql, con, transaction))
-                                {
-                                    cmd.Parameters.AddWithValue("@menuItemId", menuItemId);
-                                    cmd.Parameters.AddWithValue("@quantity", quantity);
-                                    if (cmd.ExecuteNonQuery() != 1)
-                                        throw new Exception("Not enough stock for one of the items.");
-                                }
-
-                                string itemSql = @"
-                                    DECLARE @itemId INT;
-                                    SELECT @itemId = ISNULL(MAX(order_item_id), 0) + 1
-                                    FROM dbo.OrderItems WITH (UPDLOCK, HOLDLOCK);
-
-                                    INSERT INTO dbo.OrderItems
-                                        (order_item_id, order_id, menu_item_id,
-                                         quantity, price, calories)
-                                    VALUES
-                                        (@itemId, @orderId, @menuItemId,
-                                         @quantity, @price, @calories);";
-
-                                using (SqlCommand cmd = new SqlCommand(itemSql, con, transaction))
-                                {
-                                    cmd.Parameters.AddWithValue("@orderId", orderId);
-                                    cmd.Parameters.AddWithValue("@menuItemId", menuItemId);
-                                    cmd.Parameters.AddWithValue("@quantity", quantity);
-                                    cmd.Parameters.AddWithValue("@price", price);
-                                    cmd.Parameters.AddWithValue("@calories", calories);
-                                    cmd.ExecuteNonQuery();
-                                }
-                            }
-
-                            transaction.Commit();
-                        }
-                        catch
-                        {
-                            transaction.Rollback();
-                            throw;
-                        }
-                    }
+                    createOrder.Parameters.AddWithValue("@user", UserSession.UserId.Value);
+                    createOrder.Parameters.AddWithValue("@name", UserSession.FullName);
+                    createOrder.Parameters.AddWithValue("@email", UserSession.Email);
+                    createOrder.Parameters.AddWithValue("@pickup", timePickUp.Value);
+                    orderId = Convert.ToInt32(createOrder.ExecuteScalar());
                 }
+                foreach (DataGridViewRow row in dgvOrderSummary.Rows)
+                {
+                    int menuItemId = Convert.ToInt32(row.Tag);
+                    string itemName = Convert.ToString(row.Cells["colItem"].Value) ?? "Meal";
+                    int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                    decimal unitPrice = Convert.ToDecimal(row.Cells["colPrice"].Value);
 
+                    using (SqlCommand updateStock = new(
+                        "UPDATE dbo.Inventory SET stock_quantity=stock_quantity-@qty WHERE menu_item_id=@id AND stock_quantity>=@qty", connection, transaction))
+                    {
+                        updateStock.Parameters.AddWithValue("@qty", quantity);
+                        updateStock.Parameters.AddWithValue("@id", menuItemId);
+                        if (updateStock.ExecuteNonQuery() != 1)
+                            throw new InvalidOperationException($"There is not enough stock for {itemName}. Please review your order.");
+                    }
+                    using (SqlCommand updateAvailability = new("UPDATE dbo.MenuItems SET availability=CASE WHEN (SELECT stock_quantity FROM dbo.Inventory WHERE menu_item_id=@id)=0 THEN 'Sold Out' ELSE 'Available' END WHERE menu_item_id=@id", connection, transaction))
+                    {
+                        updateAvailability.Parameters.AddWithValue("@id", menuItemId);
+                        updateAvailability.ExecuteNonQuery();
+                    }
+
+                    using (SqlCommand saveItem = new(
+                        "INSERT dbo.PickupOrderItems(order_id,menu_item_id,item_name,quantity,unit_price,calories) VALUES(@order,@menu,@item,@qty,@price,@calories)", connection, transaction))
+                    {
+                        saveItem.Parameters.AddWithValue("@order", orderId);
+                        saveItem.Parameters.AddWithValue("@menu", menuItemId);
+                        saveItem.Parameters.AddWithValue("@item", itemName);
+                        saveItem.Parameters.AddWithValue("@qty", quantity);
+                        saveItem.Parameters.AddWithValue("@price", unitPrice);
+                        saveItem.Parameters.AddWithValue("@calories", Convert.ToInt32(row.Cells["colCalories"].Value));
+                        saveItem.ExecuteNonQuery();
+                    }
+
+                    using SqlCommand saveSale = new(
+                        "INSERT dbo.Sales(user_id,order_id,customer_name,item_name,quantity,unit_price,calories,payment_status) VALUES(@user,@order,@customer,@item,@qty,@price,@calories,'Pending')", connection, transaction);
+                    saveSale.Parameters.AddWithValue("@user", UserSession.UserId.Value);
+                    saveSale.Parameters.AddWithValue("@order", orderId);
+                    saveSale.Parameters.AddWithValue("@customer", UserSession.FullName);
+                    saveSale.Parameters.AddWithValue("@item", itemName);
+                    saveSale.Parameters.AddWithValue("@qty", quantity);
+                    saveSale.Parameters.AddWithValue("@price", unitPrice);
+                    saveSale.Parameters.AddWithValue("@calories", Convert.ToInt32(row.Cells["colCalories"].Value));
+                    saveSale.ExecuteNonQuery();
+                }
+                Database.RecordPointTransaction(connection, transaction, UserSession.UserId.Value,
+                    pointsEarned, "Earned");
+                transaction.Commit();
                 currentPointBalance += pointsEarned;
                 dgvOrderSummary.Rows.Clear();
                 UpdateTotals();
-                MessageBox.Show("Order placed and inventory updated. You earned " + pointsEarned + " points.");
+                MessageBox.Show(this, $"Order #{orderId} has been sent to the pick-up queue.", "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -558,10 +555,6 @@ namespace MealCal
 
         }
 
-        private void label107_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }
         
