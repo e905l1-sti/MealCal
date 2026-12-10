@@ -143,6 +143,21 @@ namespace MealCal
             foreach (Control child in pnlAnnouncements.Controls)
                 if (child is Panel panel && panel != pnlAnnouncements)
                     panel.Width = rightWidth - 30;
+            // Keep announcement text inside its panel
+            foreach (Control child in pnlAnnouncements.Controls)
+            {
+                if (child is Panel panel && panel != pnlAnnouncements)
+                {
+                    foreach (Control item in panel.Controls)
+                    {
+                        if (item is Label lbl)
+                        {
+                            lbl.MaximumSize = new Size(panel.Width - 90, 0);
+                            lbl.AutoSize = true;
+                        }
+                    }
+                }
+            }
             if (pnlLowStockAlert.Controls.OfType<Label>().FirstOrDefault() is Label stockLabel)
                 stockLabel.Width = rightWidth - 78;
             if (pnlAnnouncement.Controls.OfType<Label>().FirstOrDefault() is Label announcementLabel)

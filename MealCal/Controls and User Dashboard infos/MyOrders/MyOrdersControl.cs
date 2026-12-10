@@ -344,42 +344,87 @@ namespace MealCal
 
         private void ApplyResponsiveLayout()
         {
-            int width = Math.Max(Width, 1070);
-            int height = Math.Max(Height, 690);
-            int rightWidth = Math.Min(405, Math.Max(350, (int)(width * 0.28)));
-            int leftWidth = Math.Max(611, width - 40 - 20 - rightWidth);
+            int width = ClientSize.Width;
+            int height = ClientSize.Height;
+
+            int margin = 20;
+            int gap = 20;
+
+            int rightWidth = Math.Min(405, Math.Max(300, (int)(width * 0.30)));
+            int leftWidth = width - (margin * 2) - gap - rightWidth;
+
+            if (leftWidth < 300)
+            {
+                rightWidth = Math.Max(250, width - (margin * 2) - gap - 300);
+                leftWidth = width - (margin * 2) - gap - rightWidth;
+            }
+
             lblOrderTitle.Location = new Point(20, 14);
             lblOrderDescription.Location = new Point(20, 55);
+
             btnActiveOrders.Location = new Point(20, 95);
             btnOrderHistory.Location = new Point(206, 95);
+
+            // Active Order
             pnlOrderProgress.Location = new Point(20, 143);
-            pnlOrderProgress.Size = new Size(leftWidth, Math.Max(399, height - 243));
+            pnlOrderProgress.Size = new Size(leftWidth, Math.Max(250, height - 243));
+
+            // Pickup Reminder
             pnlPickupReminder.Location = new Point(20, pnlOrderProgress.Bottom + 6);
             pnlPickupReminder.Size = new Size(leftWidth, 75);
             label12.Width = leftWidth - 42;
+
+            // Order items
             dgvOrderItems.Width = leftWidth - 52;
+
+            // Order totals
             label8.Location = new Point(20, 308);
             lblTotalCalories.Location = new Point(label8.Right + 5, 308);
 
-            int itemSummaryWidth = label9.Width + lblTotalItems.Width + 5;
-            int itemSummaryX = Math.Max(lblTotalCalories.Right + 24, (leftWidth - itemSummaryWidth) / 2);
-            label9.Location = new Point(itemSummaryX, 308);
+            label9.Location = new Point(leftWidth / 2 - 40, 308);
             lblTotalItems.Location = new Point(label9.Right + 5, 308);
 
-            int amountSummaryWidth = label10.Width + lblAmount.Width + 5;
-            label10.Location = new Point(Math.Max(label9.Right + lblTotalItems.Width + 28, leftWidth - amountSummaryWidth - 15), 308);
+            label10.Location = new Point(leftWidth - 125, 308);
             lblAmount.Location = new Point(label10.Right + 5, 308);
-            btnCancelOrder.Location = new Point(Math.Max(306, leftWidth - 305), 352);
-            button1.Location = new Point(Math.Max(437, leftWidth - 174), 352);
-            pnlCalorieRewards.Location = new Point(40 + leftWidth, 143);
-            pnlCalorieRewards.Size = new Size(rightWidth, Math.Max(480, height - 243));
+
+            // Action buttons
+            btnCancelOrder.Location = new Point(leftWidth - 304, 352);
+            button1.Location = new Point(leftWidth - 173, 352);
+
+            // Calorie and Rewards Recap
+            pnlCalorieRewards.Location = new Point(20 + leftWidth + gap, 143);
+            pnlCalorieRewards.Size = new Size(rightWidth, Math.Max(250, height - 243));
+
             panel1.Width = rightWidth - 42;
             panel2.Width = rightWidth - 42;
             panel3.Width = rightWidth - 42;
+
             prgDailyCalories.Width = rightWidth - 76;
+
+            // Today's Calories
+            lblTodaysCalories.Location = new Point(
+                panel1.ClientSize.Width - lblTodaysCalories.Width - 10, 8);
+
+            // Points from this order
+            lblPointsFromOrder.Location = new Point(
+                panel2.ClientSize.Width - lblPointsFromOrder.Width - 10, 12);
+
+            // Pickup reminder message
+            label19.AutoSize = false;
+            label19.Location = new Point(10, 16);
+            label19.Width = panel3.ClientSize.Width - 20;
+            label19.TextAlign = ContentAlignment.MiddleCenter;
+            label19.AutoEllipsis = true;
+
+            // Order history
             historyGrid.Location = new Point(12, 48);
-            historyGrid.Size = new Size(leftWidth - 24, Math.Max(320, pnlOrderProgress.Height - 60));
-            if (IsHandleCreated) Invalidate();
+            historyGrid.Size = new Size(
+                leftWidth - 24,
+                Math.Max(200, pnlOrderProgress.Height - 60)
+            );
+
+            if (IsHandleCreated)
+                Invalidate();
         }
     }
 }

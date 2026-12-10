@@ -1169,10 +1169,10 @@
             label34.ForeColor = Color.DarkSlateGray;
             label34.Location = new Point(71, 6);
             label34.Name = "label34";
-            label34.Size = new Size(213, 100);
+            label34.Size = new Size(213, 109);
             label34.TabIndex = 17;
             label34.Text = "Canteen Announcement: New healthy meal options are now available! Try our grilled and low-calorie meals";
-            label34.TextAlign = ContentAlignment.MiddleLeft;
+            label34.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlLowStockAlert
             // 

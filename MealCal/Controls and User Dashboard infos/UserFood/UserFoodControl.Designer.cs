@@ -534,7 +534,7 @@
             pnlOrderSummary.Controls.Add(lblItemsTotal);
             pnlOrderSummary.Controls.Add(dgvOrderSummary);
             pnlOrderSummary.Controls.Add(label60);
-            pnlOrderSummary.Location = new Point(692, 69);
+            pnlOrderSummary.Location = new Point(524, 69);
             pnlOrderSummary.Name = "pnlOrderSummary";
             pnlOrderSummary.Size = new Size(439, 1592);
             pnlOrderSummary.TabIndex = 11;
@@ -891,6 +891,7 @@
             // 
             flpFoodItems.AutoScroll = true;
             flpFoodItems.BackColor = Color.White;
+            flpFoodItems.BorderStyle = BorderStyle.FixedSingle;
             flpFoodItems.Controls.Add(panel2);
             flpFoodItems.Controls.Add(panel3);
             flpFoodItems.Controls.Add(panel4);
@@ -1327,7 +1328,6 @@
             lblPointsCornsilog.TabIndex = 20;
             lblPointsCornsilog.Text = "6 pts";
             lblPointsCornsilog.TextAlign = ContentAlignment.MiddleCenter;
-            lblPointsCornsilog.Click += label109_Click;
             // 
             // pictureBox87
             // 
@@ -4400,6 +4400,7 @@
             panel1.Name = "panel1";
             panel1.Size = new Size(655, 100);
             panel1.TabIndex = 23;
+            panel1.Visible = false;
             // 
             // UserFoodControl
             // 
@@ -4586,7 +4587,6 @@
         private Label lblPickUpTime;
         private Button btnPlaceOrder;
         private FlowLayoutPanel flpFoodItems;
-        private Panel panel1;
         private Panel panel2;
         private PictureBox pictureBox80;
         private Label label241;
@@ -4858,5 +4858,6 @@
         private Label lblPointsZestoJuice;
         private Label lblPointsC2GreenTea;
         private Label label142;
+        private Panel panel1;
     }
 }

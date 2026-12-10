@@ -32,6 +32,8 @@ namespace MealCal
             timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
             timePickUp.ShowUpDown = true;
+            timePickUp.ValueChanged += timePickUp_ValueChanged;
+            lblPickUpTime.Text = timePickUp.Value.ToString("hh:mm tt");
 
             ConnectAddButtons();
             LoadPointBalance();
@@ -103,20 +105,25 @@ namespace MealCal
 
         private void LayoutOrderPage()
         {
-            int layoutWidth = Math.Max(1156, Width);
-            int layoutHeight = Math.Max(560, Height);
-            AutoScroll = true;
-            AutoScrollMinSize = new Size(layoutWidth > Width ? layoutWidth : 0, 0);
+            int layoutWidth = ClientSize.Width;
+            int layoutHeight = Math.Max(560, ClientSize.Height);
 
-            pnlOrderSummary.Anchor = AnchorStyles.Top | AnchorStyles.Right | AnchorStyles.Bottom;
-            pnlOrderSummary.Location = new Point(layoutWidth - pnlOrderSummary.Width - 20, 69);
-            pnlOrderSummary.Height = Math.Max(540, layoutHeight - 82);
+            AutoScroll = false;
+            AutoScrollMinSize = Size.Empty;
+
+            pnlOrderSummary.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+
+            pnlOrderSummary.Location = new Point(
+                layoutWidth - pnlOrderSummary.Width - 20,pnlMenuFilters.Top
+                );
+
+            pnlOrderSummary.Height = flpFoodItems.Bottom - pnlMenuFilters.Top;
 
             flpFoodItems.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             flpFoodItems.AutoScroll = true;
             flpFoodItems.Size = new Size(
-                Math.Max(655, pnlOrderSummary.Left - 42),
-                Math.Max(300, layoutHeight - 170));
+                    Math.Max(200, pnlOrderSummary.Left - flpFoodItems.Left - 20),
+                    Math.Max(300, layoutHeight - 170));
 
             // Span the full menu column with a defined filter box, ending just
             // before the fixed order summary instead of stopping at the time picker.
@@ -190,6 +197,11 @@ namespace MealCal
                     totalPoints += points * quantity;
             }
             return totalPoints;
+        }
+
+        private void timePickUp_ValueChanged(object sender, EventArgs e)
+        {
+            lblPickUpTime.Text = timePickUp.Value.ToString("hh:mm tt");
         }
 
         // WHEN + ADD IS CLICKED
@@ -501,58 +513,6 @@ namespace MealCal
             {
                 MessageBox.Show("Order was not placed: " + ex.Message);
             }
-        }
-
-        private void FilterFoodItems(string category)
-        {
-            string searchText = txtSearchMenu.Text.Trim();
-
-            foreach (Control control in flpFoodItems.Controls)
-            {
-                if (control is Panel foodCard)
-                {
-                    Label? foodNameLabel = foodCard.Controls
-                        .OfType<Label>()
-                        .Where(label => !IsPointsLabel(label.Text))
-                        .OrderBy(label => label.Top)
-                        .FirstOrDefault();
-
-                    bool matchesCategory =
-                        category == "All" ||
-                        string.Equals(
-                            foodCard.Tag?.ToString(),
-                            category,
-                            StringComparison.OrdinalIgnoreCase);
-
-                    bool matchesSearch =
-                        foodNameLabel != null &&
-                        foodNameLabel.Text.Contains(
-                            searchText,
-                            StringComparison.OrdinalIgnoreCase);
-
-                    foodCard.Visible = matchesCategory && matchesSearch;
-                }
-            }
-        }
-        
-        private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
-        {
-            FilterFoodItems(
-                btnAll.BackColor == Color.OrangeRed ? "All" :
-                btnRiceMeals.BackColor == Color.OrangeRed ? "Rice Meals" :
-                btnSnacks.BackColor == Color.OrangeRed ? "Snacks" :
-                "Beverages"
-                );
-        }
-
-        private void label112_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void label109_Click(object sender, EventArgs e)
-        {
-
         }
 
     }

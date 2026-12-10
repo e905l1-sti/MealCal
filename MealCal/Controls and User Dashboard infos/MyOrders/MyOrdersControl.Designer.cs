@@ -625,7 +625,7 @@
             lblTodaysCalories.BackColor = Color.Transparent;
             lblTodaysCalories.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTodaysCalories.ForeColor = Color.OrangeRed;
-            lblTodaysCalories.Location = new Point(235, 8);
+            lblTodaysCalories.Location = new Point(210, 8);
             lblTodaysCalories.Name = "lblTodaysCalories";
             lblTodaysCalories.Size = new Size(85, 25);
             lblTodaysCalories.TabIndex = 37;
