@@ -216,6 +216,7 @@ namespace MealCal
                 using (SqlConnection connection = Database.GetConnection())
                 {
                     connection.Open();
+                    PasswordSecurity.EnsureMigrated(connection);
 
                     using (SqlTransaction transaction =
                            connection.BeginTransaction())
@@ -261,7 +262,7 @@ namespace MealCal
                         {
                             insertCommand.Parameters.AddWithValue("@name", fullName);
                             insertCommand.Parameters.AddWithValue("@email", email);
-                            insertCommand.Parameters.AddWithValue("@password", password);
+                            insertCommand.Parameters.AddWithValue("@password", PasswordSecurity.Hash(password));
 
                             insertCommand.ExecuteNonQuery();
                         }

@@ -16,6 +16,25 @@ namespace MealCal
             return new SqlConnection(connectionString);
         }
 
+        public static void SaveInventory(SqlConnection connection, SqlTransaction transaction, int menuItemId, int stock, int lowStockLevel)
+        {
+            using var command = new SqlCommand(@"
+                IF EXISTS(SELECT 1 FROM dbo.Inventory WITH (UPDLOCK,HOLDLOCK) WHERE menu_item_id=@id)
+                    UPDATE dbo.Inventory SET stock_quantity=@stock,low_stock_level=@low WHERE menu_item_id=@id;
+                ELSE IF COLUMNPROPERTY(OBJECT_ID('dbo.Inventory'),'inventory_id','IsIdentity') = 0
+                BEGIN
+                    DECLARE @inventoryId INT;
+                    SELECT @inventoryId=ISNULL(MAX(inventory_id),0)+1 FROM dbo.Inventory WITH (UPDLOCK,HOLDLOCK);
+                    INSERT dbo.Inventory(inventory_id,menu_item_id,stock_quantity,low_stock_level) VALUES(@inventoryId,@id,@stock,@low);
+                END
+                ELSE
+                    INSERT dbo.Inventory(menu_item_id,stock_quantity,low_stock_level) VALUES(@id,@stock,@low);", connection, transaction);
+            command.Parameters.AddWithValue("@id", menuItemId);
+            command.Parameters.AddWithValue("@stock", stock);
+            command.Parameters.AddWithValue("@low", lowStockLevel);
+            command.ExecuteNonQuery();
+        }
+
         public static int GetDailyCalorieTarget(SqlConnection connection, int userId)
         {
             const string sql = @"
@@ -68,6 +87,8 @@ BEGIN
     );
 END;";
             const string orderSql = @"
+IF COL_LENGTH('dbo.Users','contact_number') IS NULL ALTER TABLE dbo.Users ADD contact_number NVARCHAR(40) NULL;
+IF COL_LENGTH('dbo.Users','profile_photo') IS NULL ALTER TABLE dbo.Users ADD profile_photo VARBINARY(MAX) NULL;
 IF COL_LENGTH('dbo.Feedback','user_id') IS NULL ALTER TABLE dbo.Feedback ADD user_id INT NULL;
 IF COL_LENGTH('dbo.Feedback','order_id') IS NULL ALTER TABLE dbo.Feedback ADD order_id INT NULL;
 IF COL_LENGTH('dbo.Feedback','feedback_status') IS NULL ALTER TABLE dbo.Feedback ADD feedback_status NVARCHAR(20) NOT NULL CONSTRAINT DF_Feedback_Status DEFAULT 'Unread';
@@ -93,6 +114,8 @@ BEGIN
         order_status NVARCHAR(30) NOT NULL DEFAULT 'Pending'
     );
 END;
+IF COL_LENGTH('dbo.PickupOrders','reward_points') IS NULL ALTER TABLE dbo.PickupOrders ADD reward_points INT NULL;
+IF COL_LENGTH('dbo.PickupOrders','reward_awarded') IS NULL ALTER TABLE dbo.PickupOrders ADD reward_awarded BIT NOT NULL CONSTRAINT DF_PickupOrders_RewardAwarded DEFAULT 0;
 IF OBJECT_ID('dbo.PickupOrderItems','U') IS NULL
 BEGIN
     CREATE TABLE dbo.PickupOrderItems (
@@ -154,6 +177,48 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_PickupOrders_UserStatus'
             command.ExecuteNonQuery();
             using SqlCommand orders = new(orderSql, connection);
             orders.ExecuteNonQuery();
+        }
+
+        // Existing orders have NULL reward_points because their points were handled by older versions.
+        // New orders award exactly once, only after a successful pick-up.
+        public static void AwardPickupPoints(SqlConnection connection, SqlTransaction transaction, int orderId)
+        {
+            int? userId = null; int points = 0;
+            using (var select = new SqlCommand(@"
+                SELECT user_id,reward_points FROM dbo.PickupOrders WITH (UPDLOCK,HOLDLOCK)
+                WHERE order_id=@order AND order_status='Completed' AND reward_awarded=0 AND reward_points IS NOT NULL", connection, transaction))
+            {
+                select.Parameters.AddWithValue("@order", orderId);
+                using var reader = select.ExecuteReader();
+                if (!reader.Read()) return;
+                if (!reader.IsDBNull(0)) userId=Convert.ToInt32(reader[0]);
+                points = Convert.ToInt32(reader[1]);
+            }
+            if (userId.HasValue && points > 0) RecordPointTransaction(connection,transaction,userId.Value,points,"Earned");
+            using var mark = new SqlCommand("UPDATE dbo.PickupOrders SET reward_awarded=1 WHERE order_id=@order", connection, transaction);
+            mark.Parameters.AddWithValue("@order", orderId);
+            mark.ExecuteNonQuery();
+        }
+
+        public static void EnsureRewardCatalog(SqlConnection connection)
+        {
+            using var transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
+            using var command = new SqlCommand(@"
+                IF NOT EXISTS(SELECT 1 FROM dbo.Rewards WITH (UPDLOCK,HOLDLOCK))
+                BEGIN
+                    DECLARE @cost INT = ISNULL((SELECT TRY_CONVERT(INT,setting_value) FROM dbo.SystemSettings WHERE setting_key='RedemptionCost'),100);
+                    IF @cost<=0 SET @cost=100;
+                    IF COLUMNPROPERTY(OBJECT_ID('dbo.Rewards'),'reward_id','IsIdentity')=1
+                        INSERT dbo.Rewards(reward_name,points_required) VALUES('Pork Tonkatsu',@cost);
+                    ELSE
+                    BEGIN
+                        DECLARE @id INT;
+                        SELECT @id=ISNULL(MAX(reward_id),0)+1 FROM dbo.Rewards WITH (UPDLOCK,HOLDLOCK);
+                        INSERT dbo.Rewards(reward_id,reward_name,points_required) VALUES(@id,'Pork Tonkatsu',@cost);
+                    END
+                END", connection, transaction);
+            command.ExecuteNonQuery();
+            transaction.Commit();
         }
 
         public static void RecordPointTransaction(SqlConnection connection, SqlTransaction transaction,

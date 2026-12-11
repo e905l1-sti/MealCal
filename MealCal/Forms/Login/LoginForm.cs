@@ -57,21 +57,20 @@ namespace MealCal
                 using (SqlConnection con = Database.GetConnection())
                 {
                     con.Open();
+                    PasswordSecurity.EnsureMigrated(con);
 
                     // Keep the signed-in account identity for orders and feedback.
                     string query = @"
-                SELECT user_id, role_id, full_name, email
-                FROM Users
-                WHERE email = @email
-                AND password_hash = @password";
+                SELECT user_id, role_id, full_name, email, password_hash
+                FROM dbo.Users
+                WHERE email = @email";
 
                     using (SqlCommand cmd = new SqlCommand(query, con))
                     {
                         cmd.Parameters.AddWithValue("@email", email);
-                        cmd.Parameters.AddWithValue("@password", password);
 
                         using SqlDataReader reader = cmd.ExecuteReader();
-                        if (!reader.Read())
+                        if (!reader.Read() || !PasswordSecurity.Verify(password, reader["password_hash"] as string))
                         {
                             MessageBox.Show("Invalid email or password.");
                             return;
