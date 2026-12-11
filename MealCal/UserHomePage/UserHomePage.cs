@@ -11,37 +11,17 @@ namespace MealCal
         private DateTime calorieToastDate = DateTime.Today;
         private int lastCalorieToastStage;
 
+        // Initializes student navigation, notifications and the Home page.
         public UserHomePage(int userId)
         {
             this.userId = userId;
             InitializeComponent();
-            AutoSize = false;
-            Resize += UserHomePage_Resize;
-            pnlFoodContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            pnlProfile.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            ResizeFoodContent();
             btnLogout.Click += btnLogout_Click;
 
             lblUserName.Text = string.IsNullOrWhiteSpace(UserSession.FullName)
                 ? "Student" : UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 1 ? "Student" : "Role";
-            LayoutProfileLabels();
 
-            pnlToastNotifications.Anchor =
-                AnchorStyles.Top | AnchorStyles.Right;
-
-            pnlToastNotifications.Location = new Point(
-                this.ClientSize.Width - pnlToastNotifications.Width - 15,
-                pnlProfile.Bottom + 8
-            );
-
-            pnlToastNotifications.Visible = false;
-            pnlToastNotifications.BackColor = Color.White;
-            pnlToastNotifications.BorderStyle = BorderStyle.None;
-            lblToastTitle.Size = new Size(285, 28);
-            lblToastMessage.Size = new Size(310, 35);
-
-            toastTimer.Interval = 3500;
             toastTimer.Stop();
 
             pnlToastNotifications.Paint -= pnlToastNotifications_Paint;
@@ -59,7 +39,7 @@ namespace MealCal
             pnlToastNotifications.BringToFront();
         }
 
-        // SHOW TOAST NOTIFICATION
+        // Displays a timed notification with the appropriate urgency color.
         public void ShowToast(
             string title,
             string message,
@@ -82,6 +62,7 @@ namespace MealCal
             toastTimer.Start();
         }
 
+        // Shows a notification when the configured calorie status changes.
         public void NotifyDailyCalorieStatus(int consumedCalories, int dailyGoal)
         {
             if (dailyGoal <= 0 || userId <= 0 || !IsCalorieGoalWarningEnabled()) return;
@@ -111,6 +92,7 @@ namespace MealCal
                     isUrgent: true);
         }
 
+        // Queries the current calorie status and passes it to the notification check.
         public void RefreshDailyCalorieStatus()
         {
             if (userId <= 0) return;
@@ -140,6 +122,7 @@ namespace MealCal
             }
         }
 
+        // Reads whether the signed-in student enabled calorie notifications.
         private bool IsCalorieGoalWarningEnabled()
         {
             try
@@ -158,7 +141,7 @@ namespace MealCal
             }
         }
 
-        // DRAW TOAST BORDER
+        // Draws the notification border using the current urgency color.
         private void pnlToastNotifications_Paint(
             object? sender, PaintEventArgs e)
         {
@@ -174,94 +157,56 @@ namespace MealCal
             }
         }
 
-        // HIDE TOAST AFTER 3.5 SECONDS
+        // Stops the timer and hides the notification after its display time.
         private void toastTimer_Tick(object? sender, EventArgs e)
         {
             toastTimer.Stop();
             pnlToastNotifications.Visible = false;
         }
 
-        // CLOSE TOAST
+        // Dismisses the notification immediately.
         private void btnToastClose_Click(object? sender, EventArgs e)
         {
             toastTimer.Stop();
             pnlToastNotifications.Visible = false;
         }
 
-        // SWITCH PAGES
-        private void UserHomePage_Resize(object? sender, EventArgs e) => ResizeFoodContent();
-
-        private void ResizeFoodContent()
-        {
-            int left = pnlSidebar.Right;
-            int top = pnlProfile.Bottom;
-            pnlFoodContent.Location = new Point(left, top);
-            pnlFoodContent.Size = new Size(
-                Math.Max(1, ClientSize.Width - left),
-                Math.Max(1, ClientSize.Height - top));
-            LayoutProfileLabels();
-            pnlToastNotifications.Location = new Point(
-                Math.Max(left + 10, ClientSize.Width - pnlToastNotifications.Width - 15),
-                top + 8);
-        }
-
-        private void LayoutProfileLabels()
-        {
-            int right = pnlProfile.ClientSize.Width - 24;
-            lblUserName.Location = new Point(Math.Max(8, right - lblUserName.Width), 8);
-            lblUserRole.Location = new Point(Math.Max(8, right - lblUserRole.Width), 27);
-        }
-
+        // Refreshes the username and role from the current session.
         public void RefreshUserIdentity()
         {
             lblUserName.Text = string.IsNullOrWhiteSpace(UserSession.FullName) ? "Student" : UserSession.FullName;
             lblUserRole.Text = "Student";
-            LayoutProfileLabels();
         }
 
+        // Replaces the visible student page while preserving its intended layout.
         private void LoadPage(UserControl page)
         {
             pnlFoodContent.SuspendLayout();
             pnlFoodContent.Controls.Clear();
 
-            if (page is UserFoodControl or HomeControl or RewardsControl)
-            {
-                // Use the page size configured in its Designer.
-                page.Dock = DockStyle.None;
-                page.Location = Point.Empty;
-            }
-            else if (page is MyOrdersControl
-                or CalorieTrackerControl or FeedbackControl or ProfileControl)
-            {
-                page.Dock = DockStyle.None;
-                page.Size = new Size(1170, 690);
-                page.Location = Point.Empty;
-            }
-            else
-            {
-                page.Dock = DockStyle.Fill;
-            }
+            // The size and layout of every student page belong to its Designer.
+            page.Location = Point.Empty;
             pnlFoodContent.Controls.Add(page);
             pnlFoodContent.Visible = true;
 
             pnlFoodContent.ResumeLayout();
         }
 
-        // HOME
+        // Opens the Home dashboard and highlights the Home button.
         private void btnHome_Click(object sender, EventArgs e)
         {
             LoadPage(new HomeControl());
             SetActiveButton(btnHome);
         }
 
-        // ORDER FOOD
+        // Opens the food ordering page and highlights its navigation button.
         private void btnOrderFood_Click_1(object sender, EventArgs e)
         {
             LoadPage(new UserFoodControl(userId));
             SetActiveButton(btnOrderFood);
         }
 
-        // SIDEBAR BUTTON STYLING
+        // Highlights the active sidebar button and restores the other buttons to normal.
         private void SetActiveButton(Button activeButton)
         {
             Button[] buttons =
@@ -289,7 +234,6 @@ namespace MealCal
                 );
             }
 
-
             // Highlight selected button
             activeButton.BackColor = Color.OrangeRed;
             activeButton.ForeColor = Color.White;
@@ -301,42 +245,42 @@ namespace MealCal
             );
             }
 
-        // MY ORDERS
+        // Opens the student's orders page.
         private void btnMyOrders_Click(object sender, EventArgs e)
         {
             LoadPage(new MyOrdersControl());
             SetActiveButton(btnMyOrders);
         }
 
-        // CALORIE TRACKER
+        // Opens the calorie tracker page.
         private void btnCalorieTracker_Click(object sender, EventArgs e)
         {
             LoadPage(new CalorieTrackerControl(userId));
             SetActiveButton(btnCalorieTracker);
         }
 
-        // REWARDS
+        // Opens the rewards page.
         private void btnRewards_Click(object sender, EventArgs e)
         {
             LoadPage(new RewardsControl(userId));
             SetActiveButton(btnRewards);
         }
 
-        // FEEDBACK
+        // Opens the feedback page.
         private void btnFeedback_Click(object sender, EventArgs e)
         {
             LoadPage(new FeedbackControl());
             SetActiveButton(btnFeedback);
         }
 
-        // PROFILE
+        // Opens the student profile and preferences page.
         private void btnProfile_Click(object sender, EventArgs e)
         {
             LoadPage(new ProfileControl());
             SetActiveButton(btnProfile);
         }
 
-        // LOGOUT
+        // Confirms logout, ends the session and returns to the login screen.
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -354,7 +298,9 @@ namespace MealCal
             }
         }
 
+        // Opens food ordering; the overload also adds a featured meal to the cart.
         public void NavigateToOrderFood() => btnOrderFood_Click_1(btnOrderFood, EventArgs.Empty);
+        // Opens food ordering; the overload also adds a featured meal to the cart.
         public void NavigateToOrderFood(string featuredFoodName)
         {
             var orderPage = new UserFoodControl(userId);
@@ -362,14 +308,19 @@ namespace MealCal
             SetActiveButton(btnOrderFood);
             orderPage.AddFeaturedFoodToOrder(featuredFoodName);
         }
+        // Lets another student page open the calorie tracker.
         public void NavigateToCalories() => btnCalorieTracker_Click(btnCalorieTracker, EventArgs.Empty);
+        // Lets another student page open the rewards page.
         public void NavigateToRewards() => btnRewards_Click(btnRewards, EventArgs.Empty);
+        // Lets another student page open the feedback page.
         public void NavigateToFeedback() => btnFeedback_Click(btnFeedback, EventArgs.Empty);
 
+        // Reserved click handler for the notification title; no additional action.
         private void lblToastTittle_Click(object sender, EventArgs e)
         {
         }
 
+        // Reserved handler for the order menu item click.
         private void menuStripOrder_ItemClicked(
             object sender, ToolStripItemClickedEventArgs e)
         {

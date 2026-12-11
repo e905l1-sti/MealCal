@@ -289,25 +289,31 @@
             // 
             // lblUserRole
             // 
-            lblUserRole.AutoSize = true;
+            lblUserRole.AutoSize = false;
             lblUserRole.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblUserRole.ForeColor = Color.Gray;
             lblUserRole.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserRole.Location = new Point(1103, 25);
+            lblUserRole.Location = new Point(300, 27);
+            lblUserRole.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblUserRole.TextAlign = ContentAlignment.MiddleRight;
+            lblUserRole.AutoEllipsis = true;
             lblUserRole.Name = "lblUserRole";
-            lblUserRole.Size = new Size(30, 13);
+            lblUserRole.Size = new Size(844, 13);
             lblUserRole.TabIndex = 12;
             lblUserRole.Text = "Role";
             // 
             // lblUserName
             // 
-            lblUserName.AutoSize = true;
+            lblUserName.AutoSize = false;
             lblUserName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUserName.ForeColor = Color.DarkSlateGray;
             lblUserName.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserName.Location = new Point(1082, 8);
+            lblUserName.Location = new Point(300, 8);
+            lblUserName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblUserName.TextAlign = ContentAlignment.MiddleRight;
+            lblUserName.AutoEllipsis = true;
             lblUserName.Name = "lblUserName";
-            lblUserName.Size = new Size(69, 17);
+            lblUserName.Size = new Size(844, 17);
             lblUserName.TabIndex = 11;
             lblUserName.Text = "Username";
             // 
@@ -318,7 +324,9 @@
             pnlToastNotifications.Controls.Add(lblToastMessage);
             pnlToastNotifications.Controls.Add(lblToastTitle);
             pnlToastNotifications.Controls.Add(btnToastClose);
-            pnlToastNotifications.Location = new Point(1006, 96);
+            pnlToastNotifications.Location = new Point(1005, 68);
+            pnlToastNotifications.Visible = false;
+            pnlToastNotifications.BorderStyle = BorderStyle.None;
             pnlToastNotifications.Name = "pnlToastNotifications";
             pnlToastNotifications.Size = new Size(350, 95);
             pnlToastNotifications.TabIndex = 0;
@@ -364,16 +372,18 @@
             // 
             // pnlFoodContent
             // 
-            pnlFoodContent.Location = new Point(201, 58);
+            pnlFoodContent.Location = new Point(200, 60);
+            pnlFoodContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlFoodContent.AutoScroll = true;
             pnlFoodContent.Name = "pnlFoodContent";
-            pnlFoodContent.Size = new Size(1169, 691);
+            pnlFoodContent.Size = new Size(1170, 689);
             pnlFoodContent.TabIndex = 4;
             // 
             // UserHomePage
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = true;
+            AutoSize = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1370, 749);
             Controls.Add(pnlProfile);

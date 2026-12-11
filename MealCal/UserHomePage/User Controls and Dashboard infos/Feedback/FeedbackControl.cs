@@ -20,15 +20,16 @@ namespace MealCal
             public int OrderId { get; init; }
             public string ItemName { get; init; } = string.Empty;
             public bool Completed { get; init; }
+            // Formats an order option and indicates whether feedback is already completed.
             public override string ToString() => Completed
                 ? $"Order #{OrderId} · {ItemName} · Completed ✓"
                 : $"Order #{OrderId} · {ItemName} · Feedback needed";
         }
 
+        // Initializes student feedback controls, ratings and order selection.
         public FeedbackControl()
         {
             InitializeComponent();
-            AutoScroll = true;
             button1.Click += SubmitFeedback_Click;
             button2.Click += (_, _) => ClearFeedback();
             cmbOrderItem.SelectedIndexChanged += (_, _) =>
@@ -36,11 +37,10 @@ namespace MealCal
                 ClearFeedback();
                 UpdateFeedbackAvailability();
             };
-            Resize += (_, _) => ApplyResponsiveLayout();
             Load += (_, _) => LoadOrderItems();
-            ApplyResponsiveLayout();
         }
 
+        // Loads completed pickup order items into the feedback selector.
         private void LoadOrderItems()
         {
             cmbOrderItem.Items.Clear();
@@ -83,6 +83,7 @@ namespace MealCal
             UpdateFeedbackAvailability();
         }
 
+        // Enables feedback entry only for an eligible order item.
         private void UpdateFeedbackAvailability()
         {
             bool completed = cmbOrderItem.SelectedItem is FeedbackOrderOption option && option.Completed;
@@ -99,6 +100,7 @@ namespace MealCal
             button2.Enabled = !completed;
         }
 
+        // Validates ratings and comments and saves feedback for the selected order item.
         private void SubmitFeedback_Click(object? sender, EventArgs e)
         {
             if (foodRating == 0 || portionRating == 0 || pickupRating == 0)
@@ -179,6 +181,7 @@ namespace MealCal
             }
         }
 
+        // Finds and selects an order item in the feedback dropdown.
         private void SelectOrderOption(int orderId, string itemName)
         {
             for (int i = 0; i < cmbOrderItem.Items.Count; i++)
@@ -193,6 +196,7 @@ namespace MealCal
             }
         }
 
+        // Changes the star button colors to represent the selected rating.
         private void UpdateStars(Button[] stars, int rating)
         {
             for (int i = 0; i < stars.Length; i++)
@@ -210,6 +214,7 @@ namespace MealCal
             }
         }
 
+        // Resets the ratings, stars and comment fields.
         private void ClearFeedback()
         {
             foodRating = portionRating = pickupRating = 0;
@@ -220,20 +225,7 @@ namespace MealCal
             txtComments.Clear();
         }
 
-        private void ApplyResponsiveLayout()
-        {
-            int width = Math.Max(Width, 1060);
-            int height = Math.Max(Height, 690);
-            int panelWidth = width - 40;
-            pnlSubmitFeedback.Location = new Point(20, 83);
-            pnlSubmitFeedback.Size = new Size(panelWidth, Math.Max(574, height - 103));
-            cmbOrderItem.Width = Math.Max(455, panelWidth - 42);
-            txtComments.Width = Math.Max(446, panelWidth - 60);
-            button1.Location = new Point(panelWidth - button1.Width - 30, 509);
-            button2.Location = new Point(30, 509);
-            AutoScrollMinSize = new Size(width > Width ? width : 0, height);
-        }
-
+        // Updates the food quality rating from the selected star.
         private void btnFoodStar_Click(object sender, EventArgs e)
         {
             Button clickedButton = (Button)sender;
@@ -250,6 +242,7 @@ namespace MealCal
             lblFoodRating.Text = foodRating + "/5";
         }
 
+        // Updates the portion rating from the selected star.
         private void btnPortionStar_Click(object sender, EventArgs e)
         {
             Button clickedButton = (Button)sender;
@@ -266,6 +259,7 @@ namespace MealCal
             lblPortionRating.Text = portionRating + "/5";
         }
 
+        // Updates the pickup experience rating from the selected star.
         private void btnPickupStar_Click(object sender, EventArgs e)
         {
             Button clickedButton = (Button)sender;

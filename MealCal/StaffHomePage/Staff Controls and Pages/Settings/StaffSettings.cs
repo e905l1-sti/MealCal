@@ -7,6 +7,7 @@ namespace MealCal;
 
 public sealed partial class StaffSettings : UserControl
 {
+    // Initializes staff preferences and connects save and reset actions.
     public StaffSettings()
     {
         InitializeComponent();
@@ -17,16 +18,7 @@ public sealed partial class StaffSettings : UserControl
         Load += (_, _) => LoadPreferences();
     }
 
-    private static Panel Card(string heading)
-    {
-        var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, Margin = new Padding(5), Padding = new Padding(14), BorderStyle = BorderStyle.FixedSingle };
-        panel.Controls.Add(new Label { Text = heading, Dock = DockStyle.Top, Height = 28, ForeColor = ManagementUi.Accent, Font = new Font("Segoe UI", 11, FontStyle.Bold) }); return panel;
-    }
-    private static void AddField(Control parent, string caption, Control input, int x, int y, int width)
-    {
-        parent.Controls.Add(new Label { Text = caption, AutoSize = true, Location = new Point(x, y), ForeColor = Color.Gray, Font = new Font("Segoe UI", 8, FontStyle.Bold) });
-        input.Location = new Point(x, y + 22); input.Width = width; input.Height = 30; parent.Controls.Add(input);
-    }
+    // Reads saved staff preferences into the controls.
     private void LoadPreferences()
     {
         if (UserSession.UserId is null) return;
@@ -39,6 +31,7 @@ public sealed partial class StaffSettings : UserControl
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Persists staff preferences to the database.
     private void Save()
     {
         if (UserSession.UserId is null) { MessageBox.Show(this, "Sign in again to update these settings.", "MealCal"); return; }
@@ -58,11 +51,13 @@ public sealed partial class StaffSettings : UserControl
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Restores the default values in the staff settings form.
     private void ResetDefaults()
     {
         threshold.Value = 5; prepMinutes.Value = 15; lowAlert.Checked = true; soldAlert.Checked = true; feedbackAlert.Checked = true; orderAlert.Checked = true;
     }
 
+    // Reserved load event; preferences are loaded through the constructor event subscription.
     private void StaffSettingsView_Load(object sender, EventArgs e)
     {
 

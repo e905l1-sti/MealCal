@@ -10,6 +10,7 @@ namespace MealCal
         public decimal Price { get; set; }
         public int Calories { get; set; }
 
+        // Creates a food item with its name, price and calories.
         public FoodItem(string name, decimal price, int calories)
         {
             Name = name;

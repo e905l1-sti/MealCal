@@ -7,6 +7,7 @@ namespace MealCal;
 
 public sealed partial class AdminProfile : UserControl
 {
+    // Initializes profile fields and links the save action.
     public AdminProfile()
     {
         InitializeComponent();
@@ -15,8 +16,7 @@ public sealed partial class AdminProfile : UserControl
         cancelButton.Click += (_, _) => LoadProfile();
         Load += (_, _) => LoadProfile();
     }
-    private static Panel Card(string title) { var panel = new Panel { Dock = DockStyle.Fill, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(18) }; panel.Controls.Add(new Label { Text = title, Dock = DockStyle.Top, Height = 34, Font = new Font("Segoe UI", 13, FontStyle.Bold), ForeColor = ManagementUi.Ink }); return panel; }
-    private static void AddLabeled(Control p, string label, Control input, int x, int y, int width) { p.Controls.Add(new Label { Text = label, AutoSize = true, Location = new Point(x, y), Font = new Font("Segoe UI", 9, FontStyle.Bold), ForeColor = Color.Gray }); input.Location = new Point(x, y + 24); input.Width = width; p.Controls.Add(input); }
+    // Loads the signed-in administrator's account details.
     private void LoadProfile()
     {
         name.Text = UserSession.FullName;
@@ -27,6 +27,7 @@ public sealed partial class AdminProfile : UserControl
         newPassword.Clear();
         confirmPassword.Clear();
     }
+    // Validates and saves administrator account changes, including a secure password update if requested.
     private void Save()
     {
         if (UserSession.UserId is null) return; if (string.IsNullOrWhiteSpace(name.Text) || string.IsNullOrWhiteSpace(email.Text)) { MessageBox.Show(this, "Name and email are required.", "MealCal"); return; }

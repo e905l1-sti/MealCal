@@ -9,6 +9,7 @@ public sealed partial class StaffPickupOrders : UserControl
 {
     private DataTable allOrders = new();
 
+    // Initializes order and item grids, filters and order-status actions.
     public StaffPickupOrders()
     {
         InitializeComponent();
@@ -47,11 +48,7 @@ public sealed partial class StaffPickupOrders : UserControl
         Load += (_, _) => RefreshOrders();
     }
 
-    private void AddStatusButton(FlowLayoutPanel parent, string label, string value)
-    {
-        var button = ManagementUi.Action(label); button.Width = label.Length > 15 ? 158 : 112; button.Click += (_, _) => UpdateStatus(value); parent.Controls.Add(button);
-    }
-
+    // Queries pickup orders and updates the grid and status counts.
     private void RefreshOrders()
     {
         try
@@ -70,6 +67,7 @@ GROUP BY o.order_id,o.order_date,o.user_id,u.full_name,o.customer_name,u.email,o
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
 
+    // Filters the loaded records according to the search and selected filter controls.
     private void ApplyFilter()
     {
         if (allOrders.Columns.Count == 0) return;
@@ -79,6 +77,7 @@ GROUP BY o.order_id,o.order_date,o.user_id,u.full_name,o.customer_name,u.email,o
         allOrders.DefaultView.RowFilter = string.Join(" AND ", clauses.Select(c => $"({c})"));
     }
 
+    // Loads the food items for the selected order.
     private void LoadSelectedItems()
     {
         if (orders.CurrentRow?.Cells[ordersColOrderID.Index].Value is not object orderId) return;
@@ -91,6 +90,7 @@ GROUP BY o.order_id,o.order_date,o.user_id,u.full_name,o.customer_name,u.email,o
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
 
+    // Changes an allowed order status and updates stock or points when required.
     private void UpdateStatus(string newStatus)
     {
         if (orders.CurrentRow?.Cells[ordersColOrderID.Index].Value is not object orderId) { MessageBox.Show(this, "Select an order first.", "MealCal"); return; }
@@ -119,6 +119,7 @@ GROUP BY o.order_id,o.order_date,o.user_id,u.full_name,o.customer_name,u.email,o
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
 
+    // Reserved click handler for the pickup items heading.
     private void designPickupItemsTitle_Click(object sender, EventArgs e)
     {
 

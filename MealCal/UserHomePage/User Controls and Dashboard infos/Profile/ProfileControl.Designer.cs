@@ -157,6 +157,7 @@
             btnSaveChanges.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
             btnSaveChanges.ForeColor = Color.DarkSlateGray;
             btnSaveChanges.Location = new Point(564, 183);
+            btnSaveChanges.Enabled = false;
             btnSaveChanges.Name = "btnSaveChanges";
             btnSaveChanges.Size = new Size(116, 31);
             btnSaveChanges.TabIndex = 27;
@@ -169,6 +170,7 @@
             txtContactNum.MaxLength = 40;
             txtContactNum.BorderStyle = BorderStyle.FixedSingle;
             txtContactNum.Location = new Point(427, 124);
+            txtContactNum.PlaceholderText = "Optional";
             txtContactNum.Name = "txtContactNum";
             txtContactNum.Size = new Size(253, 23);
             txtContactNum.TabIndex = 26;

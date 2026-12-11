@@ -11,11 +11,13 @@ namespace MealCal
         public static string connectionString =
             @"Server=localhost\SQLEXPRESS;Database=MealCalDB;Integrated Security=True;TrustServerCertificate=True;";
 
+        // Creates a SQL connection using the configured connection string.
         public static SqlConnection GetConnection()
         {
             return new SqlConnection(connectionString);
         }
 
+        // Updates existing inventory or inserts a new row under a transaction.
         public static void SaveInventory(SqlConnection connection, SqlTransaction transaction, int menuItemId, int stock, int lowStockLevel)
         {
             using var command = new SqlCommand(@"
@@ -35,6 +37,7 @@ namespace MealCal
             command.ExecuteNonQuery();
         }
 
+        // Reads the student's saved calorie target or the configured default.
         public static int GetDailyCalorieTarget(SqlConnection connection, int userId)
         {
             const string sql = @"
@@ -51,6 +54,7 @@ SELECT COALESCE(
 
         // These tables are owned by MealCal and are created on first use so
         // installations that already have the Users/MenuItems tables keep working.
+        // Creates missing tables and columns required by the management features.
         public static void EnsureManagementTables()
         {
             using SqlConnection connection = GetConnection();
@@ -181,6 +185,7 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_PickupOrders_UserStatus'
 
         // Existing orders have NULL reward_points because their points were handled by older versions.
         // New orders award exactly once, only after a successful pick-up.
+        // Records pickup reward points exactly once for an eligible order.
         public static void AwardPickupPoints(SqlConnection connection, SqlTransaction transaction, int orderId)
         {
             int? userId = null; int points = 0;
@@ -200,6 +205,7 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_PickupOrders_UserStatus'
             mark.ExecuteNonQuery();
         }
 
+        // Adds the default reward if the database catalog is empty.
         public static void EnsureRewardCatalog(SqlConnection connection)
         {
             using var transaction = connection.BeginTransaction(System.Data.IsolationLevel.Serializable);
@@ -221,6 +227,7 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name='IX_PickupOrders_UserStatus'
             transaction.Commit();
         }
 
+        // Records an earned or redeemed points entry within the supplied transaction.
         public static void RecordPointTransaction(SqlConnection connection, SqlTransaction transaction,
             int userId, int points, string transactionType, int? rewardId = null)
         {

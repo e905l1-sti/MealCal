@@ -14,6 +14,7 @@ public static class PasswordSecurity
     private static readonly object MigrationLock = new();
     private static bool migrationComplete;
 
+    // Creates a salted PBKDF2 password hash rather than storing plaintext.
     public static string Hash(string password)
     {
         ArgumentNullException.ThrowIfNull(password);
@@ -23,6 +24,7 @@ public static class PasswordSecurity
         finally { CryptographicOperations.ZeroMemory(digest); }
     }
 
+    // Verifies a password against its stored hash with a constant-time comparison.
     public static bool Verify(string password, string? storedHash)
     {
         if (!TryParse(storedHash, out int iterations, out byte[] salt, out byte[] expected)) return false;
@@ -31,8 +33,10 @@ public static class PasswordSecurity
         finally { CryptographicOperations.ZeroMemory(actual); CryptographicOperations.ZeroMemory(expected); }
     }
 
+    // Checks whether the value follows the supported password hash format.
     public static bool IsHash(string? value) => TryParse(value, out _, out _, out _);
 
+    // Validates and decodes the stored hash parameters, salt and digest.
     private static bool TryParse(string? value, out int iterations, out byte[] salt, out byte[] digest)
     {
         iterations = 0; salt = Array.Empty<byte>(); digest = Array.Empty<byte>();
@@ -50,6 +54,7 @@ public static class PasswordSecurity
         catch (FormatException) { return false; }
     }
 
+    // Runs the legacy-password migration once per application process.
     public static void EnsureMigrated(SqlConnection connection)
     {
         lock (MigrationLock)
@@ -62,6 +67,7 @@ public static class PasswordSecurity
 
     // The previous MealCal versions stored passwords directly in password_hash.
     // Migration is transactional and verifies every converted value before committing.
+    // Converts plaintext passwords to hashes while preserving existing valid hashes.
     public static (int Converted, int ExistingHashes) MigrateExistingPasswords(SqlConnection connection)
     {
         using var transaction = connection.BeginTransaction(IsolationLevel.Serializable);
@@ -103,6 +109,7 @@ public static class PasswordSecurity
         return (legacy.Count, alreadyHashed);
     }
 
+    // Checks and prepares the database password column for secure hash storage.
     private static void EnsureStorage(SqlConnection connection, SqlTransaction transaction)
     {
         string type; int maxLength; bool nullable;
@@ -126,6 +133,7 @@ public static class PasswordSecurity
         }
     }
 
+    // Verifies the current password before saving a hash of the replacement.
     public static bool ChangePassword(SqlConnection connection, SqlTransaction? transaction, int userId, string current, string replacement)
     {
         if (transaction is null)

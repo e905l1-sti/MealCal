@@ -9,6 +9,7 @@ public sealed partial class AdminSalesManagement : UserControl
 {
     private readonly DataTable allRows = new();
 
+    // Initializes the sales grid, date filters and report actions.
     public AdminSalesManagement()
     {
         InitializeComponent();
@@ -38,10 +39,7 @@ public sealed partial class AdminSalesManagement : UserControl
         Load += (_, _) => RefreshRows();
     }
 
-    private static void AddFilter(TableLayoutPanel parent, string caption, Control input, int column)
-    {
-        parent.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, ForeColor = Color.Gray, Font = new Font("Segoe UI", 8, FontStyle.Bold) }, column, 0); input.Dock = DockStyle.Fill; parent.Controls.Add(input, column, 1);
-    }
+    // Queries sales for the chosen date range, then refreshes metrics and filters.
     private void RefreshRows()
     {
         try
@@ -54,6 +52,7 @@ GROUP BY s.order_id,s.sale_id,u.full_name,s.customer_name,s.user_id,o.order_stat
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Calculates total sales, order count, average value and the top-selling item.
     private void UpdateMetrics()
     {
         var activeSales = allRows.AsEnumerable().Where(r => Convert.ToString(r["Pick-Up Status"]) != "Cancelled");
@@ -61,6 +60,7 @@ GROUP BY s.order_id,s.sale_id,u.full_name,s.customer_name,s.user_id,o.order_stat
         salesValue.Text = $"₱{total:N2}"; ordersValue.Text = count.ToString(); averageValue.Text = count == 0 ? "₱0.00" : $"₱{total / count:N2}";
         using var c = Database.GetConnection(); c.Open(); using var cmd = new SqlCommand("SELECT TOP 1 s.item_name FROM dbo.Sales s LEFT JOIN dbo.PickupOrders o ON o.order_id=s.order_id WHERE COALESCE(o.order_status,s.payment_status)<>'Cancelled' GROUP BY s.item_name ORDER BY SUM(s.quantity) DESC", c); topValue.Text = Convert.ToString(cmd.ExecuteScalar()) ?? "—";
     }
+    // Filters the loaded records according to the search and selected filter controls.
     private void ApplyFilter()
     {
         if (allRows.Columns.Count == 0) return; var clauses = new List<string>();
@@ -69,14 +69,17 @@ GROUP BY s.order_id,s.sale_id,u.full_name,s.customer_name,s.user_id,o.order_stat
         if (!string.IsNullOrWhiteSpace(search.Text)) { string term = search.Text.Replace("'", "''").Replace("[", "[[]").Replace("%", "[%]"); clauses.Add($"[Order ID] LIKE '%{term}%' OR [Student] LIKE '%{term}%' OR [Items Ordered] LIKE '%{term}%'"); }
         allRows.DefaultView.RowFilter = string.Join(" AND ", clauses.Select(q => $"({q})"));
     }
+    // Exports the displayed sales rows to a CSV file chosen by the user.
     private void ExportRows()
     {
         using var dialog = new SaveFileDialog { Filter = "CSV file (*.csv)|*.csv", FileName = "MealCal-Sales.csv" }; if (dialog.ShowDialog(this) != DialogResult.OK) return;
         try { using var writer = new StreamWriter(dialog.FileName); string[] headers = allRows.Columns.Cast<DataColumn>().Where(c => c.ColumnName != "Order Key").Select(c => c.ColumnName).ToArray(); writer.WriteLine(string.Join(",", headers.Select(Csv))); foreach (DataRow row in allRows.DefaultView.ToTable().Rows) writer.WriteLine(string.Join(",", headers.Select(h => Csv(Convert.ToString(row[h]) ?? "")))); }
         catch (Exception ex) { MessageBox.Show(this, "Could not export sales: " + ex.Message, "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Error); }
     }
+    // Escapes quotes and surrounds a value with quotes for safe CSV output.
     private static string Csv(string value) => "\"" + value.Replace("\"", "\"\"") + "\"";
 
+    // Handles the search box text change.
     private void search_TextChanged(object sender, EventArgs e)
     {
 

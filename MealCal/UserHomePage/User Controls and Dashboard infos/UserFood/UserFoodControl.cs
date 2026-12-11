@@ -16,6 +16,7 @@ namespace MealCal
         private readonly Dictionary<string, int> pointsByFoodName = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         private readonly Dictionary<int, int> pointsByMenuItemId = new Dictionary<int, int>();
 
+        // Initializes ordering, pickup time, menu cards, categories and point balance.
         public UserFoodControl(int userId)
         {
             this.userId = userId;
@@ -25,9 +26,7 @@ namespace MealCal
             txtSearchMenu.TextChanged += txtSearchMenu_TextChanged;
 
             SetActiveCategory(btnAll);
-            timePickUp.Format = DateTimePickerFormat.Time;
             timePickUp.Value = DateTime.Now;
-            timePickUp.ShowUpDown = true;
             timePickUp.ValueChanged += timePickUp_ValueChanged;
             lblPickUpTime.Text = timePickUp.Value.ToString("hh:mm tt");
 
@@ -38,7 +37,7 @@ namespace MealCal
             UpdateTotals();
         }
 
-        // CONNECT ADD BUTTONS
+        // Associates existing Designer menu-card buttons with food names and point values.
         private void ConnectAddButtons()
         {
             foreach (Control card in flpFoodItems.Controls)
@@ -61,6 +60,7 @@ namespace MealCal
             }
         }
 
+        // Synchronizes menu cards with database prices, availability, category and inventory.
         private void LoadMenuCatalog()
         {
             using var connection = Database.GetConnection();
@@ -112,6 +112,7 @@ namespace MealCal
             finally { flpFoodItems.ResumeLayout(); }
         }
 
+        // Maps database category names to the supported menu filters.
         private static string? NormalizeCategory(string category)
         {
             if (category.Contains("rice", StringComparison.OrdinalIgnoreCase) || category.Contains("meal", StringComparison.OrdinalIgnoreCase)) return "Rice Meals";
@@ -120,6 +121,7 @@ namespace MealCal
             return null;
         }
 
+        // Creates a matching card for food added in the database after design time.
         private Panel CreateMenuCard(string name)
         {
             var card = new Panel { Size = panel2.Size, Margin = panel2.Margin, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
@@ -134,6 +136,7 @@ namespace MealCal
             return card;
         }
 
+        // Identifies labels displaying reward points rather than the food name.
         private static bool IsPointsLabel(string? text)
         {
             string value = text?.Trim() ?? "";
@@ -141,24 +144,28 @@ namespace MealCal
                 || value.EndsWith("pts", StringComparison.OrdinalIgnoreCase);
         }
 
+        // Extracts a numeric points value from a label.
         private static int ReadPoints(string? text)
         {
             string firstWord = (text ?? "").Trim().Split(' ')[0];
             return int.TryParse(firstWord, out int points) ? points : 0;
         }
 
+        // Connects an Add button to a food item and records its identifying tag.
         private void AddButton(Button button, string foodName)
         {
             button.Tag = foodName;
             button.Click += AddFood_Click;
         }
 
+        // Adds a meal selected on the Home dashboard to the cart.
         public void AddFeaturedFoodToOrder(string foodName)
         {
             using Button featuredFoodButton = new() { Tag = foodName };
             AddFood_Click(featuredFoodButton, EventArgs.Empty);
         }
 
+        // Queries the student's current earned-minus-redeemed points balance.
         private void LoadPointBalance()
         {
             using (SqlConnection con = Database.GetConnection())
@@ -174,6 +181,7 @@ namespace MealCal
             }
         }
 
+        // Shows cards that match the selected category and search text.
         private void FilterFoodItems(string category)
         {
             string searchText = txtSearchMenu.Text.Trim();
@@ -191,6 +199,7 @@ namespace MealCal
             }
         }
 
+        // Refreshes the food list when the search text changes.
         private void txtSearchMenu_TextChanged(object? sender, EventArgs e)
         {
             string category = btnAll.BackColor == Color.OrangeRed ? "All"
@@ -200,10 +209,14 @@ namespace MealCal
             FilterFoodItems(category);
         }
 
+        // Reserved Designer label click handler; no additional action.
         private void label112_Click(object sender, EventArgs e) { }
+        // Reserved Designer label click handler; no additional action.
         private void label109_Click(object sender, EventArgs e) { }
+        // Reserved Designer label click handler; no additional action.
         private void label107_Click(object sender, EventArgs e) { }
 
+        // Calculates the reward points represented by the current cart.
         private int GetPointsForOrder()
         {
             int totalPoints = 0;
@@ -217,12 +230,13 @@ namespace MealCal
             return totalPoints;
         }
 
+        // Updates the pickup time shown in the order summary.
         private void timePickUp_ValueChanged(object? sender, EventArgs e)
         {
             lblPickUpTime.Text = timePickUp.Value.ToString("hh:mm tt");
         }
 
-        // WHEN + ADD IS CLICKED
+        // Adds the chosen food to the cart or increments its quantity.
         private void AddFood_Click(object? sender, EventArgs e)
         {
             if (sender is not Button button || button.Tag is not string foodName) return;
@@ -335,7 +349,7 @@ namespace MealCal
             }
         }
 
-        // SHOW TOAST
+        // Delegates an ordering notification to the student dashboard.
         private void ShowToast(string title, string message,
             bool isOutOfStock = false)
         {
@@ -345,7 +359,7 @@ namespace MealCal
                 home.ShowToast(title, message, isOutOfStock);
         }
 
-        // UPDATE ORDER TOTALS
+        // Recalculates order quantity, price, calories and potential reward points.
         private void UpdateTotals()
         {
             int items = 0, calories = 0;
@@ -371,6 +385,7 @@ namespace MealCal
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
+        // Handles the cart action column and updates the totals.
         private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || e.ColumnIndex < 0
@@ -378,7 +393,7 @@ namespace MealCal
             dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
             UpdateTotals();
         }
-        // CATEGORY BUTTONS
+        // Highlights the currently selected menu category.
         private void SetActiveCategory(Button activeButton)
         {
             Button[] buttons =
@@ -398,6 +413,7 @@ namespace MealCal
             activeButton.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         }
 
+        // Highlights the most recently selected order action button.
         private void SetActiveActionButton(Button activeButton)
         {
             Button[] buttons = { btnRedeemReward, btnClearOrder };
@@ -412,30 +428,35 @@ namespace MealCal
             activeButton.ForeColor = Color.White;
         }
 
+        // Shows all available menu categories.
         private void btnAll_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnAll);
             FilterFoodItems("All");
         }
 
+        // Filters the menu to rice meals.
         private void btnRiceMeals_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnRiceMeals);
             FilterFoodItems("Rice Meals");
         }
 
+        // Filters the menu to snacks.
         private void btnSnacks_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnSnacks);
             FilterFoodItems("Snacks");
         }
 
+        // Filters the menu to beverages.
         private void btnBeverages_Click(object sender, EventArgs e)
         {
             SetActiveCategory(btnBeverages);
             FilterFoodItems("Beverages");
         }
 
+        // Opens the rewards dialog without discarding the current cart.
         private void btnRedeemReward_Click(object sender, EventArgs e)
         {
             SetActiveActionButton(btnRedeemReward);
@@ -450,6 +471,7 @@ namespace MealCal
             UpdateTotals();
         }
 
+        // Clears cart items and recalculates the summary.
         private void btnClearOrder_Click(object sender, EventArgs e)
         {
             SetActiveActionButton(btnClearOrder);
@@ -457,6 +479,7 @@ namespace MealCal
             UpdateTotals();
         }
 
+        // Validates the cart and atomically saves the pickup order, items and inventory deductions.
         private void btnPlaceOrder_Click(object sender, EventArgs e)
         {
             if (dgvOrderSummary.Rows.Count == 0)

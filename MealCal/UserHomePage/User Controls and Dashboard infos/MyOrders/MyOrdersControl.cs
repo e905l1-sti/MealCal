@@ -11,22 +11,19 @@ namespace MealCal
         private int? selectedOrderId;
         private string selectedStatus = string.Empty;
 
+        // Initializes order details, history and order action events.
         public MyOrdersControl()
         {
             InitializeComponent();
-            AutoSize = false;
-            AutoScroll = false;
-            BackColor = Color.WhiteSmoke;
             historyGrid.CellClick += (_, e) => OpenSelectedHistoryOrder(e.RowIndex);
 
             btnActiveOrders.Click += (_, _) => ShowActiveOrder();
             btnOrderHistory.Click += (_, _) => ShowOrderHistory();
             button1.Click += ConfirmPickup_Click;
-            Resize += (_, _) => ApplyResponsiveLayout();
             Load += (_, _) => ShowActiveOrder();
-            ApplyResponsiveLayout();
         }
 
+        // Finds the current active order and displays its status and details.
         private void ShowActiveOrder()
         {
             ShowOrderDetails();
@@ -66,7 +63,6 @@ namespace MealCal
                 UpdateProgress(selectedStatus);
                 UpdateActionButtons();
                 LoadCalorieAndPointsRecap(connection, userId, selectedOrderId);
-                ApplyResponsiveLayout();
             }
             catch (Exception ex)
             {
@@ -75,6 +71,7 @@ namespace MealCal
             }
         }
 
+        // Loads the selected order's items and totals into the order view.
         private void LoadOrderItems(SqlConnection connection, int orderId)
         {
             dgvOrderItems.Rows.Clear();
@@ -104,6 +101,7 @@ namespace MealCal
             lblAmount.Text = amount.ToString("₱#,##0.00");
         }
 
+        // Loads the calorie and reward-point summary related to the student and order.
         private void LoadCalorieAndPointsRecap(SqlConnection connection, int userId, int? orderId)
         {
             using SqlCommand calories = new(@"
@@ -135,6 +133,7 @@ namespace MealCal
             lblPointsFromOrder.Text = "+" + Convert.ToInt32(points.ExecuteScalar()).ToString("N0") + " pts";
         }
 
+        // Loads and displays the student's previous orders.
         private void ShowOrderHistory()
         {
             if (UserSession.UserId is not int userId)
@@ -183,6 +182,7 @@ namespace MealCal
             }
         }
 
+        // Opens the details of the order selected in the history grid.
         private void OpenSelectedHistoryOrder(int rowIndex)
         {
             if (rowIndex < 0 || rowIndex >= historyGrid.Rows.Count || historyGrid.Rows[rowIndex].Tag is not int orderId) return;
@@ -205,7 +205,6 @@ namespace MealCal
                 LoadOrderItems(connection, orderId);
                 UpdateProgress(selectedStatus);
                 UpdateActionButtons();
-                ApplyResponsiveLayout();
             }
             catch (Exception ex)
             {
@@ -213,6 +212,7 @@ namespace MealCal
             }
         }
 
+        // Resets the order display and shows a message when no active order exists.
         private void ShowNoActiveOrder(string message)
         {
             ShowOrderDetails();
@@ -229,6 +229,7 @@ namespace MealCal
             UpdateActionButtons();
         }
 
+        // Switches from the history grid to the order-detail controls.
         private void ShowOrderDetails()
         {
             foreach (Control control in pnlOrderProgress.Controls) control.Visible = control != historyGrid;
@@ -239,6 +240,7 @@ namespace MealCal
             label60.BringToFront();
         }
 
+        // Updates the progress indicators to match the order status.
         private void UpdateProgress(string status)
         {
             int step = status switch
@@ -259,6 +261,7 @@ namespace MealCal
             for (int i = 0; i < lines.Length; i++) lines[i].BackColor = i + 1 < step ? Color.OrangeRed : Color.LightGray;
         }
 
+        // Enables cancellation and pickup confirmation only when permitted by the order status.
         private void UpdateActionButtons()
         {
             bool active = selectedOrderId.HasValue && selectedStatus is not ("Completed" or "Picked Up" or "Cancelled");
@@ -266,6 +269,7 @@ namespace MealCal
             button1.Enabled = active && selectedStatus is "Ready" or "Ready for Pick-Up";
         }
 
+        // Confirms an eligible pickup and records reward points without duplicating them.
         private void ConfirmPickup_Click(object? sender, EventArgs e)
         {
             if (selectedOrderId is not int orderId || UserSession.UserId is not int userId || selectedStatus is not ("Ready" or "Ready for Pick-Up")) return;
@@ -292,6 +296,7 @@ namespace MealCal
             }
         }
 
+        // Cancels a pending order and restores inventory in one transaction.
         private void btnCancelOrder_Click(object sender, EventArgs e)
         {
             if (selectedOrderId is not int orderId || UserSession.UserId is not int userId || selectedStatus != "Pending") return;
@@ -338,89 +343,5 @@ namespace MealCal
             }
         }
 
-        private void ApplyResponsiveLayout()
-        {
-            int width = ClientSize.Width;
-            int height = ClientSize.Height;
-
-            int margin = 20;
-            int gap = 20;
-
-            int rightWidth = Math.Min(405, Math.Max(300, (int)(width * 0.30)));
-            int leftWidth = width - (margin * 2) - gap - rightWidth;
-
-            if (leftWidth < 300)
-            {
-                rightWidth = Math.Max(250, width - (margin * 2) - gap - 300);
-                leftWidth = width - (margin * 2) - gap - rightWidth;
-            }
-
-            lblOrderTitle.Location = new Point(20, 14);
-            lblOrderDescription.Location = new Point(20, 55);
-
-            btnActiveOrders.Location = new Point(20, 95);
-            btnOrderHistory.Location = new Point(206, 95);
-
-            // Active Order
-            pnlOrderProgress.Location = new Point(20, 143);
-            pnlOrderProgress.Size = new Size(leftWidth, Math.Max(250, height - 243));
-
-            // Pickup Reminder
-            pnlPickupReminder.Location = new Point(20, pnlOrderProgress.Bottom + 6);
-            pnlPickupReminder.Size = new Size(leftWidth, 75);
-            label12.Width = leftWidth - 42;
-
-            // Order items
-            dgvOrderItems.Width = leftWidth - 52;
-
-            // Order totals
-            label8.Location = new Point(20, 308);
-            lblTotalCalories.Location = new Point(label8.Right + 5, 308);
-
-            label9.Location = new Point(leftWidth / 2 - 40, 308);
-            lblTotalItems.Location = new Point(label9.Right + 5, 308);
-
-            label10.Location = new Point(leftWidth - 125, 308);
-            lblAmount.Location = new Point(label10.Right + 5, 308);
-
-            // Action buttons
-            btnCancelOrder.Location = new Point(leftWidth - 304, 352);
-            button1.Location = new Point(leftWidth - 173, 352);
-
-            // Calorie and Rewards Recap
-            pnlCalorieRewards.Location = new Point(20 + leftWidth + gap, 143);
-            pnlCalorieRewards.Size = new Size(rightWidth, Math.Max(250, height - 243));
-
-            panel1.Width = rightWidth - 42;
-            panel2.Width = rightWidth - 42;
-            panel3.Width = rightWidth - 42;
-
-            prgDailyCalories.Width = rightWidth - 76;
-
-            // Today's Calories
-            lblTodaysCalories.Location = new Point(
-                panel1.ClientSize.Width - lblTodaysCalories.Width - 10, 8);
-
-            // Points from this order
-            lblPointsFromOrder.Location = new Point(
-                panel2.ClientSize.Width - lblPointsFromOrder.Width - 10, 12);
-
-            // Pickup reminder message
-            label19.AutoSize = false;
-            label19.Location = new Point(10, 16);
-            label19.Width = panel3.ClientSize.Width - 20;
-            label19.TextAlign = ContentAlignment.MiddleCenter;
-            label19.AutoEllipsis = true;
-
-            // Order history
-            historyGrid.Location = new Point(12, 48);
-            historyGrid.Size = new Size(
-                leftWidth - 24,
-                Math.Max(200, pnlOrderProgress.Height - 60)
-            );
-
-            if (IsHandleCreated)
-                Invalidate();
-        }
     }
 }

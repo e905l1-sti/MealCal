@@ -93,10 +93,10 @@
             btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnLogout.BackColor = Color.White;
             btnLogout.Cursor = Cursors.Hand;
-            btnLogout.FlatAppearance.BorderColor = Color.FromArgb(192, 0, 0);
+            btnLogout.FlatAppearance.BorderColor = Color.LightCoral;
             btnLogout.FlatStyle = FlatStyle.Flat;
             btnLogout.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnLogout.ForeColor = Color.Red;
+            btnLogout.ForeColor = Color.Firebrick;
             btnLogout.Image = (Image)resources.GetObject("btnLogout.Image");
             btnLogout.Location = new Point(11, 667);
             btnLogout.Name = "btnLogout";
@@ -294,6 +294,8 @@
             // 
             // AdminHomePage
             // 
+            WindowState = FormWindowState.Maximized;
+            StartPosition = FormStartPosition.CenterScreen;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1084, 749);

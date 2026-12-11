@@ -11,8 +11,10 @@ namespace MealCal
     {
         private readonly int userId;
 
+        // Initializes the Home dashboard and connects featured meal and shortcut buttons.
         public HomeControl() : this(UserSession.UserId ?? 0) { }
 
+        // Initializes the Home dashboard and connects featured meal and shortcut buttons.
         public HomeControl(int userId)
         {
             this.userId = userId;
@@ -37,13 +39,16 @@ namespace MealCal
                 ? "Student!" : UserSession.FullName + "!";
         }
 
+        // Returns the existing Designer-created featured meal cards.
         private Panel[] GetFeaturedCards() => new[] { panel6, panel7, panel8, panel9, panel10, panel11 };
 
+        // Reads the meal name from a featured card.
         private static string? FeaturedName(Panel card) => card.Controls.OfType<Label>()
             .Where(label => label.Top <= 25 && !label.Text.Contains("kcal", StringComparison.OrdinalIgnoreCase)
                 && !label.Text.StartsWith("₱", StringComparison.Ordinal))
             .OrderBy(label => label.Top).Select(label => label.Text.Trim()).FirstOrDefault();
 
+        // Synchronizes featured prices, calories and availability with the live database.
         private void RefreshFeaturedInventory(SqlConnection connection)
         {
             var catalog = new Dictionary<string, (decimal Price, int Calories, int Stock, int Low, bool Available)>(StringComparer.OrdinalIgnoreCase);
@@ -79,6 +84,7 @@ namespace MealCal
             label33.Text = sold.Length == 0 ? "No sold-out items" : $"Sold out: {sold[0].Key}";
         }
 
+        // Loads the current student points, calorie summary and inventory alerts.
         private void LoadDashboardData()
         {
             if (userId <= 0) return;

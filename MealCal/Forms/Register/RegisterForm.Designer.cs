@@ -29,6 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(RegisterForm));
+            centerLayout = new TableLayoutPanel();
+            pnlConfirmRow = new Panel();
+            pnlShowRow = new Panel();
+            pnlSubmitRow = new Panel();
+            pnlLoginRow = new Panel();
+            registrationActions = new FlowLayoutPanel();
             pnlRegister = new Panel();
             txtFullName = new TextBox();
             lblBackToLogin = new Label();
@@ -44,28 +50,94 @@
             lblEmail = new Label();
             lblWelcome = new Label();
             label2 = new Label();
+            centerLayout.SuspendLayout();
+            pnlConfirmRow.SuspendLayout();
+            pnlShowRow.SuspendLayout();
+            pnlSubmitRow.SuspendLayout();
+            pnlLoginRow.SuspendLayout();
+            registrationActions.SuspendLayout();
             pnlRegister.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
             // 
+            // centerLayout
+            // 
+            centerLayout.BackColor = Color.Transparent;
+            centerLayout.ColumnCount = 1;
+            centerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            centerLayout.Controls.Add(pnlRegister, 0, 0);
+            centerLayout.Dock = DockStyle.Fill;
+            centerLayout.Location = new Point(0, 0);
+            centerLayout.Margin = new Padding(0);
+            centerLayout.Name = "centerLayout";
+            centerLayout.RowCount = 1;
+            centerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            centerLayout.Size = new Size(1008, 661);
+            centerLayout.TabIndex = 0;
+            // 
+            // registrationActions
+            // 
+            registrationActions.AutoSize = true;
+            registrationActions.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            registrationActions.FlowDirection = FlowDirection.TopDown;
+            registrationActions.WrapContents = false;
+            registrationActions.Location = new Point(41, 358);
+            registrationActions.Margin = new Padding(0);
+            registrationActions.Name = "registrationActions";
+            registrationActions.Size = new Size(281, 148);
+            registrationActions.Controls.Add(pnlConfirmRow);
+            registrationActions.Controls.Add(pnlShowRow);
+            registrationActions.Controls.Add(pnlSubmitRow);
+            registrationActions.Controls.Add(pnlLoginRow);
+            // 
+            // pnlConfirmRow
+            // 
+            pnlConfirmRow.Name = "pnlConfirmRow";
+            pnlConfirmRow.Size = new Size(281, 53);
+            pnlConfirmRow.Margin = new Padding(0);
+            pnlConfirmRow.Controls.Add(lblConfirmPassword);
+            pnlConfirmRow.Controls.Add(txtConfirmPassword);
+            // 
+            // pnlShowRow
+            // 
+            pnlShowRow.Name = "pnlShowRow";
+            pnlShowRow.Size = new Size(281, 25);
+            pnlShowRow.Margin = new Padding(0);
+            pnlShowRow.Controls.Add(chkShowPassword);
+            // 
+            // pnlSubmitRow
+            // 
+            pnlSubmitRow.Name = "pnlSubmitRow";
+            pnlSubmitRow.Size = new Size(281, 39);
+            pnlSubmitRow.Margin = new Padding(0);
+            pnlSubmitRow.Controls.Add(btnRegister);
+            // 
+            // pnlLoginRow
+            // 
+            pnlLoginRow.Name = "pnlLoginRow";
+            pnlLoginRow.Size = new Size(281, 31);
+            pnlLoginRow.Margin = new Padding(0);
+            pnlLoginRow.Controls.Add(label3);
+            pnlLoginRow.Controls.Add(lblBackToLogin);
+            // 
             // pnlRegister
             // 
             pnlRegister.BackColor = Color.White;
+            pnlRegister.Controls.Add(registrationActions);
             pnlRegister.Controls.Add(label2);
             pnlRegister.Controls.Add(txtFullName);
-            pnlRegister.Controls.Add(lblBackToLogin);
-            pnlRegister.Controls.Add(txtConfirmPassword);
             pnlRegister.Controls.Add(pictureBox3);
-            pnlRegister.Controls.Add(lblConfirmPassword);
-            pnlRegister.Controls.Add(label3);
-            pnlRegister.Controls.Add(btnRegister);
-            pnlRegister.Controls.Add(chkShowPassword);
             pnlRegister.Controls.Add(txtPassword);
             pnlRegister.Controls.Add(label1);
             pnlRegister.Controls.Add(txtEmail);
             pnlRegister.Controls.Add(lblEmail);
             pnlRegister.Controls.Add(lblWelcome);
-            pnlRegister.Location = new Point(258, 46);
+            pnlRegister.Location = new Point(316, 75);
+            pnlRegister.Anchor = AnchorStyles.None;
+            pnlRegister.AutoSize = true;
+            pnlRegister.AutoSizeMode = AutoSizeMode.GrowAndShrink;
+            pnlRegister.MinimumSize = new Size(375, 0);
+            pnlRegister.Padding = new Padding(0, 0, 0, 4);
             pnlRegister.Name = "pnlRegister";
             pnlRegister.Size = new Size(375, 510);
             pnlRegister.TabIndex = 0;
@@ -88,7 +160,7 @@
             lblBackToLogin.Cursor = Cursors.Hand;
             lblBackToLogin.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblBackToLogin.ForeColor = Color.OrangeRed;
-            lblBackToLogin.Location = new Point(222, 475);
+            lblBackToLogin.Location = new Point(181, 0);
             lblBackToLogin.Name = "lblBackToLogin";
             lblBackToLogin.Size = new Size(40, 15);
             lblBackToLogin.TabIndex = 24;
@@ -100,7 +172,8 @@
             txtConfirmPassword.BorderStyle = BorderStyle.FixedSingle;
             txtConfirmPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtConfirmPassword.ForeColor = Color.SlateGray;
-            txtConfirmPassword.Location = new Point(41, 378);
+            txtConfirmPassword.Location = new Point(0, 20);
+            txtConfirmPassword.UseSystemPasswordChar = true;
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.Size = new Size(281, 27);
             txtConfirmPassword.TabIndex = 16;
@@ -121,7 +194,7 @@
             lblConfirmPassword.AutoSize = true;
             lblConfirmPassword.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblConfirmPassword.ForeColor = Color.SlateGray;
-            lblConfirmPassword.Location = new Point(41, 358);
+            lblConfirmPassword.Location = new Point(0, 0);
             lblConfirmPassword.Name = "lblConfirmPassword";
             lblConfirmPassword.Size = new Size(120, 17);
             lblConfirmPassword.TabIndex = 17;
@@ -133,7 +206,7 @@
             label3.BackColor = Color.Transparent;
             label3.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label3.ForeColor = Color.DimGray;
-            label3.Location = new Point(84, 475);
+            label3.Location = new Point(43, 0);
             label3.Name = "label3";
             label3.Size = new Size(142, 15);
             label3.TabIndex = 20;
@@ -146,7 +219,7 @@
             btnRegister.FlatStyle = FlatStyle.Flat;
             btnRegister.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnRegister.ForeColor = SystemColors.ControlLightLight;
-            btnRegister.Location = new Point(41, 436);
+            btnRegister.Location = new Point(0, 0);
             btnRegister.Name = "btnRegister";
             btnRegister.Size = new Size(281, 36);
             btnRegister.TabIndex = 19;
@@ -157,7 +230,7 @@
             // 
             chkShowPassword.AutoSize = true;
             chkShowPassword.ForeColor = Color.SlateGray;
-            chkShowPassword.Location = new Point(214, 411);
+            chkShowPassword.Location = new Point(173, 0);
             chkShowPassword.Name = "chkShowPassword";
             chkShowPassword.Size = new Size(108, 19);
             chkShowPassword.TabIndex = 18;
@@ -170,6 +243,7 @@
             txtPassword.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPassword.ForeColor = Color.SlateGray;
             txtPassword.Location = new Point(41, 326);
+            txtPassword.UseSystemPasswordChar = true;
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(281, 27);
             txtPassword.TabIndex = 14;
@@ -236,7 +310,7 @@
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1008, 661);
-            Controls.Add(pnlRegister);
+            Controls.Add(centerLayout);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimumSize = new Size(1024, 650);
@@ -244,6 +318,16 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "RegisterForm";
             WindowState = FormWindowState.Maximized;
+            centerLayout.ResumeLayout(false);
+            pnlConfirmRow.ResumeLayout(false);
+            pnlConfirmRow.PerformLayout();
+            pnlShowRow.ResumeLayout(false);
+            pnlShowRow.PerformLayout();
+            pnlSubmitRow.ResumeLayout(false);
+            pnlSubmitRow.PerformLayout();
+            pnlLoginRow.ResumeLayout(false);
+            pnlLoginRow.PerformLayout();
+            registrationActions.ResumeLayout(false);
             pnlRegister.ResumeLayout(false);
             pnlRegister.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
@@ -252,6 +336,12 @@
 
         #endregion
 
+        private TableLayoutPanel centerLayout;
+        private Panel pnlConfirmRow;
+        private Panel pnlShowRow;
+        private Panel pnlSubmitRow;
+        private Panel pnlLoginRow;
+        private FlowLayoutPanel registrationActions;
         private Panel pnlRegister;
         private Label lblWelcome;
         private TextBox txtEmail;

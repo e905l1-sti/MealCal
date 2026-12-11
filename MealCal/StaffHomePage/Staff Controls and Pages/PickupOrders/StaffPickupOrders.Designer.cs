@@ -7,6 +7,10 @@ public sealed partial class StaffPickupOrders
 {
     private void InitializeComponent()
     {
+        DataGridViewCellStyle itemsRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle itemsDefaultStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle ordersRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle ordersDefaultStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
@@ -307,6 +311,16 @@ public sealed partial class StaffPickupOrders
         orders.Font = new Font("Segoe UI", 9F);
         orders.Location = new Point(12, 40);
         orders.MultiSelect = false;
+        orders.AllowUserToResizeRows = false;
+        orders.AutoGenerateColumns = false;
+        ordersDefaultStyle.BackColor = Color.White;
+        ordersDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        ordersDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        ordersDefaultStyle.SelectionForeColor = Color.White;
+        orders.DefaultCellStyle = ordersDefaultStyle;
+        ordersRowStyle.BackColor = Color.White;
+        ordersRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        orders.RowsDefaultCellStyle = ordersRowStyle;
         orders.Name = "orders";
         orders.ReadOnly = true;
         orders.RowHeadersVisible = false;
@@ -486,6 +500,16 @@ public sealed partial class StaffPickupOrders
         items.Font = new Font("Segoe UI", 9F);
         items.Location = new Point(9, 148);
         items.MultiSelect = false;
+        items.AllowUserToResizeRows = false;
+        items.AutoGenerateColumns = false;
+        itemsDefaultStyle.BackColor = Color.White;
+        itemsDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        itemsDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        itemsDefaultStyle.SelectionForeColor = Color.White;
+        items.DefaultCellStyle = itemsDefaultStyle;
+        itemsRowStyle.BackColor = Color.White;
+        itemsRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        items.RowsDefaultCellStyle = itemsRowStyle;
         items.Name = "items";
         items.ReadOnly = true;
         items.RowHeadersVisible = false;

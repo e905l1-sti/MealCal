@@ -7,6 +7,8 @@ public sealed partial class AdminSalesManagement
 {
     private void InitializeComponent()
     {
+        DataGridViewCellStyle gridRowStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle gridDefaultStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         designSalesMetric0Card = new Panel();
@@ -427,6 +429,15 @@ public sealed partial class AdminSalesManagement
         grid.GridColor = Color.FromArgb(214, 222, 231);
         grid.Location = new Point(14, 41);
         grid.MultiSelect = false;
+        grid.AllowUserToResizeRows = false;
+        gridDefaultStyle.BackColor = Color.White;
+        gridDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        gridDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        gridDefaultStyle.SelectionForeColor = Color.White;
+        grid.DefaultCellStyle = gridDefaultStyle;
+        gridRowStyle.BackColor = Color.White;
+        gridRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
+        grid.RowsDefaultCellStyle = gridRowStyle;
         grid.Name = "grid";
         grid.AutoGenerateColumns = false;
         grid.ReadOnly = true;

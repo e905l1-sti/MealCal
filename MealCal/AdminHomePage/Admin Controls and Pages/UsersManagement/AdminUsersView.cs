@@ -8,6 +8,7 @@ namespace MealCal;
 public sealed partial class AdminUsersView : UserControl
 {
     private DataTable allUsers = new(); private int? selectedId;
+    // Initializes account management, role filters and account actions.
     public AdminUsersView()
     {
         InitializeComponent();
@@ -31,23 +32,27 @@ public sealed partial class AdminUsersView : UserControl
         roleFilter.SelectedIndexChanged += (_, _) => ApplyFilter();
         Load += (_, _) => RefreshUsers();
     }
-    private static Control Field(string caption, Control input, int width) { var p = new Panel { Width = width, Height = 95, Margin = new Padding(4) }; p.Controls.Add(new Label { Text = caption, AutoSize = true, Location = new Point(0, 8), ForeColor = Color.Gray, Font = new Font("Segoe UI", 8, FontStyle.Bold) }); input.Location = new Point(0, 32); input.Width = width - 8; input.Height = 30; p.Controls.Add(input); return p; }
+    // Loads user account records from the database and applies the current filters.
     private void RefreshUsers()
     {
         try { using var c = Database.GetConnection(); c.Open(); using var a = new SqlDataAdapter("SELECT user_id AS [User ID],full_name AS [Full Name],email AS [Username / Email],role_id AS [Role ID],CASE role_id WHEN 1 THEN 'Student' WHEN 2 THEN 'Canteen Staff' WHEN 3 THEN 'Admin' ELSE 'Other' END AS [Role] FROM dbo.Users ORDER BY full_name", c); allUsers = new DataTable(); a.Fill(allUsers); ManagementUi.BindDataGrid(grid, allUsers); count.Text = $"{allUsers.Rows.Count} accounts shown"; ApplyFilter(); }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Filters the loaded records according to the search and selected filter controls.
     private void ApplyFilter()
     {
         if (allUsers.Columns.Count == 0) return; var f = new List<string>(); string selected = roleFilter.SelectedItem?.ToString() ?? "All Roles"; if (selected != "All Roles") f.Add($"[Role] = '{selected}'");
         if (!string.IsNullOrWhiteSpace(search.Text)) { string s = search.Text.Replace("'", "''").Replace("[", "[[]").Replace("%", "[%]"); f.Add($"[Full Name] LIKE '%{s}%' OR [Username / Email] LIKE '%{s}%' OR CONVERT([User ID], 'System.String') LIKE '%{s}%'"); }
         allUsers.DefaultView.RowFilter = string.Join(" AND ", f.Select(x => $"({x})")); count.Text = $"{allUsers.DefaultView.Count} accounts shown";
     }
+    // Clears the editor so a new account can be created.
     private void NewUser() { selectedId = null; name.Clear(); email.Clear(); password.Clear(); role.SelectedIndex = 0; name.Focus(); }
+    // Copies the selected account details into the editing controls.
     private void SelectUser()
     {
         if (grid.CurrentRow?.Cells[colUserID.Index].Value is not object id) return; selectedId = Convert.ToInt32(id); name.Text = Convert.ToString(grid.CurrentRow.Cells[colFullName.Index].Value); email.Text = Convert.ToString(grid.CurrentRow.Cells[colUsernameEmail.Index].Value); password.Clear(); role.SelectedIndex = Math.Clamp(Convert.ToInt32(grid.CurrentRow.Cells[colRoleID.Index].Value) - 1, 0, 2);
     }
+    // Validates fields and creates or updates an account using a hashed password.
     private void SaveUser()
     {
         if (string.IsNullOrWhiteSpace(name.Text) || string.IsNullOrWhiteSpace(email.Text)) { MessageBox.Show(this, "Full name and email are required.", "MealCal"); return; }
@@ -69,6 +74,7 @@ public sealed partial class AdminUsersView : UserControl
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Confirms deletion and removes the selected account if allowed.
     private void DeleteUser()
     {
         if (selectedId is null) return; if (selectedId == UserSession.UserId) { MessageBox.Show(this, "You cannot delete the account currently signed in.", "MealCal"); return; }

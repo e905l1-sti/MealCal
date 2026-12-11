@@ -6,37 +6,22 @@ namespace MealCal
     public partial class LoginForm : Form
     {
         private bool loginInProgress;
-        // runs when new login is instantiated
+        // Initializes login controls and connects account and password visibility events.
         public LoginForm()
         {
             InitializeComponent();
-            CenterLoginPanel();
 
             lblCreateAccount.Click += lblCreateAccount_Click;
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
-            this.Resize += LoginForm_Resize;
         }
 
-        // centers the login panel either horizontally and vertically
-        private void CenterLoginPanel()
-        {
-            pnlLogin.Left = (this.ClientSize.Width - pnlLogin.Width) / 2;
-            pnlLogin.Top = (this.ClientSize.Height - pnlLogin.Height) / 2;
-        }
-
-        // keeps the login panel in center when the window is resized
-        private void LoginForm_Resize(object? sender, EventArgs e)
-        {
-            CenterLoginPanel();
-        }
-
-        // showing the password or hiding it in loginform
+        // Switches password masking on or off based on the checkbox.
         private void chkShowPassword_CheckedChanged(object? sender, EventArgs e)
         {
             txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;
         }
 
-        // Checking account and opening the correct dashboard
+        // Validates credentials and opens the dashboard matching the account role.
         private void btnLogin_Click(object? sender, EventArgs e)
         {
             string email = txtEmail.Text.Trim();
@@ -138,13 +123,7 @@ namespace MealCal
         // the register button below the login
        
 
-        // keeps the login panel centered when the background is resized
-        private void pbBackground_Resize(object sender, EventArgs e)
-        {
-                CenterLoginPanel();
-            }
-
-        // opens the registration form when create account is clicked
+        // Opens the registration form for a new account.
         private void lblCreateAccount_Click(object? sender, EventArgs e)
         {
             using (RegisterForm register = new RegisterForm())
@@ -154,6 +133,7 @@ namespace MealCal
                 this.Show();
             }
         }
+        // Reserved event handler for the welcome label; no additional action.
         private void lblWelcome_Click(object sender, EventArgs e)
         {
         }

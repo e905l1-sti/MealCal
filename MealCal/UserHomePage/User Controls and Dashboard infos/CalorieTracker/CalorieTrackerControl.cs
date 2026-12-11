@@ -16,30 +16,32 @@ namespace MealCal
             public int Id { get; init; }
             public string Name { get; init; } = string.Empty;
             public int Calories { get; init; }
+            // Formats a menu option as its name and calories for the dropdown.
             public override string ToString() => Name + " · " + Calories + " kcal";
         }
 
+        // Stores the date, meal name, category, quantity and calories of a logged entry.
         private sealed record CalorieEntry(DateTime When, string Name, string Category, int Quantity, int CaloriesPerServing);
 
+        // Initializes the tracker and connects item selection, logging and layout events.
         public CalorieTrackerControl() : this(UserSession.UserId ?? 0) { }
 
+        // Initializes the tracker and connects item selection, logging and layout events.
         public CalorieTrackerControl(int userId)
         {
             this.userId = userId;
             InitializeComponent();
-            AutoScroll = true;
             cmbMealType.SelectedIndex = 0;
             cmbMealType.SelectedIndexChanged += (_, _) => RefreshTracker();
             btnAddItem.Click += AddCalorieLog_Click;
-            Resize += (_, _) => ApplyResponsiveLayout();
             Load += (_, _) =>
             {
                 LoadMenuItems();
                 RefreshTracker();
             };
-            ApplyResponsiveLayout();
         }
 
+        // Loads available menu items into the logging dropdown.
         private void LoadMenuItems()
         {
             if (userId <= 0) return;
@@ -70,6 +72,7 @@ namespace MealCal
             }
         }
 
+        // Validates the selection and records the chosen food and quantity.
         private void AddCalorieLog_Click(object? sender, EventArgs e)
         {
             if (userId <= 0)
@@ -108,6 +111,7 @@ namespace MealCal
             }
         }
 
+        // Reads logged meals and updates the daily and weekly summaries.
         private void RefreshTracker()
         {
             if (userId <= 0) return;
@@ -190,6 +194,7 @@ namespace MealCal
             }
         }
 
+        // Infers a meal category from the item name when needed.
         private static string GuessMealType(string name)
         {
             string value = name.ToLowerInvariant();
@@ -201,38 +206,5 @@ namespace MealCal
             return "Rice Meals";
         }
 
-        private void ApplyResponsiveLayout()
-        {
-            int width = Math.Max(Width, 1055);
-            int height = Math.Max(Height, 690);
-            int margin = 20;
-            int gap = 18;
-            int leftWidth = Math.Max(600, (width - 2 * margin - gap) * 2 / 3);
-            int rightWidth = Math.Max(320, width - 2 * margin - gap - leftWidth);
-            int rightX = margin + leftWidth + gap;
-
-            pnlDailySummary.Location = new Point(margin, 85);
-            pnlDailySummary.Width = (width - 2 * margin - gap) / 2;
-            pnlNutritionHighlights.Location = new Point(pnlDailySummary.Right + gap, 85);
-            pnlNutritionHighlights.Width = width - margin - pnlNutritionHighlights.Left;
-            progressDailyCalories.Width = Math.Max(180, pnlDailySummary.Width - 30);
-
-            pnlMealBreakdown.Location = new Point(margin, 225);
-            pnlMealBreakdown.Size = new Size(leftWidth, 230);
-            dgvMealBreakdown.Width = leftWidth - 76;
-            pnlAddCalorieIntake.Location = new Point(rightX, 225);
-            pnlAddCalorieIntake.Size = new Size(rightWidth, 230);
-            cmbCanteenItem.Width = rightWidth - 30;
-            btnAddItem.Location = new Point(rightWidth - btnAddItem.Width - 16, btnAddItem.Top);
-
-            pnlWeeklySummary.Location = new Point(margin, 470);
-            pnlWeeklySummary.Size = new Size(leftWidth, Math.Max(200, height - 490));
-            dgvWeeklySummary.Width = leftWidth - 30;
-            dgvWeeklySummary.Height = Math.Max(145, pnlWeeklySummary.ClientSize.Height - 44);
-            dgvWeeklySummary.ColumnHeadersHeight = 24;
-            dgvWeeklySummary.RowTemplate.Height = 18;
-            pnlNutritionTips.Location = new Point(rightX, 470);
-            pnlNutritionTips.Size = new Size(rightWidth, Math.Max(200, height - 490));
-        }
     }
 }

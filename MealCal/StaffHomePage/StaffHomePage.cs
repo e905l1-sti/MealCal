@@ -6,16 +6,10 @@ namespace MealCal.Forms.StaffHomePage
 {
     public partial class StaffHomePage : Form
     {
-        // Constructor
+        // Initializes the staff dashboard, connects navigation and opens Inventory.
         public StaffHomePage()
         {
             InitializeComponent();
-
-            Text = "StaffHomePage";
-
-            // Open dashboard in full screen
-            this.WindowState = FormWindowState.Maximized;
-            this.StartPosition = FormStartPosition.CenterScreen;
 
             // Connect Logout button
             btnLogout.Click += btnLogout_Click;
@@ -24,20 +18,20 @@ namespace MealCal.Forms.StaffHomePage
             btnCalorieTracker.Click += (_, _) => ShowPage(new StaffPickupOrders());
             btnFeedback.Click += (_, _) => ShowPage(new StaffFeedback());
             btnSettings.Click += (_, _) => ShowPage(new StaffSettings());
-            btnMyOrders.Text = "  Inventory";
-            btnCalorieTracker.Text = "  Pick-Up Orders";
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 2 ? "Staff" : "Role";
             StyleNavigation(btnMyOrders);
             ShowPage(new StaffInventory());
         }
 
+        // Refreshes the username and role from the current session.
         public void RefreshUserIdentity()
         {
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 2 ? "Staff" : "Role";
         }
 
+        // Applies active and inactive sidebar button colors and styles.
         private void StyleNavigation(Button activeButton)
         {
             Button[] navigation = { btnMyOrders, btnCalorieTracker, btnFeedback, btnSettings };
@@ -55,6 +49,7 @@ namespace MealCal.Forms.StaffHomePage
             }
         }
 
+        // Replaces the current dashboard page and updates its active navigation button.
         private void ShowPage(UserControl page)
         {
             pnlContent.SuspendLayout();
@@ -68,7 +63,7 @@ namespace MealCal.Forms.StaffHomePage
             else if (page is StaffSettings) StyleNavigation(btnSettings);
         }
 
-        // Logout button
+        // Confirms logout, ends the session and returns to the login screen.
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -84,7 +79,7 @@ namespace MealCal.Forms.StaffHomePage
             }
         }
 
-        // Sidebar paint event
+        // Reserved sidebar paint event; no custom drawing is performed.
         private void pnlSidebar_Paint(object? sender, PaintEventArgs e)
         {
         }

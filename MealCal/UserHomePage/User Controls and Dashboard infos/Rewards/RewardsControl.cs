@@ -15,8 +15,10 @@ namespace MealCal
         private readonly int userId;
         private readonly List<Panel> extraRewardCards = new();
         private Image? defaultRewardImage;
+        // Represents a database reward offer with point cost, linked item and stock status.
         private sealed record RewardOffer(int Id, string Name, int Cost, int? MenuId, int? Calories, bool Available);
 
+        // Initializes the reward catalog, reward button and student point balance.
         public RewardsControl(int userId)
         {
             this.userId = userId;
@@ -28,6 +30,7 @@ namespace MealCal
             LoadPoints();
         }
 
+        // Queries actual reward records and renders available offers using the Designer template.
         private void LoadCatalog()
         {
             using var connection = Database.GetConnection();
@@ -54,6 +57,7 @@ namespace MealCal
             }
         }
 
+        // Copies the template controls for an additional database reward offer.
         private Panel CreateRewardCard()
         {
             var card = new Panel { Size=panel6.Size, BackColor=panel6.BackColor, BorderStyle=panel6.BorderStyle };
@@ -74,6 +78,7 @@ namespace MealCal
             return card;
         }
 
+        // Fills the reward card with the real offer, cost and availability.
         private void RenderOffer(Panel card,RewardOffer offer)
         {
             card.Tag=offer;
@@ -87,6 +92,7 @@ namespace MealCal
                 picture.Image=offer.Name.Equals("Pork Tonkatsu",StringComparison.OrdinalIgnoreCase)?defaultRewardImage:null;
         }
 
+        // Validates balance and availability, then records redemption and adjusts stock atomically.
         private void RedeemReward(Panel card)
         {
             if (userId<=0 || card.Tag is not RewardOffer offer || !offer.Available || offer.Cost<=0) return;
@@ -118,6 +124,7 @@ namespace MealCal
             catch(Exception ex){MessageBox.Show(this,"Could not redeem this reward.\n\n"+ex.Message,"Rewards",MessageBoxButtons.OK,MessageBoxIcon.Error);}
         }
 
+        // Loads the student's point balance, redemption totals and transaction history.
         private void LoadPoints()
         {
             try

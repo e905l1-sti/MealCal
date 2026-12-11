@@ -10,23 +10,16 @@ namespace MealCal.Forms.AdminHomePage
 {
     public partial class AdminHomePage : Form
     {
+        // Initializes the administrator dashboard, connects navigation and opens Sales Management.
         public AdminHomePage()
         {
             InitializeComponent();
-
-            btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.FlatAppearance.BorderColor = Color.LightCoral;
-            btnLogout.ForeColor = Color.Firebrick;
 
             foreach (Button button in new[] { btnAdminSalesManagement, btnAdminOrderFood, btnCalorieTracker, btnAdminFeedback, btnAdminSettings, btnAdminProfile })
             {
                 button.BackColor = pnlSidebar.BackColor;
                 button.UseVisualStyleBackColor = false;
             }
-
-            // Open dashboard in full screen
-            this.WindowState = FormWindowState.Maximized;
-            this.StartPosition = FormStartPosition.CenterScreen;
 
             // Connect the Logout button
             btnLogout.Click += btnLogout_Click;
@@ -39,7 +32,6 @@ namespace MealCal.Forms.AdminHomePage
             btnAdminProfile.Click += (_, _) => ShowPage(new AdminProfile());
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 3 ? "Admin" : "Role";
-            Text = "AdminHomePage";
             pnlProfile.Dock = DockStyle.Fill;
             pnlContent.Dock = DockStyle.None;
             pnlContent.Location = new Point(0, 57);
@@ -51,6 +43,7 @@ namespace MealCal.Forms.AdminHomePage
             ShowPage(new AdminSalesManagement());
         }
 
+        // Replaces the current dashboard page and updates its active navigation button.
         private void ShowPage(UserControl page)
         {
             pnlContent.SuspendLayout();
@@ -71,6 +64,7 @@ namespace MealCal.Forms.AdminHomePage
             if (active is not null) StyleNavigation(active);
         }
 
+        // Applies active and inactive sidebar button colors and styles.
         private void StyleNavigation(Button active)
         {
             Button[] buttons = { btnAdminSalesManagement, btnAdminOrderFood, btnCalorieTracker, btnAdminFeedback, btnAdminSettings, btnAdminProfile };
@@ -85,13 +79,14 @@ namespace MealCal.Forms.AdminHomePage
             }
         }
 
+        // Refreshes the username and role from the current session.
         public void RefreshUserIdentity()
         {
             lblUserName.Text = UserSession.FullName;
             lblUserRole.Text = UserSession.RoleId == 3 ? "Admin" : "Role";
         }
 
-        // Logout button
+        // Confirms logout, ends the session and returns to the login screen.
         private void btnLogout_Click(object? sender, EventArgs e)
         {
             DialogResult result = MessageBox.Show(
@@ -107,12 +102,12 @@ namespace MealCal.Forms.AdminHomePage
             }
         }
 
-        // Sidebar paint event
+        // Reserved sidebar paint event; no custom drawing is performed.
         private void pnlSidebar_Paint(object sender, PaintEventArgs e)
         {
         }
 
-        // Rewards click event (for future use)
+        // Reserved legacy Rewards click event; no additional action.
         private void btnRewards_Click(object sender, EventArgs e)
         {
         }

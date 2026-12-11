@@ -9,6 +9,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
 {
     private DataTable allFeedback = new();
 
+    // Initializes the feedback controls and connects actions and filters.
     public AdminFeedbackManagement()
     {
         InitializeComponent();
@@ -41,17 +42,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
         Load += (_, _) => RefreshFeedback();
     }
 
-    private Control CreateMetric(string caption, Label value, Color color)
-    {
-        var panel = new Panel { Dock = DockStyle.Fill, Margin = new Padding(5), BackColor = Color.White, Padding = new Padding(16, 10, 10, 5), BorderStyle = BorderStyle.FixedSingle };
-        var stripe = new Panel { Dock = DockStyle.Left, Width = 7, BackColor = color };
-        var title = new Label { Text = caption.ToUpperInvariant(), Dock = DockStyle.Top, Height = 20, Font = new Font("Segoe UI", 8, FontStyle.Bold), ForeColor = Color.Gray };
-        value.Dock = DockStyle.Top; value.Height = 42; value.Font = new Font("Segoe UI", 18, FontStyle.Bold); value.ForeColor = color;
-        panel.Controls.Add(value); panel.Controls.Add(title); panel.Controls.Add(stripe);
-        panel.Controls.Add(new Panel { Dock = DockStyle.Bottom, Height = 1, BackColor = Color.FromArgb(100, 100, 100) });
-        return panel;
-    }
-
+    // Queries feedback records, refreshes the summary and applies the current filters.
     private void RefreshFeedback()
     {
         try
@@ -68,6 +59,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
 
+    // Filters the loaded records according to the search and selected filter controls.
     private void ApplyFilter()
     {
         if (allFeedback.DefaultView is null) return;
@@ -82,6 +74,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
         ShowSelectedFeedback();
     }
 
+    // Displays details for the feedback record selected in the grid.
     private void ShowSelectedFeedback()
     {
         if (grid.CurrentRow?.DataBoundItem is not DataRowView row) return;
@@ -90,6 +83,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
         response.Text = Convert.ToString(row["Response"]);
     }
 
+    // Updates the selected feedback status and optionally preserves the response.
     private void SetFeedback(string value, bool keepResponse)
     {
         if (grid.CurrentRow?.Cells[colFeedbackID.Index].Value is not object id) return;
@@ -104,6 +98,7 @@ public sealed partial class AdminFeedbackManagement : UserControl
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
 
+    // Validates and saves the response to the selected feedback record.
     private void SendResponse()
     {
         if (string.IsNullOrWhiteSpace(response.Text)) { MessageBox.Show(this, "Write a response first.", "MealCal"); return; }

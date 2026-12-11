@@ -214,7 +214,7 @@
             btnCalorieTracker.Padding = new Padding(10, 0, 0, 0);
             btnCalorieTracker.Size = new Size(192, 42);
             btnCalorieTracker.TabIndex = 3;
-            btnCalorieTracker.Text = "   Pick-Up Orders";
+            btnCalorieTracker.Text = "  Pick-Up Orders";
             btnCalorieTracker.TextAlign = ContentAlignment.MiddleLeft;
             btnCalorieTracker.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnCalorieTracker.UseVisualStyleBackColor = true;
@@ -308,6 +308,8 @@
             // 
             // StaffHomePage
             // 
+            WindowState = FormWindowState.Maximized;
+            StartPosition = FormStartPosition.CenterScreen;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1084, 749);
@@ -315,7 +317,7 @@
             Controls.Add(menuStripOrder);
             Controls.Add(pnlSidebar);
             Name = "StaffHomePage";
-            Text = "StaffHomepage";
+            Text = "StaffHomePage";
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             pnlProfile.ResumeLayout(false);
             pnlProfile.PerformLayout();

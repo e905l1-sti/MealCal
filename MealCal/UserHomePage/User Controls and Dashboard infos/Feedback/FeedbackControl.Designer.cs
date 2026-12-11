@@ -123,8 +123,9 @@
             pnlSubmitFeedback.Controls.Add(label1);
             pnlSubmitFeedback.Controls.Add(lblSubmitFeedback);
             pnlSubmitFeedback.Location = new Point(20, 83);
+            pnlSubmitFeedback.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlSubmitFeedback.Name = "pnlSubmitFeedback";
-            pnlSubmitFeedback.Size = new Size(1020, 574);
+            pnlSubmitFeedback.Size = new Size(1130, 587);
             pnlSubmitFeedback.TabIndex = 4;
             // 
             // button2
@@ -136,6 +137,7 @@
             button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button2.ForeColor = Color.DarkSlateGray;
             button2.Location = new Point(30, 509);
+            button2.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             button2.Name = "button2";
             button2.Size = new Size(173, 35);
             button2.TabIndex = 35;
@@ -414,7 +416,8 @@
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button1.ForeColor = Color.DarkSlateGray;
-            button1.Location = new Point(212, 509);
+            button1.Location = new Point(836, 509);
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             button1.Name = "button1";
             button1.Size = new Size(264, 35);
             button1.TabIndex = 16;
@@ -428,9 +431,10 @@
             txtComments.ForeColor = Color.Gray;
             txtComments.Location = new Point(30, 357);
             txtComments.Multiline = true;
+            txtComments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             txtComments.Name = "txtComments";
             txtComments.PlaceholderText = "Write your comments here...";
-            txtComments.Size = new Size(446, 146);
+            txtComments.Size = new Size(1070, 146);
             txtComments.TabIndex = 15;
             // 
             // label8
@@ -515,8 +519,9 @@
             cmbOrderItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbOrderItem.FormattingEnabled = true;
             cmbOrderItem.Location = new Point(21, 87);
+            cmbOrderItem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbOrderItem.Name = "cmbOrderItem";
-            cmbOrderItem.Size = new Size(455, 25);
+            cmbOrderItem.Size = new Size(1088, 25);
             cmbOrderItem.TabIndex = 7;
             // 
             // label1
@@ -543,6 +548,8 @@
             // 
             // FeedbackControl
             // 
+            AutoScroll = true;
+            MinimumSize = new Size(1060, 690);
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.WhiteSmoke;
@@ -550,7 +557,7 @@
             Controls.Add(lblRewardsDescription);
             Controls.Add(lblFeedbackTitle);
             Name = "FeedbackControl";
-            Size = new Size(1060, 701);
+            Size = new Size(1170, 690);
             pnlSubmitFeedback.ResumeLayout(false);
             pnlSubmitFeedback.PerformLayout();
             ResumeLayout(false);

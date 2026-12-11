@@ -9,6 +9,7 @@ public sealed partial class AdminInventoryManagement : UserControl
 {
     private int? selectedId;
     private DataTable allItems = new();
+    // Initializes inventory controls, category filters and action buttons.
     public AdminInventoryManagement()
     {
         InitializeComponent();
@@ -35,13 +36,7 @@ public sealed partial class AdminInventoryManagement : UserControl
         Load += (_, _) => RefreshItems();
     }
 
-    private static Control Field(string caption, Control input)
-    {
-        var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2, Margin = new Padding(0, 2, 0, 2) };
-        panel.RowStyles.Add(new RowStyle(SizeType.Absolute, 19)); panel.RowStyles.Add(new RowStyle(SizeType.Percent, 100));
-        panel.Controls.Add(new Label { Text = caption, Dock = DockStyle.Fill, ForeColor = Color.Gray, Font = new Font("Segoe UI", 8, FontStyle.Bold) }, 0, 0); input.Dock = DockStyle.Fill; panel.Controls.Add(input, 0, 1); return panel;
-    }
-
+    // Loads menu and inventory records and refreshes the item grid.
     private void RefreshItems()
     {
         try
@@ -54,6 +49,7 @@ public sealed partial class AdminInventoryManagement : UserControl
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Filters the loaded records according to the search and selected filter controls.
     private void ApplyFilter()
     {
         if (allItems.Columns.Count == 0) return;
@@ -62,17 +58,21 @@ public sealed partial class AdminInventoryManagement : UserControl
         if (stockFilter.SelectedItem?.ToString() is string filter && filter != "All stock statuses") clauses.Add($"[Status] = '{filter}'");
         allItems.DefaultView.RowFilter = string.Join(" AND ", clauses.Select(c => $"({c})"));
     }
+    // Copies the selected inventory record into the editing controls.
     private void SelectItem()
     {
         if (grid.CurrentRow?.Cells[colItemID.Index].Value is null) return;
         selectedId = Convert.ToInt32(grid.CurrentRow.Cells[colItemID.Index].Value); item.Text = Convert.ToString(grid.CurrentRow.Cells[colItem.Index].Value); price.Value = decimal.TryParse(Convert.ToString(grid.CurrentRow.Cells[colPrice.Index].Value), out var p) ? Math.Clamp(p, 0, price.Maximum) : 0; calories.Value = decimal.TryParse(Convert.ToString(grid.CurrentRow.Cells[colCalories.Index].Value), out var cal) ? Math.Clamp(cal, 0, calories.Maximum) : 0; stock.Value = decimal.TryParse(Convert.ToString(grid.CurrentRow.Cells[colStock.Index].Value), out var s) ? Math.Clamp(s, 0, stock.Maximum) : 0; low.Value = decimal.TryParse(Convert.ToString(grid.CurrentRow.Cells[colThreshold.Index].Value), out var l) ? Math.Clamp(l, 0, low.Maximum) : 0;
     }
+    // Clears inventory inputs and restores their default values.
     private void ClearEditor() { item.Clear(); price.Value = 0; calories.Value = 0; stock.Value = 0; low.Value = 5; }
+    // Increases stock for the selected item and refreshes the inventory data.
     private void RestockSelected()
     {
         if (selectedId is null) { MessageBox.Show(this, "Select an item to restock.", "MealCal"); return; }
         stock.Value = Math.Min(stock.Maximum, stock.Value + 10); SaveItem();
     }
+    // Validates and saves menu item and stock data using a transaction.
     private void SaveItem()
     {
         if (string.IsNullOrWhiteSpace(item.Text)) { MessageBox.Show(this, "Enter an item name.", "MealCal"); return; }
@@ -95,6 +95,7 @@ public sealed partial class AdminInventoryManagement : UserControl
         }
         catch (Exception ex) { ManagementUi.ShowDbError(this, ex); }
     }
+    // Confirms deletion of the selected menu and inventory item.
     private void DeleteItem()
     {
         if (!selectedId.HasValue) return;

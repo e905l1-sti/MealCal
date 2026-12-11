@@ -7,20 +7,7 @@ namespace MealCal
 {
     public partial class RegisterForm : Form
     {
-        // Original control positions
-        private int originalPanelHeight;
-        private int originalShowPasswordTop;
-        private int originalRegisterTop;
-        private int originalBackToLoginTop;
-        private int originalAlreadyHaveAccountTop;
-
-        // Space occupied by Confirm Password
-        private int compactOffset;
-
-        // Already have an account label
-        private Label? lblAlreadyHaveAccount;
-
-        // Constructor
+        // Initializes registration and connects the password-confirmation and account actions.
         public RegisterForm()
         {
             InitializeComponent();
@@ -33,76 +20,12 @@ namespace MealCal
             chkShowPassword.CheckedChanged += chkShowPassword_CheckedChanged;
             txtPassword.TextChanged += txtPassword_TextChanged;
 
-            // Hide passwords by default
-            txtPassword.UseSystemPasswordChar = true;
-            txtConfirmPassword.UseSystemPasswordChar = true;
-
-            // Find the Already have an account label
-            lblAlreadyHaveAccount =
-                FindLabelByText(this, "Already have an account");
-
-            // Save original positions
-            originalPanelHeight = pnlRegister.Height;
-            originalShowPasswordTop = chkShowPassword.Top;
-            originalRegisterTop = btnRegister.Top;
-            originalBackToLoginTop = lblBackToLogin.Top;
-
-            if (lblAlreadyHaveAccount != null)
-            {
-                originalAlreadyHaveAccountTop =
-                    lblAlreadyHaveAccount.Top;
-            }
-
-            // Calculate space occupied by confirmation controls
-            compactOffset = Math.Max(
-                0,
-                chkShowPassword.Top - lblConfirmPassword.Top
-            );
-
             // Hide Confirm Password initially
             SetConfirmPasswordVisibility(false);
 
-            // Center registration panel
-            CenterRegisterPanel();
-
-            this.Resize += (s, e) => CenterRegisterPanel();
         }
 
-        // Find a label by its displayed text
-        private Label? FindLabelByText(Control parent, string text)
-        {
-            foreach (Control control in parent.Controls)
-            {
-                if (control is Label label &&
-                    label.Text.Contains(
-                        text,
-                        StringComparison.OrdinalIgnoreCase))
-                {
-                    return label;
-                }
-
-                Label? found = FindLabelByText(control, text);
-
-                if (found != null)
-                {
-                    return found;
-                }
-            }
-
-            return null;
-        }
-
-        // Center registration panel
-        private void CenterRegisterPanel()
-        {
-            pnlRegister.Left =
-                (this.ClientSize.Width - pnlRegister.Width) / 2;
-
-            pnlRegister.Top =
-                (this.ClientSize.Height - pnlRegister.Height) / 2;
-        }
-
-        // Detect password typing
+        // Shows or hides password-confirmation controls as the password is entered.
         private void txtPassword_TextChanged(
             object? sender, EventArgs e)
         {
@@ -112,48 +35,14 @@ namespace MealCal
             SetConfirmPasswordVisibility(showConfirmPassword);
         }
 
-        // Show or hide Confirm Password
+        // Shows or hides the confirmation row; the Designer flow layout repositions the other controls.
         private void SetConfirmPasswordVisibility(bool visible)
         {
-            lblConfirmPassword.Visible = visible;
-            txtConfirmPassword.Visible = visible;
-
-            int offset = visible ? 0 : compactOffset;
-
-            // Move controls below Confirm Password
-            chkShowPassword.Top =
-                originalShowPasswordTop - offset;
-
-            btnRegister.Top =
-                originalRegisterTop - offset;
-
-            lblBackToLogin.Top =
-                originalBackToLoginTop - offset;
-
-            // Move Already have an account text too
-            if (lblAlreadyHaveAccount != null)
-            {
-                lblAlreadyHaveAccount.Top =
-                    originalAlreadyHaveAccountTop - offset;
-
-                lblAlreadyHaveAccount.Visible = true;
-            }
-
-            // Adjust panel height
-            pnlRegister.Height = visible
-                ? originalPanelHeight
-                : originalPanelHeight - compactOffset;
-
-            // Clear confirmation when hidden
-            if (!visible)
-            {
-                txtConfirmPassword.Clear();
-            }
-
-            CenterRegisterPanel();
+            pnlConfirmRow.Visible = visible;
+            if (!visible) txtConfirmPassword.Clear();
         }
 
-        // Show or hide both passwords
+        // Switches password masking on or off based on the checkbox.
         private void chkShowPassword_CheckedChanged(
             object? sender, EventArgs e)
         {
@@ -163,7 +52,7 @@ namespace MealCal
             txtConfirmPassword.UseSystemPasswordChar = !showPassword;
         }
 
-        // Register button
+        // Validates account details and inserts the new student with a securely hashed password.
         private void btnRegister_Click(object? sender, EventArgs e)
         {
             string fullName = txtFullName.Text.Trim();
@@ -285,13 +174,14 @@ namespace MealCal
             }
         }
 
-        // Return to LoginForm
+        // Returns the user to the login form.
         private void lblBackToLogin_Click(
             object? sender, EventArgs e)
         {
             this.Close();
         }
 
+        // Reserved registration panel paint event; no custom drawing is performed.
         private void pnlRegister_Paint(object sender, PaintEventArgs e)
         {
 

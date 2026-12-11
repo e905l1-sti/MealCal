@@ -14,14 +14,13 @@ namespace MealCal
     {
         private int consumedCalories;
 
+        // Initializes profile editing, photo upload, preferences and password actions.
         public ProfileControl()
         {
             InitializeComponent();
             if (ManagementUi.IsDesigner) return;
 
             cmbPickupWindow.SelectedIndex = 1;
-            btnSaveChanges.Enabled = false;
-            txtContactNum.PlaceholderText = "Optional";
             btnChangePhoto.Click += (_, _) => ChangePhoto();
             Disposed += (_, _) => picProfile.Image?.Dispose();
             btnEditProfile.Click += (_, _) => SetProfileEditing(true);
@@ -32,6 +31,7 @@ namespace MealCal
             Load += (_, _) => LoadProfile();
         }
 
+        // Loads the student's profile, photo, preferences and account summaries.
         private void LoadProfile()
         {
             if (UserSession.UserId is not int userId) return;
@@ -102,9 +102,11 @@ namespace MealCal
             catch (Exception ex) { ShowError("Your profile could not be loaded.", ex); }
         }
 
+        // Reads a database Boolean value or returns its supplied default.
         private static bool ReadFlag(SqlDataReader reader, string name, bool defaultValue) =>
             reader[name] == DBNull.Value ? defaultValue : Convert.ToBoolean(reader[name]);
 
+        // Toggles whether personal profile fields can be edited and saved.
         private void SetProfileEditing(bool enabled)
         {
             txtFullName.ReadOnly = txtEmailAddress.ReadOnly = txtContactNum.ReadOnly = !enabled;
@@ -113,12 +115,14 @@ namespace MealCal
             if (enabled) txtFullName.Focus();
         }
 
+        // Updates the fallback initials when a profile photo is not displayed.
         private void UpdateInitials()
         {
             string[] parts = txtFullName.Text.Split(' ', StringSplitOptions.RemoveEmptyEntries);
             lblInitials.Text = string.Concat(parts.Take(2).Select(p => char.ToUpperInvariant(p[0])));
         }
 
+        // Validates and saves personal information to the user's database record.
         private void SaveProfile()
         {
             if (UserSession.UserId is not int userId) return;
@@ -146,6 +150,7 @@ namespace MealCal
             catch (Exception ex) { ShowError("Your profile could not be saved.", ex); }
         }
 
+        // Lets the user choose an image, validates it and saves a resized copy.
         private void ChangePhoto()
         {
             if (UserSession.UserId is not int userId) return;
@@ -168,6 +173,7 @@ namespace MealCal
             catch (Exception ex) { ShowError("Your profile photo could not be updated.", ex); }
         }
 
+        // Stores the processed image bytes in the student's database record.
         private void SaveProfilePhoto(int userId, byte[] photo)
         {
             using var connection = Database.GetConnection();
@@ -179,6 +185,7 @@ namespace MealCal
             DisplayPhoto(photo);
         }
 
+        // Decodes the saved picture and switches between photo and initials.
         private void DisplayPhoto(byte[]? bytes)
         {
             Image? photo = null;
@@ -194,6 +201,7 @@ namespace MealCal
             old?.Dispose();
         }
 
+        // Saves personal dietary, pickup and notification preferences and the entered calorie target.
         private void SavePreferences()
         {
             if (UserSession.UserId is not int userId) return;
@@ -230,6 +238,7 @@ namespace MealCal
             catch (Exception ex) { ShowError("Your calorie goal and preferences could not be saved.", ex); }
         }
 
+        // Updates the display of today's logged calories and the configured target.
         private void RefreshCalorieProgress(int goal)
         {
             lblCalorieIntake.Text = $"{consumedCalories:N0} / {goal:N0} kcal";
@@ -237,6 +246,7 @@ namespace MealCal
             prgDailyCalories.Value = Math.Clamp(consumedCalories, 0, prgDailyCalories.Maximum);
         }
 
+        // Verifies the current password and saves a secure hash of the new password.
         private void ChangePassword()
         {
             if (UserSession.UserId is not int userId) return;
@@ -256,6 +266,7 @@ namespace MealCal
             catch (Exception ex) { ShowError("Your password could not be changed.", ex); }
         }
 
+        // Displays an explanatory error message when a profile action fails.
         private void ShowError(string message, Exception ex) => MessageBox.Show(this,
             message + "\n\n" + ex.Message, "MealCal", MessageBoxButtons.OK, MessageBoxIcon.Error);
     }
