@@ -366,12 +366,13 @@ namespace MealCal
             // 
             // label29
             // 
-            label29.AutoSize = true;
+            label29.AutoSize = false;
+            label29.AutoEllipsis = true;
             label29.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label29.ForeColor = Color.Black;
             label29.Location = new Point(124, 14);
             label29.Name = "label29";
-            label29.Size = new Size(58, 15);
+            label29.Size = new Size(124, 26);
             label29.TabIndex = 16;
             label29.Text = "Cornsilog";
             // 
@@ -457,12 +458,13 @@ namespace MealCal
             // 
             // label25
             // 
-            label25.AutoSize = true;
+            label25.AutoSize = false;
+            label25.AutoEllipsis = true;
             label25.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label25.ForeColor = Color.Black;
             label25.Location = new Point(124, 14);
             label25.Name = "label25";
-            label25.Size = new Size(44, 15);
+            label25.Size = new Size(124, 26);
             label25.TabIndex = 16;
             label25.Text = "Chippy";
             // 
@@ -548,12 +550,13 @@ namespace MealCal
             // 
             // label21
             // 
-            label21.AutoSize = true;
+            label21.AutoSize = false;
+            label21.AutoEllipsis = true;
             label21.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label21.ForeColor = Color.Black;
             label21.Location = new Point(124, 14);
             label21.Name = "label21";
-            label21.Size = new Size(83, 15);
+            label21.Size = new Size(124, 26);
             label21.TabIndex = 16;
             label21.Text = "Egg Sandwich";
             // 
@@ -639,12 +642,13 @@ namespace MealCal
             // 
             // label17
             // 
-            label17.AutoSize = true;
+            label17.AutoSize = false;
+            label17.AutoEllipsis = true;
             label17.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label17.ForeColor = Color.Black;
             label17.Location = new Point(124, 14);
             label17.Name = "label17";
-            label17.Size = new Size(58, 15);
+            label17.Size = new Size(124, 26);
             label17.TabIndex = 16;
             label17.Text = "Nagaraya";
             // 
@@ -730,12 +734,13 @@ namespace MealCal
             // 
             // label13
             // 
-            label13.AutoSize = true;
+            label13.AutoSize = false;
+            label13.AutoEllipsis = true;
             label13.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label13.ForeColor = Color.Black;
             label13.Location = new Point(124, 14);
             label13.Name = "label13";
-            label13.Size = new Size(97, 15);
+            label13.Size = new Size(124, 26);
             label13.TabIndex = 16;
             label13.Text = "Hamonado-silog";
             // 
@@ -821,12 +826,13 @@ namespace MealCal
             // 
             // label8
             // 
-            label8.AutoSize = true;
+            label8.AutoSize = false;
+            label8.AutoEllipsis = true;
             label8.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.Black;
             label8.Location = new Point(124, 14);
             label8.Name = "label8";
-            label8.Size = new Size(63, 15);
+            label8.Size = new Size(124, 26);
             label8.TabIndex = 16;
             label8.Text = "HealthTea";
             // 

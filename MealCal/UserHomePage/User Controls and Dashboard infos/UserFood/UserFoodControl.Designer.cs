@@ -67,7 +67,8 @@ namespace MealCal
             colQty = new DataGridViewTextBoxColumn();
             colPrice = new DataGridViewTextBoxColumn();
             colCalories = new DataGridViewTextBoxColumn();
-            colRemove = new DataGridViewButtonColumn();
+            colDecrease = new DataGridViewButtonColumn();
+            colIncrease = new DataGridViewButtonColumn();
             label60 = new Label();
             flpFoodItems = new FlowLayoutPanel();
             panel2 = new Panel();
@@ -426,7 +427,7 @@ namespace MealCal
             lblOrderTitle.AutoSize = true;
             lblOrderTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblOrderTitle.ForeColor = Color.DarkSlateGray;
-            lblOrderTitle.Location = new Point(14, 26);
+            lblOrderTitle.Location = new Point(14, 14);
             lblOrderTitle.Name = "lblOrderTitle";
             lblOrderTitle.Size = new Size(329, 37);
             lblOrderTitle.TabIndex = 0;
@@ -444,7 +445,7 @@ namespace MealCal
             pnlMenuFilters.Controls.Add(btnBeverages);
             pnlMenuFilters.Controls.Add(label63);
             pnlMenuFilters.Controls.Add(timePickUp);
-            pnlMenuFilters.Location = new Point(14, 78);
+            pnlMenuFilters.Location = new Point(14, 55);
             pnlMenuFilters.Name = "pnlMenuFilters";
             pnlMenuFilters.Size = new Size(677, 72);
             pnlMenuFilters.TabIndex = 0;
@@ -571,9 +572,9 @@ namespace MealCal
             pnlOrderSummary.Controls.Add(lblItemsTotal);
             pnlOrderSummary.Controls.Add(dgvOrderSummary);
             pnlOrderSummary.Controls.Add(label60);
-            pnlOrderSummary.Location = new Point(711, 78);
+            pnlOrderSummary.Location = new Point(711, 55);
             pnlOrderSummary.Name = "pnlOrderSummary";
-            pnlOrderSummary.Size = new Size(439, 592);
+            pnlOrderSummary.Size = new Size(439, 615);
             pnlOrderSummary.TabIndex = 11;
             // 
             // btnPlaceOrder
@@ -847,7 +848,7 @@ namespace MealCal
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dgvOrderSummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvOrderSummary.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvOrderSummary.Columns.AddRange(new DataGridViewColumn[] { colItem, colQty, colPrice, colCalories, colRemove });
+            dgvOrderSummary.Columns.AddRange(new DataGridViewColumn[] { colItem, colQty, colPrice, colCalories, colDecrease, colIncrease });
             dgvOrderSummary.Location = new Point(20, 58);
             dgvOrderSummary.Name = "dgvOrderSummary";
             dgvOrderSummary.ReadOnly = true;
@@ -859,41 +860,55 @@ namespace MealCal
             // 
             // colItem
             // 
-            colItem.FillWeight = 83.75635F;
+            colItem.FillWeight = 150F;
             colItem.HeaderText = "Item";
             colItem.Name = "colItem";
             colItem.ReadOnly = true;
             // 
             // colQty
             // 
-            colQty.FillWeight = 83.75635F;
+            colQty.FillWeight = 48F;
             colQty.HeaderText = "Qty";
             colQty.Name = "colQty";
             colQty.ReadOnly = true;
             // 
             // colPrice
             // 
-            colPrice.FillWeight = 83.75635F;
+            colPrice.FillWeight = 83F;
             colPrice.HeaderText = "Price";
             colPrice.Name = "colPrice";
             colPrice.ReadOnly = true;
             // 
             // colCalories
             // 
-            colCalories.FillWeight = 83.75635F;
+            colCalories.FillWeight = 89F;
             colCalories.HeaderText = "Calories";
             colCalories.Name = "colCalories";
             colCalories.ReadOnly = true;
             // 
-            // colRemove
+            // colDecrease
             // 
-            colRemove.FillWeight = 164.974625F;
-            colRemove.FlatStyle = FlatStyle.Flat;
-            colRemove.HeaderText = "Action";
-            colRemove.Name = "colRemove";
-            colRemove.ReadOnly = true;
-            colRemove.Text = "Remove";
-            colRemove.UseColumnTextForButtonValue = true;
+            colDecrease.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            colDecrease.HeaderText = "−";
+            colDecrease.Name = "colDecrease";
+            colDecrease.ReadOnly = true;
+            colDecrease.Resizable = DataGridViewTriState.True;
+            colDecrease.Text = "−";
+            colDecrease.ToolTipText = "Decrease quantity by one; removes item at zero";
+            colDecrease.UseColumnTextForButtonValue = true;
+            colDecrease.Width = 42;
+            // 
+            // colIncrease
+            // 
+            colIncrease.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+            colIncrease.HeaderText = "+";
+            colIncrease.Name = "colIncrease";
+            colIncrease.ReadOnly = true;
+            colIncrease.Resizable = DataGridViewTriState.True;
+            colIncrease.Text = "+";
+            colIncrease.ToolTipText = "Increase quantity by one, subject to available stock";
+            colIncrease.UseColumnTextForButtonValue = true;
+            colIncrease.Width = 42;
             // 
             // label60
             // 
@@ -950,9 +965,9 @@ namespace MealCal
             flpFoodItems.Controls.Add(panel37);
             flpFoodItems.Controls.Add(panel38);
             flpFoodItems.Controls.Add(panel39);
-            flpFoodItems.Location = new Point(14, 150);
+            flpFoodItems.Location = new Point(14, 133);
             flpFoodItems.Name = "flpFoodItems";
-            flpFoodItems.Size = new Size(677, 520);
+            flpFoodItems.Size = new Size(677, 537);
             flpFoodItems.TabIndex = 10;
             // 
             // panel2
@@ -4822,7 +4837,8 @@ namespace MealCal
         private DataGridViewTextBoxColumn colQty;
         private DataGridViewTextBoxColumn colPrice;
         private DataGridViewTextBoxColumn colCalories;
-        private DataGridViewButtonColumn colRemove;
+        private DataGridViewButtonColumn colDecrease;
+        private DataGridViewButtonColumn colIncrease;
         private Label lblPointsHotsilog;
         private Label lblPointsLongsilog;
         private Label lblPointsTapsilog;

@@ -75,7 +75,9 @@ namespace MealCal
                 LEFT JOIN dbo.Categories c ON c.category_id=m.category_id ORDER BY m.menu_item_id", connection);
             using var reader = command.ExecuteReader();
             var cards = flpFoodItems.Controls.OfType<Panel>().Select(card => (Card: card, Button: card.Controls.OfType<Button>().FirstOrDefault()))
-                .Where(x => x.Button?.Tag is string).ToDictionary(x => (string)x.Button!.Tag!, x => x.Card, StringComparer.OrdinalIgnoreCase);
+                .Where(x => x.Button?.Tag is string)
+                .GroupBy(x => FoodImages.Key((string)x.Button!.Tag!))
+                .ToDictionary(group => group.Key, group => group.First().Card);
             var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             flpFoodItems.SuspendLayout();
             try
@@ -91,11 +93,16 @@ namespace MealCal
                     int points = decimal.ToInt32(Math.Floor(Math.Max(0, price) * pointsPer100 / 100));
                     string category = Convert.ToString(reader[6]) ?? string.Empty;
                     names.Add(name); pointsByFoodName[name] = points; pointsByMenuItemId[id] = points;
-                    if (!cards.TryGetValue(name, out Panel? card))
+                    if (!cards.Remove(FoodImages.Key(name), out Panel? card))
                     {
                         card = CreateMenuCard(name);
                         flpFoodItems.Controls.Add(card);
                     }
+                    // Keep the actual database name for ordering, while reusing its correctly matched photo.
+                    var foodLabel = card.Controls.OfType<Label>().Where(label => !IsPointsLabel(label.Text)).OrderBy(label => label.Top).FirstOrDefault();
+                    if (foodLabel != null) foodLabel.Text = name;
+                    var picture = card.Controls.OfType<PictureBox>().FirstOrDefault();
+                    if (picture != null) picture.Image = FoodImages.FindPhoto(name) ?? picture.Image ?? FoodImages.GetPhoto(name);
                     string? normalized = NormalizeCategory(category);
                     if (normalized != null) card.Tag = normalized;
                     foreach (Label label in card.Controls.OfType<Label>())
@@ -105,7 +112,7 @@ namespace MealCal
                         else if (IsPointsLabel(label.Text)) label.Text = $"{points} pts";
                     }
                     Button? button = card.Controls.OfType<Button>().FirstOrDefault();
-                    if (button != null) { button.Enabled = available; button.Text = available ? "+ Add" : "Sold Out"; }
+                    if (button != null) { button.Tag = name; button.Enabled = available; button.Text = available ? "+ Add" : "Sold Out"; }
                 }
                 liveMenuNames = names;
             }
@@ -125,7 +132,7 @@ namespace MealCal
         private Panel CreateMenuCard(string name)
         {
             var card = new Panel { Size = panel2.Size, Margin = panel2.Margin, BackColor = Color.White, BorderStyle = BorderStyle.FixedSingle };
-            card.Controls.Add(new PictureBox { Location = new Point(2,0), Size = new Size(150,84), BackColor = Color.WhiteSmoke, SizeMode = PictureBoxSizeMode.Zoom });
+            card.Controls.Add(new PictureBox { Location = new Point(2,0), Size = new Size(150,84), BackColor = Color.WhiteSmoke, SizeMode = PictureBoxSizeMode.Zoom, Image = FoodImages.GetPhoto(name) });
             card.Controls.Add(new Label { Text = name, Location = new Point(9,87), Size = new Size(94,17), AutoEllipsis = true, Font = new Font("Segoe UI",8.25F,FontStyle.Bold), ForeColor = Color.Black });
             card.Controls.Add(new Label { Text = "₱0.00", Location = new Point(9,104), AutoSize = true, Font = new Font("Segoe UI",9F,FontStyle.Bold), ForeColor = Color.Brown });
             card.Controls.Add(new Label { Text = "0 kcal", Location = new Point(9,119), Size = new Size(68,20), BackColor = Color.LemonChiffon, ForeColor = Color.Brown });
@@ -161,8 +168,7 @@ namespace MealCal
         // Adds a meal selected on the Home dashboard to the cart.
         public void AddFeaturedFoodToOrder(string foodName)
         {
-            using Button featuredFoodButton = new() { Tag = foodName };
-            AddFood_Click(featuredFoodButton, EventArgs.Empty);
+            AddFoodToOrder(foodName);
         }
 
         // Queries the student's current earned-minus-redeemed points balance.
@@ -239,8 +245,13 @@ namespace MealCal
         // Adds the chosen food to the cart or increments its quantity.
         private void AddFood_Click(object? sender, EventArgs e)
         {
-            if (sender is not Button button || button.Tag is not string foodName) return;
+            if (sender is Button button && button.Tag is string foodName)
+                AddFoodToOrder(foodName);
+        }
 
+        // Adds one portion using the same live stock validation for the menu button and the cart's plus button.
+        private void AddFoodToOrder(string foodName, int? menuItemId = null)
+        {
             try
             {
                 using (SqlConnection con = Database.GetConnection())
@@ -254,10 +265,12 @@ namespace MealCal
                         FROM MenuItems m
                         LEFT JOIN Inventory i
                         ON m.menu_item_id = i.menu_item_id
-                        WHERE m.item_name = @name";
+                        WHERE (@id IS NOT NULL AND m.menu_item_id = @id)
+                           OR (@id IS NULL AND m.item_name = @name)";
 
-                    SqlCommand cmd = new SqlCommand(query, con);
+                    using SqlCommand cmd = new SqlCommand(query, con);
                     cmd.Parameters.AddWithValue("@name", foodName);
+                    cmd.Parameters.Add("@id", System.Data.SqlDbType.Int).Value = (object?)menuItemId ?? DBNull.Value;
 
                     int id, stock, lowStock, calories;
                     decimal price;
@@ -284,14 +297,14 @@ namespace MealCal
                         price = Convert.ToDecimal(reader["price"]);
                         calories = Convert.ToInt32(reader["calories"]);
                         stock = Convert.ToInt32(reader["stock_quantity"]);
-                        lowStock = Convert.ToInt32(reader["low_stock_level"]);
+                        lowStock = reader.IsDBNull(5) ? 5 : Convert.ToInt32(reader["low_stock_level"]);
 
-                        if (!string.Equals(Convert.ToString(reader.GetValue(3)), "Available", StringComparison.Ordinal))
+                        if (!string.Equals(Convert.ToString(reader.GetValue(3)), "Available", StringComparison.OrdinalIgnoreCase))
                             stock = 0;
                     }
 
                     // CHECK STOCK
-                    if (stock == 0)
+                    if (stock <= 0)
                     {
                         ShowToast("Out of Stock",
                             foodName + " is currently unavailable.", true);
@@ -385,13 +398,23 @@ namespace MealCal
             prgCalories.Value = Math.Min(calories, prgCalories.Maximum);
         }
 
-        // Handles the cart action column and updates the totals.
+        // Changes one portion at a time; minus removes a row only when its quantity reaches zero.
         private void dgvOrderItems_CellContentClick(object? sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex < 0 || e.ColumnIndex < 0
-                || dgvOrderSummary.Columns[e.ColumnIndex].Name != "colRemove") return;
-            dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
-            UpdateTotals();
+            if (e.RowIndex < 0 || e.RowIndex >= dgvOrderSummary.Rows.Count || e.ColumnIndex < 0) return;
+            var row = dgvOrderSummary.Rows[e.RowIndex];
+            if (e.ColumnIndex == colIncrease.Index)
+            {
+                string name = Convert.ToString(row.Cells["colItem"].Value) ?? string.Empty;
+                AddFoodToOrder(name, Convert.ToInt32(row.Tag));
+            }
+            else if (e.ColumnIndex == colDecrease.Index)
+            {
+                int quantity = Convert.ToInt32(row.Cells["colQty"].Value);
+                if (quantity <= 1) dgvOrderSummary.Rows.RemoveAt(e.RowIndex);
+                else row.Cells["colQty"].Value = quantity - 1;
+                UpdateTotals();
+            }
         }
         // Highlights the currently selected menu category.
         private void SetActiveCategory(Button activeButton)

@@ -61,14 +61,14 @@ namespace MealCal
             lblOrderID = new Label();
             label1 = new Label();
             label60 = new Label();
-            pnlLine1 = new Panel();
-            pnlLine3 = new Panel();
-            pnlLine2 = new Panel();
             historyGrid = new DataGridView();
             colOrderID = new DataGridViewTextBoxColumn();
             colDate = new DataGridViewTextBoxColumn();
             colAmount = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            pnlLine1 = new Panel();
+            pnlLine3 = new Panel();
+            pnlLine2 = new Panel();
             pnlPickupReminder = new Panel();
             label12 = new Label();
             label11 = new Label();
@@ -102,7 +102,7 @@ namespace MealCal
             lblOrderTitle.AutoSize = true;
             lblOrderTitle.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblOrderTitle.ForeColor = Color.DarkSlateGray;
-            lblOrderTitle.Location = new Point(18, 35);
+            lblOrderTitle.Location = new Point(21, 24);
             lblOrderTitle.Name = "lblOrderTitle";
             lblOrderTitle.Size = new Size(151, 37);
             lblOrderTitle.TabIndex = 2;
@@ -116,7 +116,7 @@ namespace MealCal
             btnActiveOrders.FlatStyle = FlatStyle.Flat;
             btnActiveOrders.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnActiveOrders.ForeColor = Color.DarkSlateGray;
-            btnActiveOrders.Location = new Point(20, 95);
+            btnActiveOrders.Location = new Point(21, 76);
             btnActiveOrders.Name = "btnActiveOrders";
             btnActiveOrders.Size = new Size(180, 29);
             btnActiveOrders.TabIndex = 24;
@@ -131,7 +131,7 @@ namespace MealCal
             btnOrderHistory.FlatStyle = FlatStyle.Flat;
             btnOrderHistory.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnOrderHistory.ForeColor = Color.DarkSlateGray;
-            btnOrderHistory.Location = new Point(206, 95);
+            btnOrderHistory.Location = new Point(206, 76);
             btnOrderHistory.Name = "btnOrderHistory";
             btnOrderHistory.Size = new Size(180, 29);
             btnOrderHistory.TabIndex = 25;
@@ -473,35 +473,11 @@ namespace MealCal
             label60.AutoSize = true;
             label60.Font = new Font("Segoe UI", 12.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label60.ForeColor = Color.DarkSlateGray;
-            label60.Location = new Point(18, 11);
+            label60.Location = new Point(18, 33);
             label60.Name = "label60";
             label60.Size = new Size(112, 23);
             label60.TabIndex = 13;
             label60.Text = "Active Order";
-            // 
-            // pnlLine1
-            // 
-            pnlLine1.BackColor = Color.LightGray;
-            pnlLine1.Location = new Point(90, 122);
-            pnlLine1.Name = "pnlLine1";
-            pnlLine1.Size = new Size(90, 5);
-            pnlLine1.TabIndex = 23;
-            // 
-            // pnlLine3
-            // 
-            pnlLine3.BackColor = Color.LightGray;
-            pnlLine3.Location = new Point(434, 122);
-            pnlLine3.Name = "pnlLine3";
-            pnlLine3.Size = new Size(90, 5);
-            pnlLine3.TabIndex = 25;
-            // 
-            // pnlLine2
-            // 
-            pnlLine2.BackColor = Color.LightGray;
-            pnlLine2.Location = new Point(262, 120);
-            pnlLine2.Name = "pnlLine2";
-            pnlLine2.Size = new Size(90, 5);
-            pnlLine2.TabIndex = 24;
             // 
             // historyGrid
             // 
@@ -558,6 +534,30 @@ namespace MealCal
             colStatus.HeaderText = "Status";
             colStatus.Name = "colStatus";
             colStatus.ReadOnly = true;
+            // 
+            // pnlLine1
+            // 
+            pnlLine1.BackColor = Color.LightGray;
+            pnlLine1.Location = new Point(90, 122);
+            pnlLine1.Name = "pnlLine1";
+            pnlLine1.Size = new Size(90, 5);
+            pnlLine1.TabIndex = 23;
+            // 
+            // pnlLine3
+            // 
+            pnlLine3.BackColor = Color.LightGray;
+            pnlLine3.Location = new Point(434, 122);
+            pnlLine3.Name = "pnlLine3";
+            pnlLine3.Size = new Size(90, 5);
+            pnlLine3.TabIndex = 25;
+            // 
+            // pnlLine2
+            // 
+            pnlLine2.BackColor = Color.LightGray;
+            pnlLine2.Location = new Point(262, 120);
+            pnlLine2.Name = "pnlLine2";
+            pnlLine2.Size = new Size(90, 5);
+            pnlLine2.TabIndex = 24;
             // 
             // pnlPickupReminder
             // 

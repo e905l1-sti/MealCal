@@ -13,8 +13,10 @@ namespace MealCal
     public partial class RewardsControl : UserControl
     {
         private readonly int userId;
-        private readonly List<Panel> extraRewardCards = new();
-        private Image? defaultRewardImage;
+        private readonly List<RewardCard> designerCards = new();
+        private readonly List<RewardCard> extraRewardCards = new();
+        // Keeps the controls together so all six Designer cards can be edited independently.
+        private sealed record RewardCard(Panel Panel, Label Name, Label Calories, Label Stock, Label Points, Button Action, PictureBox Picture, string OriginalKey, Image? OriginalPhoto);
         // Represents a database reward offer with point cost, linked item and stock status.
         private sealed record RewardOffer(int Id, string Name, int Cost, int? MenuId, int? Calories, bool Available);
 
@@ -24,8 +26,12 @@ namespace MealCal
             this.userId = userId;
             InitializeComponent();
             if (ManagementUi.IsDesigner) return;
-            defaultRewardImage = pictureBox5.Image;
-            btnRedeem.Click += (_, _) => RedeemReward(panel6);
+            RegisterCard(panel6, label8, label9, label7, label10, btnRedeem, pictureBox5);
+            RegisterCard(panel1, label13, label14, label12, label11, button1, pictureBox4);
+            RegisterCard(panel2, label17, label18, label16, label15, button2, pictureBox6);
+            RegisterCard(panel3, label21, label22, label20, label19, button3, pictureBox7);
+            RegisterCard(panel4, label25, label26, label24, label23, button4, pictureBox8);
+            RegisterCard(panel5, label29, label30, label28, label27, button5, pictureBox9);
             LoadCatalog();
             LoadPoints();
         }
@@ -46,50 +52,79 @@ namespace MealCal
             using (var reader = command.ExecuteReader())
                 while (reader.Read()) offers.Add(new RewardOffer(Convert.ToInt32(reader[0]),Convert.ToString(reader[1])??"Reward",Convert.ToInt32(reader[2]),
                     reader.IsDBNull(3)?null:Convert.ToInt32(reader[3]),reader.IsDBNull(4)?null:Convert.ToInt32(reader[4]),Convert.ToInt32(reader[5])==1));
-            foreach (Panel card in extraRewardCards) { pnlRewardsCatalog.Controls.Remove(card); card.Dispose(); }
+            foreach (var card in extraRewardCards) { pnlRewardsCatalog.Controls.Remove(card.Panel); card.Panel.Dispose(); }
             extraRewardCards.Clear();
-            panel6.Visible = offers.Count > 0;
-            for(int i=0;i<offers.Count;i++)
+            foreach (var card in designerCards) { card.Panel.Visible = false; card.Panel.Tag = null; }
+
+            // Preserve the position of each matching Designer card; assign additional offers to unused slots first.
+            var remaining = new List<RewardOffer>(offers);
+            foreach (var card in designerCards)
             {
-                Panel card=i==0?panel6:CreateRewardCard();
-                if(i>0){card.Location=new Point(panel6.Left+(i%2)*(panel6.Width+6),panel6.Top+(i/2)*(panel6.Height+6));pnlRewardsCatalog.Controls.Add(card);extraRewardCards.Add(card);}
-                RenderOffer(card,offers[i]);
+                var offer = remaining.FirstOrDefault(x => FoodImages.Key(x.Name) == card.OriginalKey);
+                if (offer == null) continue;
+                RenderOffer(card, offer);
+                remaining.Remove(offer);
+            }
+            // Visible is inherited from the parent, so use the stored offer tag to track which slot is assigned.
+            var free = new Queue<RewardCard>(designerCards.Where(x => x.Panel.Tag == null));
+            int i = 0;
+            foreach (var offer in remaining)
+            {
+                RewardCard card;
+                if (free.Count > 0) card = free.Dequeue();
+                else
+                {
+                    card = CreateRewardCard();
+                    int bottom = designerCards.Max(x => x.Panel.Bottom);
+                    card.Panel.Location = new Point(panel6.Left + (i % 2) * (panel6.Width + 6), bottom + 6 + (i / 2) * (panel6.Height + 6));
+                    pnlRewardsCatalog.Controls.Add(card.Panel);
+                    extraRewardCards.Add(card);
+                    i++;
+                }
+                RenderOffer(card, offer);
             }
         }
 
-        // Copies the template controls for an additional database reward offer.
-        private Panel CreateRewardCard()
+        // Registers each existing Designer card with its original label and redemption handler.
+        private void RegisterCard(Panel panel, Label name, Label calories, Label stock, Label points, Button action, PictureBox picture)
         {
-            var card = new Panel { Size=panel6.Size, BackColor=panel6.BackColor, BorderStyle=panel6.BorderStyle };
-            foreach(Control original in panel6.Controls)
+            var card = new RewardCard(panel, name, calories, stock, points, action, picture, FoodImages.Key(name.Text), picture.Image);
+            action.Click += (_, _) => RedeemReward(panel);
+            designerCards.Add(card);
+        }
+
+        // Copies the editable Designer template when the database has more rewards than designed cards.
+        private RewardCard CreateRewardCard()
+        {
+            var template = designerCards[0];
+            var panel = new Panel { Size = template.Panel.Size, BackColor = template.Panel.BackColor, BorderStyle = template.Panel.BorderStyle };
+            T Copy<T>(T original, T target) where T : Control
             {
-                Control? child=original switch
-                {
-                    Label label => new Label { Name=label.Name,Text=label.Text,TextAlign=label.TextAlign,AutoSize=label.AutoSize },
-                    PictureBox => new PictureBox { Name=original.Name,SizeMode=PictureBoxSizeMode.Zoom,BackColor=Color.WhiteSmoke },
-                    Button button => new Button { Name=button.Name,Text=button.Text,FlatStyle=FlatStyle.Flat,UseVisualStyleBackColor=false },
-                    _=>null
-                };
-                if(child==null)continue;
-                child.Location=original.Location;child.Size=original.Size;child.Font=original.Font;child.ForeColor=original.ForeColor;child.BackColor=original.BackColor;
-                if(child is Button action)action.Click+=(_,_)=>RedeemReward(card);
-                card.Controls.Add(child);
+                target.Location = original.Location; target.Size = original.Size; target.Font = original.Font;
+                target.ForeColor = original.ForeColor; target.BackColor = original.BackColor;
+                panel.Controls.Add(target);
+                return target;
             }
+            Label LabelCopy(Label original) => Copy(original, new Label { TextAlign = original.TextAlign, AutoSize = original.AutoSize, AutoEllipsis = true });
+            var card = new RewardCard(panel, LabelCopy(template.Name), LabelCopy(template.Calories), LabelCopy(template.Stock), LabelCopy(template.Points),
+                Copy(template.Action, new Button { Text = template.Action.Text, FlatStyle = template.Action.FlatStyle, UseVisualStyleBackColor = false }),
+                Copy(template.Picture, new PictureBox { SizeMode = PictureBoxSizeMode.Zoom }), "", null);
+            card.Action.Click += (_, _) => RedeemReward(panel);
             return card;
         }
 
-        // Fills the reward card with the real offer, cost and availability.
-        private void RenderOffer(Panel card,RewardOffer offer)
+        // Displays the exact database offer and the same authentic image used by the order menu.
+        private void RenderOffer(RewardCard card, RewardOffer offer)
         {
-            card.Tag=offer;
-            Label name=(Label)card.Controls["label8"]!;
-            name.AutoSize=false;name.Size=new Size(124,26);name.AutoEllipsis=true;name.Text=offer.Name;
-            ((Label)card.Controls["label9"]!).Text=offer.Calories.HasValue?$"{offer.Calories} kcal":"";
-            Label stock=(Label)card.Controls["label7"]!;stock.Text=offer.Available?"In Stock":"Sold Out";stock.ForeColor=offer.Available?Color.ForestGreen:Color.Firebrick;
-            ((Label)card.Controls["label10"]!).Text=$"{offer.Cost} pts";
-            Button button=card.Controls.OfType<Button>().Single();button.Enabled=offer.Available&&offer.Cost>0;
-            if(card.Controls["pictureBox5"] is PictureBox picture)
-                picture.Image=offer.Name.Equals("Pork Tonkatsu",StringComparison.OrdinalIgnoreCase)?defaultRewardImage:null;
+            card.Panel.Tag = offer;
+            card.Name.Text = offer.Name;
+            card.Calories.Text = offer.Calories.HasValue ? $"{offer.Calories} kcal" : "";
+            card.Stock.Text = offer.Available ? "In Stock" : "Sold Out";
+            card.Stock.ForeColor = offer.Available ? Color.ForestGreen : Color.Firebrick;
+            card.Points.Text = $"{offer.Cost} pts";
+            card.Action.Enabled = offer.Available && offer.Cost > 0;
+            card.Picture.Image = FoodImages.FindPhoto(offer.Name) ?? (card.OriginalKey == FoodImages.Key(offer.Name) ? card.OriginalPhoto : null) ?? FoodImages.GetPhoto(offer.Name);
+            card.Panel.Visible = true;
         }
 
         // Validates balance and availability, then records redemption and adjusts stock atomically.

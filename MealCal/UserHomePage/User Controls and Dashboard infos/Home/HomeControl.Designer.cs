@@ -28,7 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(HomeControl));
+            inventoryRefreshTimer = new System.Windows.Forms.Timer(components);
             lblCalorieDescription = new Label();
             lblWelcome = new Label();
             lblWelcomeBack = new Label();
@@ -99,13 +101,13 @@
             pictureBox15 = new PictureBox();
             panel3 = new Panel();
             pictureBox13 = new PictureBox();
-            label33 = new Label();
+            txtSoldOutAlerts = new TextBox();
             pnlAnnouncement = new Panel();
             pictureBox12 = new PictureBox();
-            label34 = new Label();
+            lblCanteenAnnouncement = new Label();
             pnlLowStockAlert = new Panel();
             pictureBox14 = new PictureBox();
-            lbl = new Label();
+            txtLowStockAlerts = new TextBox();
             label32 = new Label();
             pictureBox16 = new PictureBox();
             panel1.SuspendLayout();
@@ -139,6 +141,11 @@
             ((System.ComponentModel.ISupportInitialize)pictureBox14).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox16).BeginInit();
             SuspendLayout();
+            // 
+            // inventoryRefreshTimer
+            // 
+            inventoryRefreshTimer.Interval = 10000;
+            inventoryRefreshTimer.Tick += InventoryRefreshTimer_Tick;
             // 
             // lblCalorieDescription
             // 
@@ -199,16 +206,15 @@
             // 
             // lblCalorieConsumed
             // 
-            lblCalorieConsumed.AutoSize = false;
             lblCalorieConsumed.BackColor = Color.Transparent;
             lblCalorieConsumed.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblCalorieConsumed.ForeColor = Color.DarkSlateGray;
             lblCalorieConsumed.Location = new Point(253, 11);
             lblCalorieConsumed.Name = "lblCalorieConsumed";
             lblCalorieConsumed.Size = new Size(130, 20);
-            lblCalorieConsumed.TextAlign = ContentAlignment.MiddleRight;
             lblCalorieConsumed.TabIndex = 51;
             lblCalorieConsumed.Text = "0000/0000 kcal";
+            lblCalorieConsumed.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblCaloriePercent
             // 
@@ -315,7 +321,6 @@
             // panel4
             // 
             panel4.AutoScroll = true;
-            panel4.AutoSize = false;
             panel4.BackColor = Color.White;
             panel4.BorderStyle = BorderStyle.FixedSingle;
             panel4.Controls.Add(panel11);
@@ -967,7 +972,7 @@
             label31.AutoSize = true;
             label31.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label31.ForeColor = Color.DarkSlateGray;
-            label31.Location = new Point(50, 13);
+            label31.Location = new Point(58, 13);
             label31.Name = "label31";
             label31.Size = new Size(115, 21);
             label31.TabIndex = 15;
@@ -979,7 +984,7 @@
             pictureBox11.Image = (Image)resources.GetObject("pictureBox11.Image");
             pictureBox11.Location = new Point(13, 13);
             pictureBox11.Name = "pictureBox11";
-            pictureBox11.Size = new Size(53, 28);
+            pictureBox11.Size = new Size(40, 28);
             pictureBox11.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox11.TabIndex = 50;
             pictureBox11.TabStop = false;
@@ -1013,98 +1018,108 @@
             // 
             panel3.BackColor = Color.MistyRose;
             panel3.Controls.Add(pictureBox13);
-            panel3.Controls.Add(label33);
-            panel3.Location = new Point(13, 133);
+            panel3.Controls.Add(txtSoldOutAlerts);
+            panel3.Location = new Point(13, 178);
             panel3.Name = "panel3";
-            panel3.Size = new Size(285, 47);
+            panel3.Size = new Size(285, 110);
             panel3.TabIndex = 19;
             // 
             // pictureBox13
             // 
             pictureBox13.BackColor = Color.Transparent;
             pictureBox13.Image = (Image)resources.GetObject("pictureBox13.Image");
-            pictureBox13.Location = new Point(18, 14);
+            pictureBox13.Location = new Point(14, 10);
             pictureBox13.Name = "pictureBox13";
             pictureBox13.Size = new Size(26, 21);
             pictureBox13.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox13.TabIndex = 51;
             pictureBox13.TabStop = false;
             // 
-            // label33
+            // txtSoldOutAlerts
             // 
-            label33.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label33.ForeColor = Color.Red;
-            label33.Location = new Point(45, 14);
-            label33.Name = "label33";
-            label33.Size = new Size(239, 21);
-            label33.TabIndex = 16;
-            label33.Text = "Sold Out: Nuggetssilog";
-            label33.TextAlign = ContentAlignment.MiddleLeft;
+            txtSoldOutAlerts.BackColor = Color.MistyRose;
+            txtSoldOutAlerts.BorderStyle = BorderStyle.None;
+            txtSoldOutAlerts.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtSoldOutAlerts.ForeColor = Color.Firebrick;
+            txtSoldOutAlerts.Location = new Point(45, 9);
+            txtSoldOutAlerts.Multiline = true;
+            txtSoldOutAlerts.Name = "txtSoldOutAlerts";
+            txtSoldOutAlerts.ReadOnly = true;
+            txtSoldOutAlerts.ScrollBars = ScrollBars.Vertical;
+            txtSoldOutAlerts.Size = new Size(231, 91);
+            txtSoldOutAlerts.TabIndex = 52;
+            txtSoldOutAlerts.TabStop = false;
+            txtSoldOutAlerts.Text = "Checking sold-out items...";
             // 
             // pnlAnnouncement
             // 
             pnlAnnouncement.BackColor = Color.PowderBlue;
             pnlAnnouncement.Controls.Add(pictureBox12);
-            pnlAnnouncement.Controls.Add(label34);
-            pnlAnnouncement.Location = new Point(13, 186);
+            pnlAnnouncement.Controls.Add(lblCanteenAnnouncement);
+            pnlAnnouncement.Location = new Point(13, 296);
             pnlAnnouncement.Name = "pnlAnnouncement";
-            pnlAnnouncement.Size = new Size(285, 123);
+            pnlAnnouncement.Size = new Size(285, 98);
             pnlAnnouncement.TabIndex = 18;
             // 
             // pictureBox12
             // 
             pictureBox12.BackColor = Color.Transparent;
             pictureBox12.Image = (Image)resources.GetObject("pictureBox12.Image");
-            pictureBox12.Location = new Point(13, 30);
+            pictureBox12.Location = new Point(13, 18);
             pictureBox12.Name = "pictureBox12";
             pictureBox12.Size = new Size(52, 62);
             pictureBox12.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox12.TabIndex = 51;
             pictureBox12.TabStop = false;
             // 
-            // label34
+            // lblCanteenAnnouncement
             // 
-            label34.BackColor = Color.Transparent;
-            label34.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label34.ForeColor = Color.DarkSlateGray;
-            label34.Location = new Point(71, 6);
-            label34.Name = "label34";
-            label34.Size = new Size(213, 109);
-            label34.TabIndex = 17;
-            label34.Text = "Canteen Announcement: New healthy meal options are now available! Try our grilled and low-calorie meals";
-            label34.TextAlign = ContentAlignment.MiddleCenter;
+            lblCanteenAnnouncement.BackColor = Color.Transparent;
+            lblCanteenAnnouncement.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblCanteenAnnouncement.ForeColor = Color.DarkSlateGray;
+            lblCanteenAnnouncement.Location = new Point(71, 6);
+            lblCanteenAnnouncement.Name = "lblCanteenAnnouncement";
+            lblCanteenAnnouncement.Size = new Size(207, 86);
+            lblCanteenAnnouncement.TabIndex = 17;
+            lblCanteenAnnouncement.Text = "Checking live canteen status...";
+            lblCanteenAnnouncement.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // pnlLowStockAlert
             // 
             pnlLowStockAlert.BackColor = Color.LemonChiffon;
             pnlLowStockAlert.Controls.Add(pictureBox14);
-            pnlLowStockAlert.Controls.Add(lbl);
+            pnlLowStockAlert.Controls.Add(txtLowStockAlerts);
             pnlLowStockAlert.Location = new Point(13, 60);
             pnlLowStockAlert.Name = "pnlLowStockAlert";
-            pnlLowStockAlert.Size = new Size(285, 67);
+            pnlLowStockAlert.Size = new Size(285, 110);
             pnlLowStockAlert.TabIndex = 16;
             // 
             // pictureBox14
             // 
             pictureBox14.BackColor = Color.Transparent;
             pictureBox14.Image = (Image)resources.GetObject("pictureBox14.Image");
-            pictureBox14.Location = new Point(18, 25);
+            pictureBox14.Location = new Point(14, 10);
             pictureBox14.Name = "pictureBox14";
             pictureBox14.Size = new Size(26, 21);
             pictureBox14.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox14.TabIndex = 52;
             pictureBox14.TabStop = false;
             // 
-            // lbl
+            // txtLowStockAlerts
             // 
-            lbl.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            lbl.ForeColor = Color.OrangeRed;
-            lbl.Location = new Point(45, 12);
-            lbl.Name = "lbl";
-            lbl.Size = new Size(239, 50);
-            lbl.TabIndex = 16;
-            lbl.Text = "Low Stock Alert: Cheesy Baconsilog (4 servings left)";
-            lbl.TextAlign = ContentAlignment.MiddleLeft;
+            txtLowStockAlerts.BackColor = Color.LemonChiffon;
+            txtLowStockAlerts.BorderStyle = BorderStyle.None;
+            txtLowStockAlerts.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            txtLowStockAlerts.ForeColor = Color.DarkOrange;
+            txtLowStockAlerts.Location = new Point(45, 9);
+            txtLowStockAlerts.Multiline = true;
+            txtLowStockAlerts.Name = "txtLowStockAlerts";
+            txtLowStockAlerts.ReadOnly = true;
+            txtLowStockAlerts.ScrollBars = ScrollBars.Vertical;
+            txtLowStockAlerts.Size = new Size(231, 91);
+            txtLowStockAlerts.TabIndex = 53;
+            txtLowStockAlerts.TabStop = false;
+            txtLowStockAlerts.Text = "Checking low stock...";
             // 
             // label32
             // 
@@ -1131,8 +1146,6 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = false;
-            AutoSize = false;
             BackColor = Color.WhiteSmoke;
             Controls.Add(pictureBox16);
             Controls.Add(pnlAnnouncements);
@@ -1179,10 +1192,12 @@
             pnlAnnouncements.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox15).EndInit();
             panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox13).EndInit();
             pnlAnnouncement.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox12).EndInit();
             pnlLowStockAlert.ResumeLayout(false);
+            pnlLowStockAlert.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox14).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox16).EndInit();
             ResumeLayout(false);
@@ -1240,11 +1255,12 @@
         private Label label10;
         private Panel pnlQuickActions;
         private Label label31;
+        private System.Windows.Forms.Timer inventoryRefreshTimer;
         private Panel pnlAnnouncements;
         private Label label32;
         private Panel pnlAnnouncement;
         private Panel pnlLowStockAlert;
-        private Label lbl;
+        private TextBox txtLowStockAlerts;
         private Button button5;
         private Button button4;
         private Panel panel8;
@@ -1260,9 +1276,9 @@
         private Button btnRewardsPoints;
         private Button btnFeedback;
         private Panel panel3;
-        private Label label33;
+        private TextBox txtSoldOutAlerts;
         private PictureBox pictureBox12;
-        private Label label34;
+        private Label lblCanteenAnnouncement;
         private Label lblCaloriePercent;
         private PictureBox pictureBox13;
         private PictureBox pictureBox14;
