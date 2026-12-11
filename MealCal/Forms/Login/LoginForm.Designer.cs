@@ -37,13 +37,13 @@
             btnLogin = new Button();
             label1 = new Label();
             lblCreateAccount = new Label();
+            centerLayout = new TableLayoutPanel();
             pnlLogin = new Panel();
             lblWelcome = new Label();
             lblForgotPassword = new Label();
-            pbBackground = new PictureBox();
             pictureBox3 = new PictureBox();
+            centerLayout.SuspendLayout();
             pnlLogin.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pbBackground).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             SuspendLayout();
             // 
@@ -141,6 +141,21 @@
             lblCreateAccount.TabIndex = 6;
             lblCreateAccount.Text = "Create an account";
             // 
+            // centerLayout
+            // 
+            centerLayout.BackColor = Color.Transparent;
+            centerLayout.ColumnCount = 1;
+            centerLayout.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            centerLayout.Controls.Add(pnlLogin, 0, 0);
+            centerLayout.Dock = DockStyle.Fill;
+            centerLayout.Location = new Point(0, 0);
+            centerLayout.Margin = new Padding(0);
+            centerLayout.Name = "centerLayout";
+            centerLayout.RowCount = 1;
+            centerLayout.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+            centerLayout.Size = new Size(1008, 611);
+            centerLayout.TabIndex = 0;
+            // 
             // pnlLogin
             // 
             pnlLogin.BackColor = Color.White;
@@ -156,7 +171,8 @@
             pnlLogin.Controls.Add(lblPassword);
             pnlLogin.Controls.Add(txtPassword);
             pnlLogin.ForeColor = Color.Black;
-            pnlLogin.Location = new Point(258, 46);
+            pnlLogin.Location = new Point(316, 93);
+            pnlLogin.Anchor = AnchorStyles.None;
             pnlLogin.Name = "pnlLogin";
             pnlLogin.Size = new Size(375, 424);
             pnlLogin.TabIndex = 7;
@@ -186,19 +202,6 @@
             lblForgotPassword.TabIndex = 7;
             lblForgotPassword.Text = "Forgot pasword?";
             // 
-            // pbBackground
-            // 
-            pbBackground.BackgroundImage = (Image)resources.GetObject("pbBackground.BackgroundImage");
-            pbBackground.Dock = DockStyle.Fill;
-            pbBackground.Image = (Image)resources.GetObject("pbBackground.Image");
-            pbBackground.Location = new Point(0, 0);
-            pbBackground.Name = "pbBackground";
-            pbBackground.Size = new Size(1008, 611);
-            pbBackground.SizeMode = PictureBoxSizeMode.StretchImage;
-            pbBackground.TabIndex = 8;
-            pbBackground.TabStop = false;
-            pbBackground.Resize += pbBackground_Resize;
-            // 
             // pictureBox3
             // 
             pictureBox3.BackColor = Color.Transparent;
@@ -215,16 +218,17 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FloralWhite;
+            BackgroundImage = (Image)resources.GetObject("pbBackground.Image");
+            BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1008, 611);
-            Controls.Add(pnlLogin);
-            Controls.Add(pbBackground);
+            Controls.Add(centerLayout);
             MinimumSize = new Size(1024, 650);
             Name = "LoginForm";
             StartPosition = FormStartPosition.CenterScreen;
             WindowState = FormWindowState.Maximized;
+            centerLayout.ResumeLayout(false);
             pnlLogin.ResumeLayout(false);
             pnlLogin.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pbBackground).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ResumeLayout(false);
         }
@@ -238,10 +242,10 @@
         private Button btnLogin;
         private Label label1;
         private Label lblCreateAccount;
+        private TableLayoutPanel centerLayout;
         private Panel pnlLogin;
         private Label lblForgotPassword;
         private Label lblWelcome;
-        private PictureBox pbBackground;
         private PictureBox pictureBox3;
     }
 }
