@@ -233,53 +233,7 @@
             btnMyOrders.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnMyOrders.UseVisualStyleBackColor = true;
             // 
-            // helpToolStripMenuItem1
-            // 
-            helpToolStripMenuItem1.BackColor = Color.White;
-            helpToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            helpToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
-            helpToolStripMenuItem1.Name = "helpToolStripMenuItem1";
-            helpToolStripMenuItem1.Size = new Size(47, 26);
-            helpToolStripMenuItem1.Text = "Help";
-            // 
-            // helpToolStripMenuItem
-            // 
-            helpToolStripMenuItem.BackColor = Color.White;
-            helpToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            helpToolStripMenuItem.ForeColor = Color.DarkSlateGray;
-            helpToolStripMenuItem.Name = "helpToolStripMenuItem";
-            helpToolStripMenuItem.Size = new Size(66, 26);
-            helpToolStripMenuItem.Text = "Reports";
-            // 
-            // reportsToolStripMenuItem
-            // 
-            reportsToolStripMenuItem.BackColor = Color.White;
-            reportsToolStripMenuItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            reportsToolStripMenuItem.ForeColor = Color.DarkSlateGray;
-            reportsToolStripMenuItem.Name = "reportsToolStripMenuItem";
-            reportsToolStripMenuItem.Size = new Size(70, 26);
-            reportsToolStripMenuItem.Text = "Rewards";
-            // 
-            // rewardsToolStripMenuItem1
-            // 
-            rewardsToolStripMenuItem1.BackColor = Color.White;
-            rewardsToolStripMenuItem1.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            rewardsToolStripMenuItem1.ForeColor = Color.DarkSlateGray;
-            rewardsToolStripMenuItem1.Name = "rewardsToolStripMenuItem1";
-            rewardsToolStripMenuItem1.Size = new Size(61, 26);
-            rewardsToolStripMenuItem1.Text = "Orders";
-            // 
-            // menuStripOrder
-            // 
-            menuStripOrder.AutoSize = false;
-            menuStripOrder.BackColor = Color.White;
-            menuStripOrder.Items.AddRange(new ToolStripItem[] { rewardsToolStripMenuItem1, reportsToolStripMenuItem, helpToolStripMenuItem, helpToolStripMenuItem1 });
-            menuStripOrder.Location = new Point(200, 0);
-            menuStripOrder.Name = "menuStripOrder";
-            menuStripOrder.Size = new Size(884, 30);
-            menuStripOrder.TabIndex = 6;
-            menuStripOrder.Text = "menuStrip";
-            menuStripOrder.Visible = false;
+            
             // 
             // pnlSidebar
             // 
