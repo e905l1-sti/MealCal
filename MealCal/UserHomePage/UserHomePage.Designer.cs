@@ -59,7 +59,6 @@
             // 
             // pnlSidebar
             // 
-            pnlSidebar.AutoScroll = false;
             pnlSidebar.BackColor = Color.White;
             pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
             pnlSidebar.Controls.Add(pictureBox3);
@@ -289,33 +288,31 @@
             // 
             // lblUserRole
             // 
-            lblUserRole.AutoSize = false;
+            lblUserRole.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblUserRole.AutoEllipsis = true;
             lblUserRole.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblUserRole.ForeColor = Color.Gray;
             lblUserRole.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserRole.Location = new Point(300, 27);
-            lblUserRole.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblUserRole.TextAlign = ContentAlignment.MiddleRight;
-            lblUserRole.AutoEllipsis = true;
+            lblUserRole.Location = new Point(865, 27);
             lblUserRole.Name = "lblUserRole";
-            lblUserRole.Size = new Size(844, 13);
+            lblUserRole.Size = new Size(201, 17);
             lblUserRole.TabIndex = 12;
             lblUserRole.Text = "Role";
+            lblUserRole.TextAlign = ContentAlignment.MiddleRight;
             // 
             // lblUserName
             // 
-            lblUserName.AutoSize = false;
+            lblUserName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblUserName.AutoEllipsis = true;
             lblUserName.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUserName.ForeColor = Color.DarkSlateGray;
             lblUserName.ImageAlign = ContentAlignment.MiddleRight;
-            lblUserName.Location = new Point(300, 8);
-            lblUserName.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblUserName.TextAlign = ContentAlignment.MiddleRight;
-            lblUserName.AutoEllipsis = true;
+            lblUserName.Location = new Point(736, 8);
             lblUserName.Name = "lblUserName";
-            lblUserName.Size = new Size(844, 17);
+            lblUserName.Size = new Size(369, 19);
             lblUserName.TabIndex = 11;
             lblUserName.Text = "Username";
+            lblUserName.TextAlign = ContentAlignment.MiddleRight;
             // 
             // pnlToastNotifications
             // 
@@ -325,11 +322,10 @@
             pnlToastNotifications.Controls.Add(lblToastTitle);
             pnlToastNotifications.Controls.Add(btnToastClose);
             pnlToastNotifications.Location = new Point(1005, 68);
-            pnlToastNotifications.Visible = false;
-            pnlToastNotifications.BorderStyle = BorderStyle.None;
             pnlToastNotifications.Name = "pnlToastNotifications";
             pnlToastNotifications.Size = new Size(350, 95);
             pnlToastNotifications.TabIndex = 0;
+            pnlToastNotifications.Visible = false;
             pnlToastNotifications.Paint += pnlToastNotifications_Paint;
             // 
             // lblToastMessage
@@ -372,9 +368,9 @@
             // 
             // pnlFoodContent
             // 
-            pnlFoodContent.Location = new Point(200, 60);
             pnlFoodContent.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlFoodContent.AutoScroll = true;
+            pnlFoodContent.Location = new Point(200, 60);
             pnlFoodContent.Name = "pnlFoodContent";
             pnlFoodContent.Size = new Size(1170, 689);
             pnlFoodContent.TabIndex = 4;
@@ -383,7 +379,6 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoSize = false;
             BackColor = Color.WhiteSmoke;
             ClientSize = new Size(1370, 749);
             Controls.Add(pnlProfile);
@@ -399,7 +394,6 @@
             pnlSidebar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             pnlProfile.ResumeLayout(false);
-            pnlProfile.PerformLayout();
             pnlToastNotifications.ResumeLayout(false);
             ResumeLayout(false);
         }

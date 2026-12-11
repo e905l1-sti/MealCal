@@ -233,11 +233,8 @@
             btnMyOrders.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnMyOrders.UseVisualStyleBackColor = true;
             // 
-            
-            // 
             // pnlSidebar
             // 
-            pnlSidebar.AutoScroll = false;
             pnlSidebar.BackColor = Color.FromArgb(250, 250, 252);
             pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
             pnlSidebar.Controls.Add(lblStaffSection);
@@ -256,15 +253,15 @@
             // 
             // StaffHomePage
             // 
-            WindowState = FormWindowState.Maximized;
-            StartPosition = FormStartPosition.CenterScreen;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1084, 749);
             Controls.Add(pnlProfile);
             Controls.Add(pnlSidebar);
             Name = "StaffHomePage";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "StaffHomePage";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             pnlProfile.ResumeLayout(false);
             pnlProfile.PerformLayout();

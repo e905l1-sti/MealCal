@@ -7,10 +7,10 @@ public sealed partial class AdminUsersView
 {
     private void InitializeComponent()
     {
-        DataGridViewCellStyle gridRowStyle = new DataGridViewCellStyle();
-        DataGridViewCellStyle gridDefaultStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
         designUserFilters = new Panel();
         designFilterTitle = new Label();
         search = new TextBox();
@@ -20,6 +20,11 @@ public sealed partial class AdminUsersView
         designUserAccountsPanel = new Panel();
         designUsersTitle = new Label();
         grid = new DataGridView();
+        colUserID = new DataGridViewTextBoxColumn();
+        colFullName = new DataGridViewTextBoxColumn();
+        colUsernameEmail = new DataGridViewTextBoxColumn();
+        colRoleID = new DataGridViewTextBoxColumn();
+        colRole = new DataGridViewTextBoxColumn();
         designUserEditor = new Panel();
         designEditUserTitle = new Label();
         designUserFieldLabel0 = new Label();
@@ -33,11 +38,6 @@ public sealed partial class AdminUsersView
         saveButton = new Button();
         deleteButton = new Button();
         designPageTitle = new Label();
-        colUserID = new DataGridViewTextBoxColumn();
-        colFullName = new DataGridViewTextBoxColumn();
-        colUsernameEmail = new DataGridViewTextBoxColumn();
-        colRoleID = new DataGridViewTextBoxColumn();
-        colRole = new DataGridViewTextBoxColumn();
         designUserFilters.SuspendLayout();
         designUserAccountsPanel.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)grid).BeginInit();
@@ -72,6 +72,7 @@ public sealed partial class AdminUsersView
         // search
         // 
         search.BackColor = Color.White;
+        search.BorderStyle = BorderStyle.FixedSingle;
         search.Font = new Font("Segoe UI", 9F);
         search.ForeColor = Color.FromArgb(48, 53, 60);
         search.Location = new Point(14, 28);
@@ -141,15 +142,15 @@ public sealed partial class AdminUsersView
         // grid
         // 
         grid.AllowUserToAddRows = false;
-        grid.ColumnHeadersVisible = true;
-        grid.AllowUserToResizeColumns = true;
         grid.AllowUserToDeleteRows = false;
+        grid.AllowUserToResizeRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 248, 249);
         grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         grid.BackgroundColor = Color.White;
         grid.BorderStyle = BorderStyle.None;
-        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 63, 38);
         dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         dataGridViewCellStyle2.ForeColor = Color.White;
@@ -159,26 +160,71 @@ public sealed partial class AdminUsersView
         grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         grid.ColumnHeadersHeight = 38;
         grid.Columns.AddRange(new DataGridViewColumn[] { colUserID, colFullName, colUsernameEmail, colRoleID, colRole });
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = Color.White;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle3.ForeColor = Color.FromArgb(48, 53, 60);
+        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        dataGridViewCellStyle3.SelectionForeColor = Color.White;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        grid.DefaultCellStyle = dataGridViewCellStyle3;
         grid.EnableHeadersVisualStyles = false;
         grid.Font = new Font("Segoe UI", 9F);
         grid.Location = new Point(12, 40);
         grid.MultiSelect = false;
-        grid.AllowUserToResizeRows = false;
-        gridDefaultStyle.BackColor = Color.White;
-        gridDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        gridDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
-        gridDefaultStyle.SelectionForeColor = Color.White;
-        grid.DefaultCellStyle = gridDefaultStyle;
-        gridRowStyle.BackColor = Color.White;
-        gridRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        grid.RowsDefaultCellStyle = gridRowStyle;
         grid.Name = "grid";
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
+        dataGridViewCellStyle4.BackColor = Color.White;
+        dataGridViewCellStyle4.ForeColor = Color.FromArgb(48, 53, 60);
+        grid.RowsDefaultCellStyle = dataGridViewCellStyle4;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.Size = new Size(1099, 345);
         grid.TabIndex = 1;
-        grid.AutoGenerateColumns = false;
+        // 
+        // colUserID
+        // 
+        colUserID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colUserID.HeaderText = "User ID";
+        colUserID.Name = "colUserID";
+        colUserID.ReadOnly = true;
+        colUserID.Resizable = DataGridViewTriState.True;
+        colUserID.Width = 80;
+        // 
+        // colFullName
+        // 
+        colFullName.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colFullName.HeaderText = "Full Name";
+        colFullName.Name = "colFullName";
+        colFullName.ReadOnly = true;
+        colFullName.Resizable = DataGridViewTriState.True;
+        colFullName.Width = 140;
+        // 
+        // colUsernameEmail
+        // 
+        colUsernameEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colUsernameEmail.HeaderText = "Username / Email";
+        colUsernameEmail.Name = "colUsernameEmail";
+        colUsernameEmail.ReadOnly = true;
+        colUsernameEmail.Resizable = DataGridViewTriState.True;
+        colUsernameEmail.Width = 180;
+        // 
+        // colRoleID
+        // 
+        colRoleID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colRoleID.HeaderText = "Role ID";
+        colRoleID.Name = "colRoleID";
+        colRoleID.ReadOnly = true;
+        colRoleID.Resizable = DataGridViewTriState.True;
+        colRoleID.Width = 80;
+        // 
+        // colRole
+        // 
+        colRole.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colRole.HeaderText = "Role";
+        colRole.Name = "colRole";
+        colRole.ReadOnly = true;
+        colRole.Resizable = DataGridViewTriState.True;
         // 
         // designUserEditor
         // 
@@ -225,6 +271,7 @@ public sealed partial class AdminUsersView
         // name
         // 
         name.BackColor = Color.White;
+        name.BorderStyle = BorderStyle.FixedSingle;
         name.Font = new Font("Segoe UI", 9F);
         name.ForeColor = Color.FromArgb(48, 53, 60);
         name.Location = new Point(12, 51);
@@ -248,6 +295,7 @@ public sealed partial class AdminUsersView
         // email
         // 
         email.BackColor = Color.White;
+        email.BorderStyle = BorderStyle.FixedSingle;
         email.Font = new Font("Segoe UI", 9F);
         email.ForeColor = Color.FromArgb(48, 53, 60);
         email.Location = new Point(242, 51);
@@ -271,6 +319,7 @@ public sealed partial class AdminUsersView
         // password
         // 
         password.BackColor = Color.White;
+        password.BorderStyle = BorderStyle.FixedSingle;
         password.Font = new Font("Segoe UI", 9F);
         password.ForeColor = Color.FromArgb(48, 53, 60);
         password.Location = new Point(472, 51);
@@ -341,46 +390,6 @@ public sealed partial class AdminUsersView
         designPageTitle.TabIndex = 3;
         designPageTitle.Text = "User & Account Management";
         designPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // colUserID
-        // 
-        colUserID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colUserID.HeaderText = "User ID";
-        colUserID.Name = "colUserID";
-        colUserID.Resizable = DataGridViewTriState.True;
-        colUserID.Width = 80;
-        // 
-        // colFullName
-        // 
-        colFullName.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colFullName.HeaderText = "Full Name";
-        colFullName.Name = "colFullName";
-        colFullName.Resizable = DataGridViewTriState.True;
-        colFullName.Width = 140;
-        // 
-        // colUsernameEmail
-        // 
-        colUsernameEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colUsernameEmail.HeaderText = "Username / Email";
-        colUsernameEmail.Name = "colUsernameEmail";
-        colUsernameEmail.Resizable = DataGridViewTriState.True;
-        colUsernameEmail.Width = 180;
-        // 
-        // colRoleID
-        // 
-        colRoleID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colRoleID.HeaderText = "Role ID";
-        colRoleID.Name = "colRoleID";
-        colRoleID.Resizable = DataGridViewTriState.True;
-        colRoleID.Width = 80;
-        // 
-        // colRole
-        // 
-        colRole.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colRole.HeaderText = "Role";
-        colRole.Name = "colRole";
-        colRole.Resizable = DataGridViewTriState.True;
-        colRole.Width = 100;
         // 
         // AdminUsersView
         // 

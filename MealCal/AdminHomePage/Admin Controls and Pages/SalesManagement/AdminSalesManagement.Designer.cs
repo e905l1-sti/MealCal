@@ -7,10 +7,10 @@ public sealed partial class AdminSalesManagement
 {
     private void InitializeComponent()
     {
-        DataGridViewCellStyle gridRowStyle = new DataGridViewCellStyle();
-        DataGridViewCellStyle gridDefaultStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
         designSalesMetric0Card = new Panel();
         designSalesMetric0Caption = new Label();
         salesValue = new Label();
@@ -43,7 +43,6 @@ public sealed partial class AdminSalesManagement
         designRecordsPanel = new Panel();
         designRecordsTitle = new Label();
         grid = new DataGridView();
-        designPageTitle = new Label();
         colOrderID = new DataGridViewTextBoxColumn();
         colDateTime = new DataGridViewTextBoxColumn();
         colStudent = new DataGridViewTextBoxColumn();
@@ -53,6 +52,7 @@ public sealed partial class AdminSalesManagement
         colPickUpStatus = new DataGridViewTextBoxColumn();
         colTotalAmount = new DataGridViewTextBoxColumn();
         colOrderKey = new DataGridViewTextBoxColumn();
+        designPageTitle = new Label();
         designSalesMetric0Card.SuspendLayout();
         designSalesMetric1Card.SuspendLayout();
         designSalesMetric2Card.SuspendLayout();
@@ -343,6 +343,7 @@ public sealed partial class AdminSalesManagement
         // search
         // 
         search.BackColor = Color.White;
+        search.BorderStyle = BorderStyle.FixedSingle;
         search.Font = new Font("Segoe UI", 9F);
         search.ForeColor = Color.FromArgb(48, 53, 60);
         search.Location = new Point(532, 28);
@@ -405,16 +406,16 @@ public sealed partial class AdminSalesManagement
         // grid
         // 
         grid.AllowUserToAddRows = false;
-        grid.ColumnHeadersVisible = true;
-        grid.AllowUserToResizeColumns = true;
         grid.AllowUserToDeleteRows = false;
+        grid.AllowUserToResizeRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 248, 249);
         grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         grid.BackgroundColor = Color.White;
         grid.BorderStyle = BorderStyle.None;
         grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 63, 38);
         dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         dataGridViewCellStyle2.ForeColor = Color.White;
@@ -424,27 +425,109 @@ public sealed partial class AdminSalesManagement
         grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         grid.ColumnHeadersHeight = 38;
         grid.Columns.AddRange(new DataGridViewColumn[] { colOrderID, colDateTime, colStudent, colStudentID, colItemsOrdered, colTotalCalories, colPickUpStatus, colTotalAmount, colOrderKey });
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = Color.White;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle3.ForeColor = Color.FromArgb(48, 53, 60);
+        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        dataGridViewCellStyle3.SelectionForeColor = Color.White;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        grid.DefaultCellStyle = dataGridViewCellStyle3;
         grid.EnableHeadersVisualStyles = false;
         grid.Font = new Font("Segoe UI", 9F);
         grid.GridColor = Color.FromArgb(214, 222, 231);
         grid.Location = new Point(14, 41);
         grid.MultiSelect = false;
-        grid.AllowUserToResizeRows = false;
-        gridDefaultStyle.BackColor = Color.White;
-        gridDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        gridDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
-        gridDefaultStyle.SelectionForeColor = Color.White;
-        grid.DefaultCellStyle = gridDefaultStyle;
-        gridRowStyle.BackColor = Color.White;
-        gridRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        grid.RowsDefaultCellStyle = gridRowStyle;
         grid.Name = "grid";
-        grid.AutoGenerateColumns = false;
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
+        dataGridViewCellStyle4.BackColor = Color.White;
+        dataGridViewCellStyle4.ForeColor = Color.FromArgb(48, 53, 60);
+        grid.RowsDefaultCellStyle = dataGridViewCellStyle4;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.Size = new Size(1104, 371);
         grid.TabIndex = 1;
+        // 
+        // colOrderID
+        // 
+        colOrderID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colOrderID.HeaderText = "Order ID";
+        colOrderID.Name = "colOrderID";
+        colOrderID.ReadOnly = true;
+        colOrderID.Resizable = DataGridViewTriState.True;
+        colOrderID.Width = 95;
+        // 
+        // colDateTime
+        // 
+        colDateTime.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colDateTime.HeaderText = "Date / Time";
+        colDateTime.Name = "colDateTime";
+        colDateTime.ReadOnly = true;
+        colDateTime.Resizable = DataGridViewTriState.True;
+        colDateTime.Width = 125;
+        // 
+        // colStudent
+        // 
+        colStudent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStudent.HeaderText = "Student";
+        colStudent.Name = "colStudent";
+        colStudent.ReadOnly = true;
+        colStudent.Resizable = DataGridViewTriState.True;
+        colStudent.Width = 115;
+        // 
+        // colStudentID
+        // 
+        colStudentID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStudentID.HeaderText = "Student ID";
+        colStudentID.Name = "colStudentID";
+        colStudentID.ReadOnly = true;
+        colStudentID.Resizable = DataGridViewTriState.True;
+        colStudentID.Width = 85;
+        // 
+        // colItemsOrdered
+        // 
+        colItemsOrdered.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colItemsOrdered.HeaderText = "Items Ordered";
+        colItemsOrdered.Name = "colItemsOrdered";
+        colItemsOrdered.ReadOnly = true;
+        colItemsOrdered.Resizable = DataGridViewTriState.True;
+        colItemsOrdered.Width = 180;
+        // 
+        // colTotalCalories
+        // 
+        colTotalCalories.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colTotalCalories.HeaderText = "Total Calories";
+        colTotalCalories.Name = "colTotalCalories";
+        colTotalCalories.ReadOnly = true;
+        colTotalCalories.Resizable = DataGridViewTriState.True;
+        colTotalCalories.Width = 95;
+        // 
+        // colPickUpStatus
+        // 
+        colPickUpStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colPickUpStatus.HeaderText = "Pick-Up Status";
+        colPickUpStatus.Name = "colPickUpStatus";
+        colPickUpStatus.ReadOnly = true;
+        colPickUpStatus.Resizable = DataGridViewTriState.True;
+        colPickUpStatus.Width = 110;
+        // 
+        // colTotalAmount
+        // 
+        colTotalAmount.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colTotalAmount.HeaderText = "Total Amount";
+        colTotalAmount.Name = "colTotalAmount";
+        colTotalAmount.ReadOnly = true;
+        colTotalAmount.Resizable = DataGridViewTriState.True;
+        // 
+        // colOrderKey
+        // 
+        colOrderKey.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colOrderKey.HeaderText = "Order Key";
+        colOrderKey.Name = "colOrderKey";
+        colOrderKey.ReadOnly = true;
+        colOrderKey.Resizable = DataGridViewTriState.True;
+        colOrderKey.Visible = false;
+        colOrderKey.Width = 90;
         // 
         // designPageTitle
         // 
@@ -456,79 +539,6 @@ public sealed partial class AdminSalesManagement
         designPageTitle.TabIndex = 6;
         designPageTitle.Text = "Sales Management";
         designPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // colOrderID
-        // 
-        colOrderID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colOrderID.HeaderText = "Order ID";
-        colOrderID.Name = "colOrderID";
-        colOrderID.Resizable = DataGridViewTriState.True;
-        colOrderID.Width = 95;
-        // 
-        // colDateTime
-        // 
-        colDateTime.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colDateTime.HeaderText = "Date / Time";
-        colDateTime.Name = "colDateTime";
-        colDateTime.Resizable = DataGridViewTriState.True;
-        colDateTime.Width = 125;
-        // 
-        // colStudent
-        // 
-        colStudent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStudent.HeaderText = "Student";
-        colStudent.Name = "colStudent";
-        colStudent.Resizable = DataGridViewTriState.True;
-        colStudent.Width = 115;
-        // 
-        // colStudentID
-        // 
-        colStudentID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStudentID.HeaderText = "Student ID";
-        colStudentID.Name = "colStudentID";
-        colStudentID.Resizable = DataGridViewTriState.True;
-        colStudentID.Width = 85;
-        // 
-        // colItemsOrdered
-        // 
-        colItemsOrdered.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colItemsOrdered.HeaderText = "Items Ordered";
-        colItemsOrdered.Name = "colItemsOrdered";
-        colItemsOrdered.Resizable = DataGridViewTriState.True;
-        colItemsOrdered.Width = 180;
-        // 
-        // colTotalCalories
-        // 
-        colTotalCalories.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colTotalCalories.HeaderText = "Total Calories";
-        colTotalCalories.Name = "colTotalCalories";
-        colTotalCalories.Resizable = DataGridViewTriState.True;
-        colTotalCalories.Width = 95;
-        // 
-        // colPickUpStatus
-        // 
-        colPickUpStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colPickUpStatus.HeaderText = "Pick-Up Status";
-        colPickUpStatus.Name = "colPickUpStatus";
-        colPickUpStatus.Resizable = DataGridViewTriState.True;
-        colPickUpStatus.Width = 110;
-        // 
-        // colTotalAmount
-        // 
-        colTotalAmount.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colTotalAmount.HeaderText = "Total Amount";
-        colTotalAmount.Name = "colTotalAmount";
-        colTotalAmount.Resizable = DataGridViewTriState.True;
-        colTotalAmount.Width = 100;
-        // 
-        // colOrderKey
-        // 
-        colOrderKey.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colOrderKey.HeaderText = "Order Key";
-        colOrderKey.Name = "colOrderKey";
-        colOrderKey.Resizable = DataGridViewTriState.True;
-        colOrderKey.Width = 90;
-        colOrderKey.Visible = false;
         // 
         // AdminSalesManagement
         // 

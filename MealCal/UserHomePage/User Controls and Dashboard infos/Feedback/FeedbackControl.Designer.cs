@@ -51,7 +51,6 @@
             btnFoodStar2 = new Button();
             btnFoodStar1 = new Button();
             button1 = new Button();
-            txtComments = new TextBox();
             label8 = new Label();
             label6 = new Label();
             label7 = new Label();
@@ -62,6 +61,7 @@
             cmbOrderItem = new ComboBox();
             label1 = new Label();
             lblSubmitFeedback = new Label();
+            txtComments = new TextBox();
             pnlSubmitFeedback.SuspendLayout();
             SuspendLayout();
             // 
@@ -89,6 +89,7 @@
             // 
             // pnlSubmitFeedback
             // 
+            pnlSubmitFeedback.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlSubmitFeedback.BackColor = Color.White;
             pnlSubmitFeedback.BorderStyle = BorderStyle.FixedSingle;
             pnlSubmitFeedback.Controls.Add(button2);
@@ -111,7 +112,6 @@
             pnlSubmitFeedback.Controls.Add(btnFoodStar2);
             pnlSubmitFeedback.Controls.Add(btnFoodStar1);
             pnlSubmitFeedback.Controls.Add(button1);
-            pnlSubmitFeedback.Controls.Add(txtComments);
             pnlSubmitFeedback.Controls.Add(label8);
             pnlSubmitFeedback.Controls.Add(label6);
             pnlSubmitFeedback.Controls.Add(label7);
@@ -122,8 +122,8 @@
             pnlSubmitFeedback.Controls.Add(cmbOrderItem);
             pnlSubmitFeedback.Controls.Add(label1);
             pnlSubmitFeedback.Controls.Add(lblSubmitFeedback);
+            pnlSubmitFeedback.Controls.Add(txtComments);
             pnlSubmitFeedback.Location = new Point(20, 83);
-            pnlSubmitFeedback.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlSubmitFeedback.Name = "pnlSubmitFeedback";
             pnlSubmitFeedback.Size = new Size(1130, 587);
             pnlSubmitFeedback.TabIndex = 4;
@@ -137,7 +137,6 @@
             button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             button2.ForeColor = Color.DarkSlateGray;
             button2.Location = new Point(30, 509);
-            button2.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             button2.Name = "button2";
             button2.Size = new Size(173, 35);
             button2.TabIndex = 35;
@@ -150,7 +149,7 @@
             lblPickupRating.BackColor = Color.Transparent;
             lblPickupRating.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPickupRating.ForeColor = Color.OrangeRed;
-            lblPickupRating.Location = new Point(444, 293);
+            lblPickupRating.Location = new Point(984, 293);
             lblPickupRating.Name = "lblPickupRating";
             lblPickupRating.Size = new Size(28, 17);
             lblPickupRating.TabIndex = 34;
@@ -163,7 +162,7 @@
             lblPortionRating.BackColor = Color.Transparent;
             lblPortionRating.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPortionRating.ForeColor = Color.OrangeRed;
-            lblPortionRating.Location = new Point(444, 215);
+            lblPortionRating.Location = new Point(984, 215);
             lblPortionRating.Name = "lblPortionRating";
             lblPortionRating.Size = new Size(28, 17);
             lblPortionRating.TabIndex = 33;
@@ -176,7 +175,7 @@
             lblFoodRating.BackColor = Color.Transparent;
             lblFoodRating.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblFoodRating.ForeColor = Color.OrangeRed;
-            lblFoodRating.Location = new Point(444, 143);
+            lblFoodRating.Location = new Point(984, 143);
             lblFoodRating.Name = "lblFoodRating";
             lblFoodRating.Size = new Size(28, 17);
             lblFoodRating.TabIndex = 32;
@@ -189,8 +188,8 @@
             btnPickupStar5.FlatAppearance.BorderSize = 0;
             btnPickupStar5.FlatStyle = FlatStyle.Flat;
             btnPickupStar5.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPickupStar5.ForeColor = Color.DarkGray;
-            btnPickupStar5.Location = new Point(411, 272);
+            btnPickupStar5.ForeColor = Color.Gold;
+            btnPickupStar5.Location = new Point(951, 272);
             btnPickupStar5.Name = "btnPickupStar5";
             btnPickupStar5.Size = new Size(36, 47);
             btnPickupStar5.TabIndex = 31;
@@ -204,8 +203,8 @@
             btnPickupStar4.FlatAppearance.BorderSize = 0;
             btnPickupStar4.FlatStyle = FlatStyle.Flat;
             btnPickupStar4.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPickupStar4.ForeColor = Color.DarkGray;
-            btnPickupStar4.Location = new Point(382, 272);
+            btnPickupStar4.ForeColor = Color.Gold;
+            btnPickupStar4.Location = new Point(922, 272);
             btnPickupStar4.Name = "btnPickupStar4";
             btnPickupStar4.Size = new Size(36, 47);
             btnPickupStar4.TabIndex = 30;
@@ -219,8 +218,8 @@
             btnPickupStar3.FlatAppearance.BorderSize = 0;
             btnPickupStar3.FlatStyle = FlatStyle.Flat;
             btnPickupStar3.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPickupStar3.ForeColor = Color.DarkGray;
-            btnPickupStar3.Location = new Point(353, 272);
+            btnPickupStar3.ForeColor = Color.Gold;
+            btnPickupStar3.Location = new Point(893, 272);
             btnPickupStar3.Name = "btnPickupStar3";
             btnPickupStar3.Size = new Size(36, 47);
             btnPickupStar3.TabIndex = 29;
@@ -234,8 +233,8 @@
             btnPickupStar2.FlatAppearance.BorderSize = 0;
             btnPickupStar2.FlatStyle = FlatStyle.Flat;
             btnPickupStar2.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPickupStar2.ForeColor = Color.DarkGray;
-            btnPickupStar2.Location = new Point(325, 272);
+            btnPickupStar2.ForeColor = Color.Gold;
+            btnPickupStar2.Location = new Point(865, 272);
             btnPickupStar2.Name = "btnPickupStar2";
             btnPickupStar2.Size = new Size(36, 47);
             btnPickupStar2.TabIndex = 28;
@@ -249,8 +248,8 @@
             btnPickupStar1.FlatAppearance.BorderSize = 0;
             btnPickupStar1.FlatStyle = FlatStyle.Flat;
             btnPickupStar1.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPickupStar1.ForeColor = Color.DarkGray;
-            btnPickupStar1.Location = new Point(296, 272);
+            btnPickupStar1.ForeColor = Color.Gold;
+            btnPickupStar1.Location = new Point(836, 272);
             btnPickupStar1.Name = "btnPickupStar1";
             btnPickupStar1.Size = new Size(36, 47);
             btnPickupStar1.TabIndex = 27;
@@ -264,8 +263,8 @@
             btnPortionStar5.FlatAppearance.BorderSize = 0;
             btnPortionStar5.FlatStyle = FlatStyle.Flat;
             btnPortionStar5.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPortionStar5.ForeColor = Color.DarkGray;
-            btnPortionStar5.Location = new Point(411, 195);
+            btnPortionStar5.ForeColor = Color.Gold;
+            btnPortionStar5.Location = new Point(951, 195);
             btnPortionStar5.Name = "btnPortionStar5";
             btnPortionStar5.Size = new Size(36, 47);
             btnPortionStar5.TabIndex = 26;
@@ -279,8 +278,8 @@
             btnPortionStar4.FlatAppearance.BorderSize = 0;
             btnPortionStar4.FlatStyle = FlatStyle.Flat;
             btnPortionStar4.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPortionStar4.ForeColor = Color.DarkGray;
-            btnPortionStar4.Location = new Point(382, 195);
+            btnPortionStar4.ForeColor = Color.Gold;
+            btnPortionStar4.Location = new Point(922, 195);
             btnPortionStar4.Name = "btnPortionStar4";
             btnPortionStar4.Size = new Size(36, 47);
             btnPortionStar4.TabIndex = 25;
@@ -294,8 +293,8 @@
             btnPortionStar3.FlatAppearance.BorderSize = 0;
             btnPortionStar3.FlatStyle = FlatStyle.Flat;
             btnPortionStar3.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPortionStar3.ForeColor = Color.DarkGray;
-            btnPortionStar3.Location = new Point(353, 195);
+            btnPortionStar3.ForeColor = Color.Gold;
+            btnPortionStar3.Location = new Point(893, 195);
             btnPortionStar3.Name = "btnPortionStar3";
             btnPortionStar3.Size = new Size(36, 47);
             btnPortionStar3.TabIndex = 24;
@@ -309,8 +308,8 @@
             btnPortionStar2.FlatAppearance.BorderSize = 0;
             btnPortionStar2.FlatStyle = FlatStyle.Flat;
             btnPortionStar2.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPortionStar2.ForeColor = Color.DarkGray;
-            btnPortionStar2.Location = new Point(325, 195);
+            btnPortionStar2.ForeColor = Color.Gold;
+            btnPortionStar2.Location = new Point(865, 195);
             btnPortionStar2.Name = "btnPortionStar2";
             btnPortionStar2.Size = new Size(36, 47);
             btnPortionStar2.TabIndex = 23;
@@ -324,8 +323,8 @@
             btnPortionStar1.FlatAppearance.BorderSize = 0;
             btnPortionStar1.FlatStyle = FlatStyle.Flat;
             btnPortionStar1.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPortionStar1.ForeColor = Color.DarkGray;
-            btnPortionStar1.Location = new Point(296, 195);
+            btnPortionStar1.ForeColor = Color.Gold;
+            btnPortionStar1.Location = new Point(836, 195);
             btnPortionStar1.Name = "btnPortionStar1";
             btnPortionStar1.Size = new Size(36, 47);
             btnPortionStar1.TabIndex = 22;
@@ -339,8 +338,8 @@
             btnFoodStar5.FlatAppearance.BorderSize = 0;
             btnFoodStar5.FlatStyle = FlatStyle.Flat;
             btnFoodStar5.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnFoodStar5.ForeColor = Color.DarkGray;
-            btnFoodStar5.Location = new Point(411, 123);
+            btnFoodStar5.ForeColor = Color.Gold;
+            btnFoodStar5.Location = new Point(951, 123);
             btnFoodStar5.Name = "btnFoodStar5";
             btnFoodStar5.Size = new Size(36, 47);
             btnFoodStar5.TabIndex = 21;
@@ -354,8 +353,8 @@
             btnFoodStar4.FlatAppearance.BorderSize = 0;
             btnFoodStar4.FlatStyle = FlatStyle.Flat;
             btnFoodStar4.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnFoodStar4.ForeColor = Color.DarkGray;
-            btnFoodStar4.Location = new Point(382, 123);
+            btnFoodStar4.ForeColor = Color.Gold;
+            btnFoodStar4.Location = new Point(922, 123);
             btnFoodStar4.Name = "btnFoodStar4";
             btnFoodStar4.Size = new Size(36, 47);
             btnFoodStar4.TabIndex = 20;
@@ -369,8 +368,8 @@
             btnFoodStar3.FlatAppearance.BorderSize = 0;
             btnFoodStar3.FlatStyle = FlatStyle.Flat;
             btnFoodStar3.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnFoodStar3.ForeColor = Color.DarkGray;
-            btnFoodStar3.Location = new Point(353, 123);
+            btnFoodStar3.ForeColor = Color.Gold;
+            btnFoodStar3.Location = new Point(893, 123);
             btnFoodStar3.Name = "btnFoodStar3";
             btnFoodStar3.Size = new Size(36, 47);
             btnFoodStar3.TabIndex = 19;
@@ -384,8 +383,8 @@
             btnFoodStar2.FlatAppearance.BorderSize = 0;
             btnFoodStar2.FlatStyle = FlatStyle.Flat;
             btnFoodStar2.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnFoodStar2.ForeColor = Color.DarkGray;
-            btnFoodStar2.Location = new Point(325, 123);
+            btnFoodStar2.ForeColor = Color.Gold;
+            btnFoodStar2.Location = new Point(865, 123);
             btnFoodStar2.Name = "btnFoodStar2";
             btnFoodStar2.Size = new Size(36, 47);
             btnFoodStar2.TabIndex = 18;
@@ -399,8 +398,8 @@
             btnFoodStar1.FlatAppearance.BorderSize = 0;
             btnFoodStar1.FlatStyle = FlatStyle.Flat;
             btnFoodStar1.Font = new Font("Segoe UI", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnFoodStar1.ForeColor = Color.DarkGray;
-            btnFoodStar1.Location = new Point(296, 123);
+            btnFoodStar1.ForeColor = Color.Gold;
+            btnFoodStar1.Location = new Point(836, 123);
             btnFoodStar1.Name = "btnFoodStar1";
             btnFoodStar1.Size = new Size(36, 47);
             btnFoodStar1.TabIndex = 17;
@@ -410,39 +409,26 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.White;
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.BackColor = Color.OrangeRed;
             button1.Cursor = Cursors.Hand;
             button1.FlatAppearance.BorderColor = Color.Silver;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.DarkSlateGray;
-            button1.Location = new Point(836, 509);
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(209, 509);
             button1.Name = "button1";
             button1.Size = new Size(264, 35);
             button1.TabIndex = 16;
             button1.Text = "Submit Feedback";
             button1.UseVisualStyleBackColor = false;
             // 
-            // txtComments
-            // 
-            txtComments.Cursor = Cursors.IBeam;
-            txtComments.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtComments.ForeColor = Color.Gray;
-            txtComments.Location = new Point(30, 357);
-            txtComments.Multiline = true;
-            txtComments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            txtComments.Name = "txtComments";
-            txtComments.PlaceholderText = "Write your comments here...";
-            txtComments.Size = new Size(1070, 146);
-            txtComments.TabIndex = 15;
-            // 
             // label8
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.DarkSlateGray;
-            label8.Location = new Point(30, 337);
+            label8.Location = new Point(30, 328);
             label8.Name = "label8";
             label8.Size = new Size(163, 17);
             label8.TabIndex = 14;
@@ -516,10 +502,10 @@
             // 
             // cmbOrderItem
             // 
+            cmbOrderItem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbOrderItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbOrderItem.FormattingEnabled = true;
             cmbOrderItem.Location = new Point(21, 87);
-            cmbOrderItem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbOrderItem.Name = "cmbOrderItem";
             cmbOrderItem.Size = new Size(1088, 25);
             cmbOrderItem.TabIndex = 7;
@@ -546,16 +532,29 @@
             lblSubmitFeedback.TabIndex = 5;
             lblSubmitFeedback.Text = "Submit Feedback";
             // 
+            // txtComments
+            // 
+            txtComments.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            txtComments.Cursor = Cursors.IBeam;
+            txtComments.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtComments.ForeColor = Color.Gray;
+            txtComments.Location = new Point(30, 357);
+            txtComments.Multiline = true;
+            txtComments.Name = "txtComments";
+            txtComments.PlaceholderText = "Write your comments here...";
+            txtComments.Size = new Size(1070, 146);
+            txtComments.TabIndex = 15;
+            // 
             // FeedbackControl
             // 
-            AutoScroll = true;
-            MinimumSize = new Size(1060, 690);
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoScroll = true;
             BackColor = Color.WhiteSmoke;
             Controls.Add(pnlSubmitFeedback);
             Controls.Add(lblRewardsDescription);
             Controls.Add(lblFeedbackTitle);
+            MinimumSize = new Size(1060, 690);
             Name = "FeedbackControl";
             Size = new Size(1170, 690);
             pnlSubmitFeedback.ResumeLayout(false);

@@ -147,6 +147,7 @@ public sealed partial class AdminProfile
         // name
         // 
         name.BackColor = Color.White;
+        name.BorderStyle = BorderStyle.FixedSingle;
         name.Font = new Font("Segoe UI", 9F);
         name.ForeColor = Color.FromArgb(48, 53, 60);
         name.Location = new Point(22, 88);
@@ -170,6 +171,7 @@ public sealed partial class AdminProfile
         // email
         // 
         email.BackColor = Color.White;
+        email.BorderStyle = BorderStyle.FixedSingle;
         email.Font = new Font("Segoe UI", 9F);
         email.ForeColor = Color.FromArgb(48, 53, 60);
         email.Location = new Point(400, 88);
@@ -231,6 +233,7 @@ public sealed partial class AdminProfile
         // currentPassword
         // 
         currentPassword.BackColor = Color.White;
+        currentPassword.BorderStyle = BorderStyle.FixedSingle;
         currentPassword.Font = new Font("Segoe UI", 9F);
         currentPassword.ForeColor = Color.FromArgb(48, 53, 60);
         currentPassword.Location = new Point(22, 88);
@@ -255,6 +258,7 @@ public sealed partial class AdminProfile
         // newPassword
         // 
         newPassword.BackColor = Color.White;
+        newPassword.BorderStyle = BorderStyle.FixedSingle;
         newPassword.Font = new Font("Segoe UI", 9F);
         newPassword.ForeColor = Color.FromArgb(48, 53, 60);
         newPassword.Location = new Point(267, 88);
@@ -279,6 +283,7 @@ public sealed partial class AdminProfile
         // confirmPassword
         // 
         confirmPassword.BackColor = Color.White;
+        confirmPassword.BorderStyle = BorderStyle.FixedSingle;
         confirmPassword.Font = new Font("Segoe UI", 9F);
         confirmPassword.ForeColor = Color.FromArgb(48, 53, 60);
         confirmPassword.Location = new Point(512, 88);

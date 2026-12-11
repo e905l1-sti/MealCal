@@ -7,8 +7,8 @@ public sealed partial class AdminInventoryManagement
 {
     private void InitializeComponent()
     {
-        DataGridViewCellStyle gridRowStyle = new DataGridViewCellStyle();
-        DataGridViewCellStyle gridDefaultStyle = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
         designInventoryMetric0Card = new Panel();
@@ -36,6 +36,13 @@ public sealed partial class AdminInventoryManagement
         saveButton = new Button();
         deleteButton = new Button();
         grid = new DataGridView();
+        colItemID = new DataGridViewTextBoxColumn();
+        colItem = new DataGridViewTextBoxColumn();
+        colCalories = new DataGridViewTextBoxColumn();
+        colPrice = new DataGridViewTextBoxColumn();
+        colStock = new DataGridViewTextBoxColumn();
+        colThreshold = new DataGridViewTextBoxColumn();
+        colStatus = new DataGridViewTextBoxColumn();
         designStockAlertsPanel = new Panel();
         designStockAlertsTitle = new Label();
         alertText = new Label();
@@ -53,13 +60,6 @@ public sealed partial class AdminInventoryManagement
         designEditLabel4 = new Label();
         low = new NumericUpDown();
         designPageTitle = new Label();
-        colItemID = new DataGridViewTextBoxColumn();
-        colItem = new DataGridViewTextBoxColumn();
-        colCalories = new DataGridViewTextBoxColumn();
-        colPrice = new DataGridViewTextBoxColumn();
-        colStock = new DataGridViewTextBoxColumn();
-        colThreshold = new DataGridViewTextBoxColumn();
-        colStatus = new DataGridViewTextBoxColumn();
         designInventoryMetric0Card.SuspendLayout();
         designInventoryMetric1Card.SuspendLayout();
         designInventoryMetric2Card.SuspendLayout();
@@ -254,6 +254,7 @@ public sealed partial class AdminInventoryManagement
         // search
         // 
         search.BackColor = Color.White;
+        search.BorderStyle = BorderStyle.FixedSingle;
         search.Font = new Font("Segoe UI", 9F);
         search.ForeColor = Color.FromArgb(48, 53, 60);
         search.Location = new Point(143, 14);
@@ -343,46 +344,110 @@ public sealed partial class AdminInventoryManagement
         // grid
         // 
         grid.AllowUserToAddRows = false;
-        grid.ColumnHeadersVisible = true;
-        grid.AllowUserToResizeColumns = true;
         grid.AllowUserToDeleteRows = false;
-        dataGridViewCellStyle3.BackColor = Color.FromArgb(247, 248, 249);
-        grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+        grid.AllowUserToResizeRows = false;
+        dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 248, 249);
+        grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         grid.BackgroundColor = Color.White;
         grid.BorderStyle = BorderStyle.None;
         grid.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-        dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle4.BackColor = Color.FromArgb(18, 63, 38);
-        dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-        dataGridViewCellStyle4.ForeColor = Color.White;
-        dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-        dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-        dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-        grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+        dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 63, 38);
+        dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+        dataGridViewCellStyle2.ForeColor = Color.White;
+        dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+        dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+        grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         grid.ColumnHeadersHeight = 38;
         grid.Columns.AddRange(new DataGridViewColumn[] { colItemID, colItem, colCalories, colPrice, colStock, colThreshold, colStatus });
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = Color.White;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle3.ForeColor = Color.FromArgb(48, 53, 60);
+        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        dataGridViewCellStyle3.SelectionForeColor = Color.White;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        grid.DefaultCellStyle = dataGridViewCellStyle3;
         grid.EnableHeadersVisualStyles = false;
         grid.Font = new Font("Segoe UI", 9F);
         grid.GridColor = Color.FromArgb(214, 222, 231);
         grid.Location = new Point(12, 40);
         grid.MultiSelect = false;
-        grid.AllowUserToResizeRows = false;
-        gridDefaultStyle.BackColor = Color.White;
-        gridDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        gridDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
-        gridDefaultStyle.SelectionForeColor = Color.White;
-        grid.DefaultCellStyle = gridDefaultStyle;
-        gridRowStyle.BackColor = Color.White;
-        gridRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        grid.RowsDefaultCellStyle = gridRowStyle;
         grid.Name = "grid";
-        grid.AutoGenerateColumns = false;
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
+        dataGridViewCellStyle4.BackColor = Color.White;
+        dataGridViewCellStyle4.ForeColor = Color.FromArgb(48, 53, 60);
+        grid.RowsDefaultCellStyle = dataGridViewCellStyle4;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.Size = new Size(708, 368);
         grid.TabIndex = 1;
+        // 
+        // colItemID
+        // 
+        colItemID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colItemID.HeaderText = "Item #";
+        colItemID.Name = "colItemID";
+        colItemID.ReadOnly = true;
+        colItemID.Resizable = DataGridViewTriState.True;
+        colItemID.Width = 70;
+        // 
+        // colItem
+        // 
+        colItem.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colItem.HeaderText = "Item";
+        colItem.Name = "colItem";
+        colItem.ReadOnly = true;
+        colItem.Resizable = DataGridViewTriState.True;
+        colItem.Width = 140;
+        // 
+        // colCalories
+        // 
+        colCalories.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colCalories.HeaderText = "Calories";
+        colCalories.Name = "colCalories";
+        colCalories.ReadOnly = true;
+        colCalories.Resizable = DataGridViewTriState.True;
+        colCalories.Width = 80;
+        // 
+        // colPrice
+        // 
+        colPrice.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colPrice.HeaderText = "Price";
+        colPrice.Name = "colPrice";
+        colPrice.ReadOnly = true;
+        colPrice.Resizable = DataGridViewTriState.True;
+        colPrice.Width = 75;
+        // 
+        // colStock
+        // 
+        colStock.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStock.HeaderText = "Stock";
+        colStock.Name = "colStock";
+        colStock.ReadOnly = true;
+        colStock.Resizable = DataGridViewTriState.True;
+        colStock.Width = 75;
+        // 
+        // colThreshold
+        // 
+        colThreshold.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colThreshold.HeaderText = "Threshold";
+        colThreshold.Name = "colThreshold";
+        colThreshold.ReadOnly = true;
+        colThreshold.Resizable = DataGridViewTriState.True;
+        colThreshold.Width = 85;
+        // 
+        // colStatus
+        // 
+        colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStatus.HeaderText = "Status";
+        colStatus.Name = "colStatus";
+        colStatus.ReadOnly = true;
+        colStatus.Resizable = DataGridViewTriState.True;
+        colStatus.Width = 95;
         // 
         // designStockAlertsPanel
         // 
@@ -587,62 +652,6 @@ public sealed partial class AdminInventoryManagement
         designPageTitle.TabIndex = 7;
         designPageTitle.Text = "Inventory Management";
         designPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // colItemID
-        // 
-        colItemID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colItemID.HeaderText = "Item #";
-        colItemID.Name = "colItemID";
-        colItemID.Resizable = DataGridViewTriState.True;
-        colItemID.Width = 70;
-        // 
-        // colItem
-        // 
-        colItem.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colItem.HeaderText = "Item";
-        colItem.Name = "colItem";
-        colItem.Resizable = DataGridViewTriState.True;
-        colItem.Width = 140;
-        // 
-        // colCalories
-        // 
-        colCalories.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colCalories.HeaderText = "Calories";
-        colCalories.Name = "colCalories";
-        colCalories.Resizable = DataGridViewTriState.True;
-        colCalories.Width = 80;
-        // 
-        // colPrice
-        // 
-        colPrice.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colPrice.HeaderText = "Price";
-        colPrice.Name = "colPrice";
-        colPrice.Resizable = DataGridViewTriState.True;
-        colPrice.Width = 75;
-        // 
-        // colStock
-        // 
-        colStock.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStock.HeaderText = "Stock";
-        colStock.Name = "colStock";
-        colStock.Resizable = DataGridViewTriState.True;
-        colStock.Width = 75;
-        // 
-        // colThreshold
-        // 
-        colThreshold.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colThreshold.HeaderText = "Threshold";
-        colThreshold.Name = "colThreshold";
-        colThreshold.Resizable = DataGridViewTriState.True;
-        colThreshold.Width = 85;
-        // 
-        // colStatus
-        // 
-        colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStatus.HeaderText = "Status";
-        colStatus.Name = "colStatus";
-        colStatus.Resizable = DataGridViewTriState.True;
-        colStatus.Width = 95;
         // 
         // AdminInventoryManagement
         // 

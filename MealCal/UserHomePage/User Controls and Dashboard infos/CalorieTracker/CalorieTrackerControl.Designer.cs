@@ -31,6 +31,7 @@ namespace MealCal
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CalorieTrackerControl));
             lblCalorieTitle = new Label();
             pnlDailySummary = new Panel();
             progressDailyCalories = new ProgressBar();
@@ -73,9 +74,13 @@ namespace MealCal
             colGoal = new DataGridViewTextBoxColumn();
             label10 = new Label();
             pnlNutritionTips = new Panel();
+            label11 = new Label();
+            pictureBox3 = new PictureBox();
+            pictureBox2 = new PictureBox();
+            pictureBox1 = new PictureBox();
+            label14 = new Label();
             label13 = new Label();
             label12 = new Label();
-            label11 = new Label();
             pnlDailySummary.SuspendLayout();
             pnlNutritionHighlights.SuspendLayout();
             pnlMealBreakdown.SuspendLayout();
@@ -85,6 +90,9 @@ namespace MealCal
             pnlWeeklySummary.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvWeeklySummary).BeginInit();
             pnlNutritionTips.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // lblCalorieTitle
@@ -100,6 +108,7 @@ namespace MealCal
             // 
             // pnlDailySummary
             // 
+            pnlDailySummary.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlDailySummary.BackColor = Color.White;
             pnlDailySummary.BorderStyle = BorderStyle.FixedSingle;
             pnlDailySummary.Controls.Add(progressDailyCalories);
@@ -111,16 +120,15 @@ namespace MealCal
             pnlDailySummary.Controls.Add(lblCaloriesConsumed);
             pnlDailySummary.Controls.Add(lblSubmitFeedback);
             pnlDailySummary.Location = new Point(20, 85);
-            pnlDailySummary.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlDailySummary.Name = "pnlDailySummary";
             pnlDailySummary.Size = new Size(556, 136);
             pnlDailySummary.TabIndex = 6;
             // 
             // progressDailyCalories
             // 
+            progressDailyCalories.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             progressDailyCalories.Location = new Point(15, 86);
             progressDailyCalories.Maximum = 5000;
-            progressDailyCalories.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             progressDailyCalories.Name = "progressDailyCalories";
             progressDailyCalories.Size = new Size(526, 22);
             progressDailyCalories.Style = ProgressBarStyle.Continuous;
@@ -205,13 +213,13 @@ namespace MealCal
             // 
             // pnlNutritionHighlights
             // 
+            pnlNutritionHighlights.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlNutritionHighlights.BackColor = Color.White;
             pnlNutritionHighlights.BorderStyle = BorderStyle.FixedSingle;
             pnlNutritionHighlights.Controls.Add(lblHighlightCalories);
             pnlNutritionHighlights.Controls.Add(lblTrackStatus);
             pnlNutritionHighlights.Controls.Add(label2);
             pnlNutritionHighlights.Location = new Point(594, 85);
-            pnlNutritionHighlights.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlNutritionHighlights.Name = "pnlNutritionHighlights";
             pnlNutritionHighlights.Size = new Size(556, 136);
             pnlNutritionHighlights.TabIndex = 7;
@@ -253,6 +261,7 @@ namespace MealCal
             // 
             // pnlMealBreakdown
             // 
+            pnlMealBreakdown.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMealBreakdown.AutoScroll = true;
             pnlMealBreakdown.BackColor = Color.White;
             pnlMealBreakdown.BorderStyle = BorderStyle.FixedSingle;
@@ -265,18 +274,17 @@ namespace MealCal
             pnlMealBreakdown.Controls.Add(label4);
             pnlMealBreakdown.Controls.Add(label3);
             pnlMealBreakdown.Location = new Point(20, 231);
-            pnlMealBreakdown.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMealBreakdown.Name = "pnlMealBreakdown";
             pnlMealBreakdown.Size = new Size(741, 230);
             pnlMealBreakdown.TabIndex = 8;
             // 
             // lblTotalCalories
             // 
+            lblTotalCalories.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTotalCalories.AutoSize = true;
             lblTotalCalories.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalCalories.ForeColor = Color.OrangeRed;
             lblTotalCalories.Location = new Point(574, 205);
-            lblTotalCalories.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblTotalCalories.Name = "lblTotalCalories";
             lblTotalCalories.Size = new Size(60, 15);
             lblTotalCalories.TabIndex = 15;
@@ -284,11 +292,11 @@ namespace MealCal
             // 
             // label6
             // 
+            label6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.OrangeRed;
             label6.Location = new Point(540, 205);
-            label6.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label6.Name = "label6";
             label6.Size = new Size(37, 15);
             label6.TabIndex = 14;
@@ -320,12 +328,14 @@ namespace MealCal
             // 
             dgvMealBreakdown.AllowUserToAddRows = false;
             dgvMealBreakdown.AllowUserToDeleteRows = false;
+            dgvMealBreakdown.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvMealBreakdown.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvMealBreakdown.BackgroundColor = Color.White;
             dgvMealBreakdown.BorderStyle = BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.FloralWhite;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.ForeColor = Color.DarkSlateGray;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
@@ -335,7 +345,6 @@ namespace MealCal
             dgvMealBreakdown.EnableHeadersVisualStyles = false;
             dgvMealBreakdown.GridColor = Color.Gainsboro;
             dgvMealBreakdown.Location = new Point(10, 45);
-            dgvMealBreakdown.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvMealBreakdown.Name = "dgvMealBreakdown";
             dgvMealBreakdown.ReadOnly = true;
             dgvMealBreakdown.RowHeadersVisible = false;
@@ -406,6 +415,7 @@ namespace MealCal
             // 
             // pnlAddCalorieIntake
             // 
+            pnlAddCalorieIntake.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlAddCalorieIntake.AutoScroll = true;
             pnlAddCalorieIntake.BackColor = Color.White;
             pnlAddCalorieIntake.BorderStyle = BorderStyle.FixedSingle;
@@ -417,13 +427,13 @@ namespace MealCal
             pnlAddCalorieIntake.Controls.Add(label7);
             pnlAddCalorieIntake.ForeColor = Color.White;
             pnlAddCalorieIntake.Location = new Point(779, 231);
-            pnlAddCalorieIntake.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             pnlAddCalorieIntake.Name = "pnlAddCalorieIntake";
             pnlAddCalorieIntake.Size = new Size(371, 230);
             pnlAddCalorieIntake.TabIndex = 9;
             // 
             // btnAddItem
             // 
+            btnAddItem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnAddItem.BackColor = Color.OrangeRed;
             btnAddItem.Cursor = Cursors.Hand;
             btnAddItem.FlatAppearance.BorderSize = 0;
@@ -431,7 +441,6 @@ namespace MealCal
             btnAddItem.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnAddItem.ForeColor = Color.White;
             btnAddItem.Location = new Point(199, 119);
-            btnAddItem.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnAddItem.Name = "btnAddItem";
             btnAddItem.Size = new Size(156, 27);
             btnAddItem.TabIndex = 14;
@@ -463,9 +472,9 @@ namespace MealCal
             // 
             // cmbCanteenItem
             // 
+            cmbCanteenItem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbCanteenItem.FormattingEnabled = true;
             cmbCanteenItem.Location = new Point(13, 63);
-            cmbCanteenItem.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             cmbCanteenItem.Name = "cmbCanteenItem";
             cmbCanteenItem.Size = new Size(341, 23);
             cmbCanteenItem.TabIndex = 11;
@@ -494,13 +503,13 @@ namespace MealCal
             // 
             // pnlWeeklySummary
             // 
+            pnlWeeklySummary.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlWeeklySummary.AutoScroll = true;
             pnlWeeklySummary.BackColor = Color.White;
             pnlWeeklySummary.BorderStyle = BorderStyle.FixedSingle;
             pnlWeeklySummary.Controls.Add(dgvWeeklySummary);
             pnlWeeklySummary.Controls.Add(label10);
             pnlWeeklySummary.Location = new Point(20, 470);
-            pnlWeeklySummary.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlWeeklySummary.Name = "pnlWeeklySummary";
             pnlWeeklySummary.Size = new Size(741, 200);
             pnlWeeklySummary.TabIndex = 10;
@@ -509,16 +518,20 @@ namespace MealCal
             // 
             dgvWeeklySummary.AllowUserToAddRows = false;
             dgvWeeklySummary.AllowUserToDeleteRows = false;
+            dgvWeeklySummary.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dgvWeeklySummary.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvWeeklySummary.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvWeeklySummary.BackgroundColor = Color.White;
             dgvWeeklySummary.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = SystemColors.Control;
+            dataGridViewCellStyle2.BackColor = Color.WhiteSmoke;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle2.ForeColor = Color.OrangeRed;
+            dataGridViewCellStyle2.ForeColor = Color.DarkSlateGray;
             dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
             dgvWeeklySummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            dgvWeeklySummary.ColumnHeadersHeight = 36;
             dgvWeeklySummary.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             dgvWeeklySummary.Columns.AddRange(new DataGridViewColumn[] { colDay, colCaloriesIntake, colGoal });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
@@ -533,12 +546,10 @@ namespace MealCal
             dgvWeeklySummary.GridColor = Color.Gainsboro;
             dgvWeeklySummary.Location = new Point(14, 36);
             dgvWeeklySummary.MultiSelect = false;
-            dgvWeeklySummary.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            dgvWeeklySummary.ColumnHeadersHeight = 36;
-            dgvWeeklySummary.RowTemplate.Height = 18;
             dgvWeeklySummary.Name = "dgvWeeklySummary";
             dgvWeeklySummary.ReadOnly = true;
             dgvWeeklySummary.RowHeadersVisible = false;
+            dgvWeeklySummary.RowTemplate.Height = 18;
             dgvWeeklySummary.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dgvWeeklySummary.Size = new Size(711, 151);
             dgvWeeklySummary.TabIndex = 10;
@@ -574,24 +585,82 @@ namespace MealCal
             // 
             // pnlNutritionTips
             // 
+            pnlNutritionTips.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pnlNutritionTips.AutoScroll = true;
             pnlNutritionTips.BackColor = Color.White;
             pnlNutritionTips.BorderStyle = BorderStyle.FixedSingle;
+            pnlNutritionTips.Controls.Add(label11);
+            pnlNutritionTips.Controls.Add(pictureBox3);
+            pnlNutritionTips.Controls.Add(pictureBox2);
+            pnlNutritionTips.Controls.Add(pictureBox1);
+            pnlNutritionTips.Controls.Add(label14);
             pnlNutritionTips.Controls.Add(label13);
             pnlNutritionTips.Controls.Add(label12);
-            pnlNutritionTips.Controls.Add(label11);
             pnlNutritionTips.Location = new Point(779, 470);
-            pnlNutritionTips.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pnlNutritionTips.Name = "pnlNutritionTips";
             pnlNutritionTips.Size = new Size(371, 200);
             pnlNutritionTips.TabIndex = 11;
             // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.BackColor = Color.LightGreen;
+            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label11.ForeColor = Color.DarkSlateGray;
+            label11.Location = new Point(71, 57);
+            label11.Name = "label11";
+            label11.Size = new Size(131, 17);
+            label11.TabIndex = 11;
+            label11.Text = "Eat a balanced meal";
+            // 
+            // pictureBox3
+            // 
+            pictureBox3.Image = (Image)resources.GetObject("pictureBox3.Image");
+            pictureBox3.Location = new Point(28, 138);
+            pictureBox3.Name = "pictureBox3";
+            pictureBox3.Size = new Size(37, 41);
+            pictureBox3.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox3.TabIndex = 18;
+            pictureBox3.TabStop = false;
+            // 
+            // pictureBox2
+            // 
+            pictureBox2.Image = (Image)resources.GetObject("pictureBox2.Image");
+            pictureBox2.Location = new Point(28, 91);
+            pictureBox2.Name = "pictureBox2";
+            pictureBox2.Size = new Size(37, 41);
+            pictureBox2.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox2.TabIndex = 17;
+            pictureBox2.TabStop = false;
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Image = (Image)resources.GetObject("pictureBox1.Image");
+            pictureBox1.Location = new Point(27, 45);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(37, 41);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
+            pictureBox1.TabIndex = 16;
+            pictureBox1.TabStop = false;
+            // 
+            // label14
+            // 
+            label14.AutoSize = true;
+            label14.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label14.ForeColor = Color.OrangeRed;
+            label14.Location = new Point(13, 12);
+            label14.Name = "label14";
+            label14.Size = new Size(160, 21);
+            label14.TabIndex = 14;
+            label14.Text = "QUICK HEALTH TIPS";
+            // 
             // label13
             // 
             label13.AutoSize = true;
+            label13.BackColor = Color.LightSalmon;
             label13.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label13.ForeColor = Color.DarkSlateGray;
-            label13.Location = new Point(43, 109);
+            label13.Location = new Point(71, 150);
             label13.Name = "label13";
             label13.Size = new Size(147, 17);
             label13.TabIndex = 13;
@@ -600,28 +669,17 @@ namespace MealCal
             // label12
             // 
             label12.AutoSize = true;
+            label12.BackColor = Color.LightBlue;
             label12.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label12.ForeColor = Color.DarkSlateGray;
-            label12.Location = new Point(43, 73);
+            label12.Location = new Point(71, 104);
             label12.Name = "label12";
             label12.Size = new Size(93, 17);
             label12.TabIndex = 12;
             label12.Text = "Stay hydrated";
             // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.ForeColor = Color.DarkSlateGray;
-            label11.Location = new Point(43, 36);
-            label11.Name = "label11";
-            label11.Size = new Size(131, 17);
-            label11.TabIndex = 11;
-            label11.Text = "Eat a balanced meal";
-            // 
             // CalorieTrackerControl
             // 
-            MinimumSize = new Size(1055, 690);
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoScroll = true;
@@ -635,6 +693,7 @@ namespace MealCal
             Controls.Add(pnlDailySummary);
             Controls.Add(lblCalorieTitle);
             Location = new Point(14, 15);
+            MinimumSize = new Size(1055, 690);
             Name = "CalorieTrackerControl";
             Size = new Size(1170, 690);
             pnlDailySummary.ResumeLayout(false);
@@ -652,6 +711,9 @@ namespace MealCal
             ((System.ComponentModel.ISupportInitialize)dgvWeeklySummary).EndInit();
             pnlNutritionTips.ResumeLayout(false);
             pnlNutritionTips.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -700,7 +762,11 @@ namespace MealCal
         private DataGridViewTextBoxColumn colGoal;
         private Panel pnlNutritionTips;
         private Label label12;
-        private Label label11;
         private Label label13;
+        private Label label14;
+        private PictureBox pictureBox1;
+        private Label label11;
+        private PictureBox pictureBox3;
+        private PictureBox pictureBox2;
     }
 }

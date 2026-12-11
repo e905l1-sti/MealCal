@@ -29,6 +29,7 @@ namespace MealCal
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             lblOrderTitle = new Label();
             btnActiveOrders = new Button();
             btnOrderHistory = new Button();
@@ -64,10 +65,10 @@ namespace MealCal
             pnlLine3 = new Panel();
             pnlLine2 = new Panel();
             historyGrid = new DataGridView();
-            historyGridColumnOrderId = new DataGridViewTextBoxColumn();
-            historyGridColumnDate = new DataGridViewTextBoxColumn();
-            historyGridColumnStatus = new DataGridViewTextBoxColumn();
-            historyGridColumnAmount = new DataGridViewTextBoxColumn();
+            colOrderID = new DataGridViewTextBoxColumn();
+            colDate = new DataGridViewTextBoxColumn();
+            colAmount = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
             pnlPickupReminder = new Panel();
             label12 = new Label();
             label11 = new Label();
@@ -139,6 +140,7 @@ namespace MealCal
             // 
             // pnlOrderProgress
             // 
+            pnlOrderProgress.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlOrderProgress.BackColor = Color.White;
             pnlOrderProgress.BorderStyle = BorderStyle.FixedSingle;
             pnlOrderProgress.Controls.Add(button1);
@@ -163,26 +165,25 @@ namespace MealCal
             pnlOrderProgress.Controls.Add(lblOrderID);
             pnlOrderProgress.Controls.Add(label1);
             pnlOrderProgress.Controls.Add(label60);
+            pnlOrderProgress.Controls.Add(historyGrid);
             pnlOrderProgress.Controls.Add(pnlLine1);
             pnlOrderProgress.Controls.Add(pnlLine3);
             pnlOrderProgress.Controls.Add(pnlLine2);
-            pnlOrderProgress.Controls.Add(historyGrid);
             pnlOrderProgress.Location = new Point(20, 143);
-            pnlOrderProgress.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlOrderProgress.Name = "pnlOrderProgress";
             pnlOrderProgress.Size = new Size(759, 447);
             pnlOrderProgress.TabIndex = 26;
             // 
             // button1
             // 
-            button1.BackColor = Color.White;
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.BackColor = Color.OrangeRed;
             button1.Cursor = Cursors.Hand;
             button1.FlatAppearance.BorderColor = Color.Silver;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.DarkSlateGray;
-            button1.Location = new Point(586, 352);
-            button1.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            button1.ForeColor = Color.White;
+            button1.Location = new Point(590, 404);
             button1.Name = "button1";
             button1.Size = new Size(151, 29);
             button1.TabIndex = 37;
@@ -191,14 +192,14 @@ namespace MealCal
             // 
             // btnCancelOrder
             // 
+            btnCancelOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             btnCancelOrder.BackColor = Color.White;
             btnCancelOrder.Cursor = Cursors.Hand;
             btnCancelOrder.FlatAppearance.BorderColor = Color.Silver;
             btnCancelOrder.FlatStyle = FlatStyle.Flat;
             btnCancelOrder.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnCancelOrder.ForeColor = Color.DarkSlateGray;
-            btnCancelOrder.Location = new Point(455, 352);
-            btnCancelOrder.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnCancelOrder.Location = new Point(459, 404);
             btnCancelOrder.Name = "btnCancelOrder";
             btnCancelOrder.Size = new Size(127, 29);
             btnCancelOrder.TabIndex = 36;
@@ -208,11 +209,11 @@ namespace MealCal
             // 
             // lblAmount
             // 
+            lblAmount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             lblAmount.AutoSize = true;
             lblAmount.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblAmount.ForeColor = Color.DarkSlateGray;
-            lblAmount.Location = new Point(629, 308);
-            lblAmount.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblAmount.Location = new Point(634, 373);
             lblAmount.Name = "lblAmount";
             lblAmount.Size = new Size(48, 17);
             lblAmount.TabIndex = 35;
@@ -220,11 +221,11 @@ namespace MealCal
             // 
             // label10
             // 
+            label10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             label10.AutoSize = true;
             label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label10.ForeColor = Color.DarkSlateGray;
-            label10.Location = new Point(562, 308);
-            label10.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            label10.Location = new Point(567, 373);
             label10.Name = "label10";
             label10.Size = new Size(62, 17);
             label10.TabIndex = 34;
@@ -235,7 +236,7 @@ namespace MealCal
             lblTotalItems.AutoSize = true;
             lblTotalItems.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalItems.ForeColor = Color.DarkSlateGray;
-            lblTotalItems.Location = new Point(386, 308);
+            lblTotalItems.Location = new Point(391, 373);
             lblTotalItems.Name = "lblTotalItems";
             lblTotalItems.Size = new Size(15, 17);
             lblTotalItems.TabIndex = 33;
@@ -246,7 +247,7 @@ namespace MealCal
             label9.AutoSize = true;
             label9.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label9.ForeColor = Color.DarkSlateGray;
-            label9.Location = new Point(300, 308);
+            label9.Location = new Point(305, 373);
             label9.Name = "label9";
             label9.Size = new Size(81, 17);
             label9.TabIndex = 32;
@@ -257,7 +258,7 @@ namespace MealCal
             lblTotalCalories.AutoSize = true;
             lblTotalCalories.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTotalCalories.ForeColor = Color.OrangeRed;
-            lblTotalCalories.Location = new Point(160, 308);
+            lblTotalCalories.Location = new Point(165, 373);
             lblTotalCalories.Name = "lblTotalCalories";
             lblTotalCalories.Size = new Size(43, 17);
             lblTotalCalories.TabIndex = 31;
@@ -268,7 +269,7 @@ namespace MealCal
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label8.ForeColor = Color.OrangeRed;
-            label8.Location = new Point(20, 308);
+            label8.Location = new Point(25, 373);
             label8.Name = "label8";
             label8.Size = new Size(135, 17);
             label8.TabIndex = 30;
@@ -279,7 +280,7 @@ namespace MealCal
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label7.ForeColor = Color.DimGray;
-            label7.Location = new Point(468, 133);
+            label7.Location = new Point(559, 152);
             label7.Name = "label7";
             label7.Size = new Size(58, 13);
             label7.TabIndex = 29;
@@ -290,7 +291,7 @@ namespace MealCal
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.DimGray;
-            label6.Location = new Point(319, 133);
+            label6.Location = new Point(391, 152);
             label6.Name = "label6";
             label6.Size = new Size(97, 13);
             label6.TabIndex = 28;
@@ -301,7 +302,7 @@ namespace MealCal
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.DimGray;
-            label5.Location = new Point(186, 133);
+            label5.Location = new Point(212, 152);
             label5.Name = "label5";
             label5.Size = new Size(57, 13);
             label5.TabIndex = 27;
@@ -312,7 +313,7 @@ namespace MealCal
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.DimGray;
-            label4.Location = new Point(44, 133);
+            label4.Location = new Point(44, 152);
             label4.Name = "label4";
             label4.Size = new Size(50, 13);
             label4.TabIndex = 26;
@@ -323,9 +324,9 @@ namespace MealCal
             lblStep4.BackColor = Color.OrangeRed;
             lblStep4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStep4.ForeColor = Color.White;
-            lblStep4.Location = new Point(468, 99);
+            lblStep4.Location = new Point(559, 99);
             lblStep4.Name = "lblStep4";
-            lblStep4.Size = new Size(25, 25);
+            lblStep4.Size = new Size(50, 47);
             lblStep4.TabIndex = 22;
             lblStep4.Text = "4";
             lblStep4.TextAlign = ContentAlignment.MiddleCenter;
@@ -335,9 +336,9 @@ namespace MealCal
             lblStep3.BackColor = Color.OrangeRed;
             lblStep3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStep3.ForeColor = Color.White;
-            lblStep3.Location = new Point(319, 99);
+            lblStep3.Location = new Point(391, 99);
             lblStep3.Name = "lblStep3";
-            lblStep3.Size = new Size(25, 25);
+            lblStep3.Size = new Size(50, 47);
             lblStep3.TabIndex = 21;
             lblStep3.Text = "3";
             lblStep3.TextAlign = ContentAlignment.MiddleCenter;
@@ -347,9 +348,9 @@ namespace MealCal
             lblStep2.BackColor = Color.OrangeRed;
             lblStep2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStep2.ForeColor = Color.White;
-            lblStep2.Location = new Point(186, 99);
+            lblStep2.Location = new Point(219, 99);
             lblStep2.Name = "lblStep2";
-            lblStep2.Size = new Size(25, 25);
+            lblStep2.Size = new Size(50, 47);
             lblStep2.TabIndex = 20;
             lblStep2.Text = "2";
             lblStep2.TextAlign = ContentAlignment.MiddleCenter;
@@ -361,17 +362,24 @@ namespace MealCal
             lblStep1.ForeColor = Color.White;
             lblStep1.Location = new Point(44, 99);
             lblStep1.Name = "lblStep1";
-            lblStep1.Size = new Size(25, 25);
+            lblStep1.Size = new Size(50, 47);
             lblStep1.TabIndex = 19;
             lblStep1.Text = "1";
             lblStep1.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // dgvOrderItems
             // 
+            dgvOrderItems.AllowUserToAddRows = false;
+            dgvOrderItems.AllowUserToDeleteRows = false;
+            dgvOrderItems.AllowUserToResizeColumns = false;
+            dgvOrderItems.AllowUserToResizeRows = false;
+            dgvOrderItems.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            dgvOrderItems.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvOrderItems.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvOrderItems.BackgroundColor = Color.White;
             dgvOrderItems.BorderStyle = BorderStyle.None;
             dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = SystemColors.Control;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
             dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle1.ForeColor = Color.DarkSlateGray;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
@@ -380,10 +388,10 @@ namespace MealCal
             dgvOrderItems.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvOrderItems.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrderItems.Columns.AddRange(new DataGridViewColumn[] { colItem, colQty, colPrice, colCalories, colTotal });
+            dgvOrderItems.EnableHeadersVisualStyles = false;
             dgvOrderItems.Location = new Point(18, 185);
-            dgvOrderItems.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             dgvOrderItems.Name = "dgvOrderItems";
-            dgvOrderItems.Size = new Size(723, 105);
+            dgvOrderItems.Size = new Size(723, 173);
             dgvOrderItems.TabIndex = 18;
             // 
             // colItem
@@ -474,7 +482,7 @@ namespace MealCal
             // pnlLine1
             // 
             pnlLine1.BackColor = Color.LightGray;
-            pnlLine1.Location = new Point(63, 109);
+            pnlLine1.Location = new Point(90, 122);
             pnlLine1.Name = "pnlLine1";
             pnlLine1.Size = new Size(90, 5);
             pnlLine1.TabIndex = 23;
@@ -482,7 +490,7 @@ namespace MealCal
             // pnlLine3
             // 
             pnlLine3.BackColor = Color.LightGray;
-            pnlLine3.Location = new Point(341, 109);
+            pnlLine3.Location = new Point(434, 122);
             pnlLine3.Name = "pnlLine3";
             pnlLine3.Size = new Size(90, 5);
             pnlLine3.TabIndex = 25;
@@ -490,7 +498,7 @@ namespace MealCal
             // pnlLine2
             // 
             pnlLine2.BackColor = Color.LightGray;
-            pnlLine2.Location = new Point(207, 109);
+            pnlLine2.Location = new Point(262, 120);
             pnlLine2.Name = "pnlLine2";
             pnlLine2.Size = new Size(90, 5);
             pnlLine2.TabIndex = 24;
@@ -499,52 +507,65 @@ namespace MealCal
             // 
             historyGrid.AllowUserToAddRows = false;
             historyGrid.AllowUserToDeleteRows = false;
-            historyGrid.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            historyGrid.AllowUserToResizeColumns = false;
+            historyGrid.AllowUserToResizeRows = false;
+            historyGrid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            historyGrid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             historyGrid.BackgroundColor = Color.White;
-            historyGrid.ColumnHeadersHeight = 36;
-            historyGrid.Columns.AddRange(new DataGridViewColumn[] { historyGridColumnOrderId, historyGridColumnDate, historyGridColumnStatus, historyGridColumnAmount });
+            historyGrid.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle2.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle2.ForeColor = Color.DarkSlateGray;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            historyGrid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            historyGrid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            historyGrid.Columns.AddRange(new DataGridViewColumn[] { colOrderID, colDate, colAmount, colStatus });
+            historyGrid.Dock = DockStyle.Fill;
             historyGrid.EnableHeadersVisualStyles = false;
-            historyGrid.Location = new Point(12, 48);
+            historyGrid.Location = new Point(0, 0);
             historyGrid.MultiSelect = false;
             historyGrid.Name = "historyGrid";
             historyGrid.ReadOnly = true;
             historyGrid.RowHeadersVisible = false;
             historyGrid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            historyGrid.Size = new Size(735, 387);
-            historyGrid.TabIndex = 38;
+            historyGrid.Size = new Size(757, 445);
+            historyGrid.TabIndex = 30;
             historyGrid.Visible = false;
             // 
-            // historyGridColumnOrderId
+            // colOrderID
             // 
-            historyGridColumnOrderId.HeaderText = "Order ID";
-            historyGridColumnOrderId.Name = "historyGridColumnOrderId";
-            historyGridColumnOrderId.ReadOnly = true;
+            colOrderID.HeaderText = "Order ID";
+            colOrderID.Name = "colOrderID";
+            colOrderID.ReadOnly = true;
             // 
-            // historyGridColumnDate
+            // colDate
             // 
-            historyGridColumnDate.HeaderText = "Date";
-            historyGridColumnDate.Name = "historyGridColumnDate";
-            historyGridColumnDate.ReadOnly = true;
+            colDate.HeaderText = "Date";
+            colDate.Name = "colDate";
+            colDate.ReadOnly = true;
             // 
-            // historyGridColumnStatus
+            // colAmount
             // 
-            historyGridColumnStatus.HeaderText = "Status";
-            historyGridColumnStatus.Name = "historyGridColumnStatus";
-            historyGridColumnStatus.ReadOnly = true;
+            colAmount.HeaderText = "Amount";
+            colAmount.Name = "colAmount";
+            colAmount.ReadOnly = true;
             // 
-            // historyGridColumnAmount
+            // colStatus
             // 
-            historyGridColumnAmount.HeaderText = "Amount";
-            historyGridColumnAmount.Name = "historyGridColumnAmount";
-            historyGridColumnAmount.ReadOnly = true;
+            colStatus.HeaderText = "Status";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
             // 
             // pnlPickupReminder
             // 
+            pnlPickupReminder.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlPickupReminder.BackColor = Color.PowderBlue;
             pnlPickupReminder.Controls.Add(label12);
             pnlPickupReminder.Controls.Add(label11);
             pnlPickupReminder.Location = new Point(20, 596);
-            pnlPickupReminder.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             pnlPickupReminder.Name = "pnlPickupReminder";
             pnlPickupReminder.Size = new Size(759, 75);
             pnlPickupReminder.TabIndex = 27;
@@ -575,6 +596,7 @@ namespace MealCal
             // 
             // pnlCalorieRewards
             // 
+            pnlCalorieRewards.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pnlCalorieRewards.BackColor = Color.White;
             pnlCalorieRewards.BorderStyle = BorderStyle.FixedSingle;
             pnlCalorieRewards.Controls.Add(panel1);
@@ -582,35 +604,33 @@ namespace MealCal
             pnlCalorieRewards.Controls.Add(panel2);
             pnlCalorieRewards.Controls.Add(panel3);
             pnlCalorieRewards.Location = new Point(799, 143);
-            pnlCalorieRewards.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
             pnlCalorieRewards.Name = "pnlCalorieRewards";
             pnlCalorieRewards.Size = new Size(351, 528);
             pnlCalorieRewards.TabIndex = 28;
             // 
             // panel1
             // 
+            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.PowderBlue;
             panel1.Controls.Add(label19);
             panel1.Location = new Point(20, 275);
-            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.Name = "panel1";
             panel1.Size = new Size(309, 50);
             panel1.TabIndex = 42;
             // 
             // label19
             // 
-            label19.AutoSize = false;
+            label19.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            label19.AutoEllipsis = true;
             label19.BackColor = Color.Transparent;
             label19.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             label19.ForeColor = Color.DarkSlateGray;
             label19.Location = new Point(10, 16);
-            label19.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            label19.TextAlign = ContentAlignment.MiddleCenter;
-            label19.AutoEllipsis = true;
             label19.Name = "label19";
             label19.Size = new Size(287, 17);
             label19.TabIndex = 33;
             label19.Text = "Today's order calories update after pick-up.";
+            label19.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // label13
             // 
@@ -625,6 +645,7 @@ namespace MealCal
             // 
             // panel2
             // 
+            panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = Color.WhiteSmoke;
             panel2.Controls.Add(label14);
             panel2.Controls.Add(label15);
@@ -632,7 +653,6 @@ namespace MealCal
             panel2.Controls.Add(lblTodaysCalories);
             panel2.Controls.Add(prgDailyCalories);
             panel2.Location = new Point(20, 48);
-            panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.Name = "panel2";
             panel2.Size = new Size(309, 98);
             panel2.TabIndex = 43;
@@ -672,36 +692,35 @@ namespace MealCal
             // 
             // lblTodaysCalories
             // 
-            lblTodaysCalories.AutoSize = false;
+            lblTodaysCalories.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblTodaysCalories.AutoEllipsis = true;
             lblTodaysCalories.BackColor = Color.Transparent;
             lblTodaysCalories.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblTodaysCalories.ForeColor = Color.OrangeRed;
             lblTodaysCalories.Location = new Point(145, 8);
-            lblTodaysCalories.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblTodaysCalories.TextAlign = ContentAlignment.MiddleRight;
-            lblTodaysCalories.AutoEllipsis = true;
             lblTodaysCalories.Name = "lblTodaysCalories";
             lblTodaysCalories.Size = new Size(151, 25);
             lblTodaysCalories.TabIndex = 37;
             lblTodaysCalories.Text = "000 kcal";
+            lblTodaysCalories.TextAlign = ContentAlignment.MiddleRight;
             // 
             // prgDailyCalories
             // 
-            prgDailyCalories.Location = new Point(17, 61);
             prgDailyCalories.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            prgDailyCalories.Location = new Point(17, 61);
             prgDailyCalories.Name = "prgDailyCalories";
             prgDailyCalories.Size = new Size(273, 18);
             prgDailyCalories.TabIndex = 36;
             // 
             // panel3
             // 
+            panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel3.BackColor = Color.LemonChiffon;
             panel3.Controls.Add(label16);
             panel3.Controls.Add(lblPointsFromOrder);
             panel3.Controls.Add(label17);
             panel3.Controls.Add(label18);
             panel3.Location = new Point(20, 152);
-            panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel3.Name = "panel3";
             panel3.Size = new Size(309, 98);
             panel3.TabIndex = 44;
@@ -719,18 +738,17 @@ namespace MealCal
             // 
             // lblPointsFromOrder
             // 
-            lblPointsFromOrder.AutoSize = false;
+            lblPointsFromOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            lblPointsFromOrder.AutoEllipsis = true;
             lblPointsFromOrder.BackColor = Color.Transparent;
             lblPointsFromOrder.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPointsFromOrder.ForeColor = Color.OrangeRed;
             lblPointsFromOrder.Location = new Point(150, 12);
-            lblPointsFromOrder.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            lblPointsFromOrder.TextAlign = ContentAlignment.MiddleRight;
-            lblPointsFromOrder.AutoEllipsis = true;
             lblPointsFromOrder.Name = "lblPointsFromOrder";
             lblPointsFromOrder.Size = new Size(146, 20);
             lblPointsFromOrder.TabIndex = 41;
             lblPointsFromOrder.Text = "+0 pts";
+            lblPointsFromOrder.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label17
             // 
@@ -756,11 +774,8 @@ namespace MealCal
             // 
             // MyOrdersControl
             // 
-            AutoSize = false;
-            MinimumSize = new Size(1070, 690);
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            AutoScroll = false;
             BackColor = Color.WhiteSmoke;
             Controls.Add(pnlCalorieRewards);
             Controls.Add(pnlPickupReminder);
@@ -768,6 +783,7 @@ namespace MealCal
             Controls.Add(btnActiveOrders);
             Controls.Add(lblOrderTitle);
             Controls.Add(pnlOrderProgress);
+            MinimumSize = new Size(1070, 690);
             Name = "MyOrdersControl";
             Size = new Size(1170, 690);
             pnlOrderProgress.ResumeLayout(false);
@@ -779,7 +795,6 @@ namespace MealCal
             pnlCalorieRewards.ResumeLayout(false);
             pnlCalorieRewards.PerformLayout();
             panel1.ResumeLayout(false);
-            panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             panel3.ResumeLayout(false);
@@ -793,11 +808,6 @@ namespace MealCal
         private Button btnActiveOrders;
         private Button btnOrderHistory;
         private Panel pnlOrderProgress;
-        private DataGridView historyGrid;
-        private DataGridViewTextBoxColumn historyGridColumnOrderId;
-        private DataGridViewTextBoxColumn historyGridColumnDate;
-        private DataGridViewTextBoxColumn historyGridColumnStatus;
-        private DataGridViewTextBoxColumn historyGridColumnAmount;
         private Label label60;
         private Label label1;
         private DataGridView dgvOrderItems;
@@ -846,5 +856,10 @@ namespace MealCal
         private Label lblPointsFromOrder;
         private Label label18;
         private Panel panel2;
+        private DataGridView historyGrid;
+        private DataGridViewTextBoxColumn colOrderID;
+        private DataGridViewTextBoxColumn colDate;
+        private DataGridViewTextBoxColumn colAmount;
+        private DataGridViewTextBoxColumn colStatus;
     }
 }

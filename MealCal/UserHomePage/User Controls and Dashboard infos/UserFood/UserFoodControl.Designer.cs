@@ -28,6 +28,7 @@ namespace MealCal
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(UserFoodControl));
             lblOrderTitle = new Label();
             pnlMenuFilters = new Panel();
@@ -833,8 +834,18 @@ namespace MealCal
             // 
             dgvOrderSummary.AllowUserToAddRows = false;
             dgvOrderSummary.AllowUserToDeleteRows = false;
+            dgvOrderSummary.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvOrderSummary.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
             dgvOrderSummary.BackgroundColor = Color.White;
             dgvOrderSummary.BorderStyle = BorderStyle.None;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle1.ForeColor = Color.DarkSlateGray;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dgvOrderSummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dgvOrderSummary.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvOrderSummary.Columns.AddRange(new DataGridViewColumn[] { colItem, colQty, colPrice, colCalories, colRemove });
             dgvOrderSummary.Location = new Point(20, 58);
@@ -852,7 +863,6 @@ namespace MealCal
             colItem.HeaderText = "Item";
             colItem.Name = "colItem";
             colItem.ReadOnly = true;
-            colItem.Width = 130;
             // 
             // colQty
             // 
@@ -860,7 +870,6 @@ namespace MealCal
             colQty.HeaderText = "Qty";
             colQty.Name = "colQty";
             colQty.ReadOnly = true;
-            colQty.Width = 42;
             // 
             // colPrice
             // 
@@ -868,7 +877,6 @@ namespace MealCal
             colPrice.HeaderText = "Price";
             colPrice.Name = "colPrice";
             colPrice.ReadOnly = true;
-            colPrice.Width = 65;
             // 
             // colCalories
             // 
@@ -876,7 +884,6 @@ namespace MealCal
             colCalories.HeaderText = "Calories";
             colCalories.Name = "colCalories";
             colCalories.ReadOnly = true;
-            colCalories.Width = 68;
             // 
             // colRemove
             // 
@@ -887,7 +894,6 @@ namespace MealCal
             colRemove.ReadOnly = true;
             colRemove.Text = "Remove";
             colRemove.UseColumnTextForButtonValue = true;
-            colRemove.Width = 78;
             // 
             // label60
             // 

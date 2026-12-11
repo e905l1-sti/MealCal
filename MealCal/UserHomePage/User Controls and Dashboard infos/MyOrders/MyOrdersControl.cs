@@ -158,7 +158,12 @@ namespace MealCal
                 historyGrid.Rows.Clear();
                 while (reader.Read())
                 {
-                    int row = historyGrid.Rows.Add("#" + reader.GetInt32(0), reader.GetDateTime(1).ToString("MMM d, yyyy h:mm tt"), reader.GetString(2), reader.GetDecimal(3).ToString("₱#,##0.00"));
+                    int row = historyGrid.Rows.Add(
+                        "#" + reader.GetInt32(0),
+                        reader.GetDateTime(1).ToString("MMM d, yyyy h:mm tt"),
+                        reader.GetDecimal(3).ToString("₱#,##0.00"),
+                        reader.GetString(2)
+                        );
                     historyGrid.Rows[row].Tag = reader.GetInt32(0);
                 }
 
@@ -172,9 +177,9 @@ namespace MealCal
                     if (control != historyGrid) control.Visible = false;
                 historyGrid.Visible = true;
                 historyGrid.BringToFront();
-                label60.Visible = true;
-                label60.Text = "Order History — select an order to view details";
-                label60.BringToFront();
+                label60.Visible = false;
+                historyGrid.Visible = true;
+                historyGrid.BringToFront();
             }
             catch (Exception ex)
             {

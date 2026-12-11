@@ -204,12 +204,12 @@ namespace MealCal
                 if (i < rating)
                 {
                     stars[i].Text = "★";
-                    stars[i].ForeColor = Color.Goldenrod;
+                    stars[i].ForeColor = Color.Gold;
                 }
                 else
                 {
                     stars[i].Text = "☆";
-                    stars[i].ForeColor = Color.DarkGray;
+                    stars[i].ForeColor = Color.Gold;
                 }
             }
         }

@@ -7,10 +7,10 @@ public sealed partial class StaffFeedback
 {
     private void InitializeComponent()
     {
-        DataGridViewCellStyle gridRowStyle = new DataGridViewCellStyle();
-        DataGridViewCellStyle gridDefaultStyle = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
         DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+        DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
         designFeedbackMetric0Card = new Panel();
         designFeedbackMetric0Caption = new Label();
         averageValue = new Label();
@@ -28,17 +28,6 @@ public sealed partial class StaffFeedback
         designFeedbackRecords = new Panel();
         designFeedbackListTitle = new Label();
         grid = new DataGridView();
-        designFeedbackDetail = new Panel();
-        designFeedbackDetailTitle = new Label();
-        student = new Label();
-        designCommentCaption = new Label();
-        comment = new TextBox();
-        designResponseCaption = new Label();
-        response = new TextBox();
-        acknowledgeButton = new Button();
-        replyButton = new Button();
-        flagButton = new Button();
-        designPageTitle = new Label();
         colFeedbackID = new DataGridViewTextBoxColumn();
         colOrderID = new DataGridViewTextBoxColumn();
         colUserID = new DataGridViewTextBoxColumn();
@@ -53,6 +42,17 @@ public sealed partial class StaffFeedback
         colSubmitted = new DataGridViewTextBoxColumn();
         colStatus = new DataGridViewTextBoxColumn();
         colResponse = new DataGridViewTextBoxColumn();
+        designFeedbackDetail = new Panel();
+        designFeedbackDetailTitle = new Label();
+        student = new Label();
+        designCommentCaption = new Label();
+        comment = new TextBox();
+        designResponseCaption = new Label();
+        response = new TextBox();
+        acknowledgeButton = new Button();
+        replyButton = new Button();
+        flagButton = new Button();
+        designPageTitle = new Label();
         designFeedbackMetric0Card.SuspendLayout();
         designFeedbackMetric1Card.SuspendLayout();
         designFeedbackMetric2Card.SuspendLayout();
@@ -199,11 +199,12 @@ public sealed partial class StaffFeedback
         // search
         // 
         search.BackColor = Color.White;
+        search.BorderStyle = BorderStyle.FixedSingle;
         search.Font = new Font("Segoe UI", 9F);
         search.ForeColor = Color.FromArgb(48, 53, 60);
         search.Location = new Point(332, 12);
         search.Name = "search";
-        search.PlaceholderText = "Search student, meal, or comment";
+        search.PlaceholderText = "Search student, meal, or comment...";
         search.Size = new Size(320, 23);
         search.TabIndex = 2;
         // 
@@ -244,15 +245,15 @@ public sealed partial class StaffFeedback
         // grid
         // 
         grid.AllowUserToAddRows = false;
-        grid.ColumnHeadersVisible = true;
-        grid.AllowUserToResizeColumns = true;
         grid.AllowUserToDeleteRows = false;
+        grid.AllowUserToResizeRows = false;
         dataGridViewCellStyle1.BackColor = Color.FromArgb(247, 248, 249);
         grid.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
+        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+        grid.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
         grid.BackgroundColor = Color.White;
         grid.BorderStyle = BorderStyle.None;
-        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
         dataGridViewCellStyle2.BackColor = Color.FromArgb(18, 63, 38);
         dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
         dataGridViewCellStyle2.ForeColor = Color.White;
@@ -262,27 +263,153 @@ public sealed partial class StaffFeedback
         grid.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         grid.ColumnHeadersHeight = 38;
         grid.Columns.AddRange(new DataGridViewColumn[] { colFeedbackID, colOrderID, colUserID, colStudent, colEmail, colMeal, colRating, colFood, colPortion, colPickUp, colComment, colSubmitted, colStatus, colResponse });
+        dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+        dataGridViewCellStyle3.BackColor = Color.White;
+        dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+        dataGridViewCellStyle3.ForeColor = Color.FromArgb(48, 53, 60);
+        dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(0, 120, 215);
+        dataGridViewCellStyle3.SelectionForeColor = Color.White;
+        dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+        grid.DefaultCellStyle = dataGridViewCellStyle3;
         grid.EnableHeadersVisualStyles = false;
         grid.Font = new Font("Segoe UI", 9F);
         grid.Location = new Point(12, 40);
         grid.MultiSelect = false;
-        grid.AllowUserToResizeRows = false;
-        gridDefaultStyle.BackColor = Color.White;
-        gridDefaultStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        gridDefaultStyle.SelectionBackColor = Color.FromArgb(0, 120, 215);
-        gridDefaultStyle.SelectionForeColor = Color.White;
-        grid.DefaultCellStyle = gridDefaultStyle;
-        gridRowStyle.BackColor = Color.White;
-        gridRowStyle.ForeColor = Color.FromArgb(48, 53, 60);
-        grid.RowsDefaultCellStyle = gridRowStyle;
         grid.Name = "grid";
-        grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.None;
-        grid.AutoGenerateColumns = false;
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
+        dataGridViewCellStyle4.BackColor = Color.White;
+        dataGridViewCellStyle4.ForeColor = Color.FromArgb(48, 53, 60);
+        grid.RowsDefaultCellStyle = dataGridViewCellStyle4;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         grid.Size = new Size(708, 396);
         grid.TabIndex = 1;
+        // 
+        // colFeedbackID
+        // 
+        colFeedbackID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colFeedbackID.HeaderText = "Feedback #";
+        colFeedbackID.Name = "colFeedbackID";
+        colFeedbackID.ReadOnly = true;
+        colFeedbackID.Resizable = DataGridViewTriState.True;
+        colFeedbackID.Width = 85;
+        // 
+        // colOrderID
+        // 
+        colOrderID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colOrderID.HeaderText = "Order #";
+        colOrderID.Name = "colOrderID";
+        colOrderID.ReadOnly = true;
+        colOrderID.Resizable = DataGridViewTriState.True;
+        colOrderID.Width = 75;
+        // 
+        // colUserID
+        // 
+        colUserID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colUserID.HeaderText = "User #";
+        colUserID.Name = "colUserID";
+        colUserID.ReadOnly = true;
+        colUserID.Resizable = DataGridViewTriState.True;
+        colUserID.Width = 70;
+        // 
+        // colStudent
+        // 
+        colStudent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStudent.HeaderText = "Student";
+        colStudent.Name = "colStudent";
+        colStudent.ReadOnly = true;
+        colStudent.Resizable = DataGridViewTriState.True;
+        colStudent.Width = 135;
+        // 
+        // colEmail
+        // 
+        colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colEmail.HeaderText = "Email";
+        colEmail.Name = "colEmail";
+        colEmail.ReadOnly = true;
+        colEmail.Resizable = DataGridViewTriState.True;
+        colEmail.Width = 160;
+        // 
+        // colMeal
+        // 
+        colMeal.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colMeal.HeaderText = "Meal";
+        colMeal.Name = "colMeal";
+        colMeal.ReadOnly = true;
+        colMeal.Resizable = DataGridViewTriState.True;
+        colMeal.Width = 120;
+        // 
+        // colRating
+        // 
+        colRating.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colRating.HeaderText = "Rating";
+        colRating.Name = "colRating";
+        colRating.ReadOnly = true;
+        colRating.Resizable = DataGridViewTriState.True;
+        colRating.Width = 70;
+        // 
+        // colFood
+        // 
+        colFood.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colFood.HeaderText = "Food";
+        colFood.Name = "colFood";
+        colFood.ReadOnly = true;
+        colFood.Resizable = DataGridViewTriState.True;
+        colFood.Width = 65;
+        // 
+        // colPortion
+        // 
+        colPortion.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colPortion.HeaderText = "Portion";
+        colPortion.Name = "colPortion";
+        colPortion.ReadOnly = true;
+        colPortion.Resizable = DataGridViewTriState.True;
+        colPortion.Width = 75;
+        // 
+        // colPickUp
+        // 
+        colPickUp.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colPickUp.HeaderText = "Pick-Up";
+        colPickUp.Name = "colPickUp";
+        colPickUp.ReadOnly = true;
+        colPickUp.Resizable = DataGridViewTriState.True;
+        colPickUp.Width = 75;
+        // 
+        // colComment
+        // 
+        colComment.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colComment.HeaderText = "Comment";
+        colComment.Name = "colComment";
+        colComment.ReadOnly = true;
+        colComment.Resizable = DataGridViewTriState.True;
+        colComment.Width = 180;
+        // 
+        // colSubmitted
+        // 
+        colSubmitted.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colSubmitted.HeaderText = "Submitted";
+        colSubmitted.Name = "colSubmitted";
+        colSubmitted.ReadOnly = true;
+        colSubmitted.Resizable = DataGridViewTriState.True;
+        colSubmitted.Width = 130;
+        // 
+        // colStatus
+        // 
+        colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colStatus.HeaderText = "Status";
+        colStatus.Name = "colStatus";
+        colStatus.ReadOnly = true;
+        colStatus.Resizable = DataGridViewTriState.True;
+        colStatus.Width = 90;
+        // 
+        // colResponse
+        // 
+        colResponse.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
+        colResponse.HeaderText = "Response";
+        colResponse.Name = "colResponse";
+        colResponse.ReadOnly = true;
+        colResponse.Resizable = DataGridViewTriState.True;
+        colResponse.Width = 180;
         // 
         // designFeedbackDetail
         // 
@@ -364,6 +491,7 @@ public sealed partial class StaffFeedback
         // response
         // 
         response.BackColor = Color.White;
+        response.BorderStyle = BorderStyle.FixedSingle;
         response.Font = new Font("Segoe UI", 9F);
         response.ForeColor = Color.FromArgb(48, 53, 60);
         response.Location = new Point(16, 272);
@@ -422,118 +550,6 @@ public sealed partial class StaffFeedback
         designPageTitle.TabIndex = 6;
         designPageTitle.Text = "Feedback Management";
         designPageTitle.TextAlign = ContentAlignment.MiddleLeft;
-        // 
-        // colFeedbackID
-        // 
-        colFeedbackID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colFeedbackID.HeaderText = "Feedback #";
-        colFeedbackID.Name = "colFeedbackID";
-        colFeedbackID.Resizable = DataGridViewTriState.True;
-        colFeedbackID.Width = 85;
-        // 
-        // colOrderID
-        // 
-        colOrderID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colOrderID.HeaderText = "Order #";
-        colOrderID.Name = "colOrderID";
-        colOrderID.Resizable = DataGridViewTriState.True;
-        colOrderID.Width = 75;
-        // 
-        // colUserID
-        // 
-        colUserID.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colUserID.HeaderText = "User #";
-        colUserID.Name = "colUserID";
-        colUserID.Resizable = DataGridViewTriState.True;
-        colUserID.Width = 70;
-        // 
-        // colStudent
-        // 
-        colStudent.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStudent.HeaderText = "Student";
-        colStudent.Name = "colStudent";
-        colStudent.Resizable = DataGridViewTriState.True;
-        colStudent.Width = 135;
-        // 
-        // colEmail
-        // 
-        colEmail.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colEmail.HeaderText = "Email";
-        colEmail.Name = "colEmail";
-        colEmail.Resizable = DataGridViewTriState.True;
-        colEmail.Width = 160;
-        // 
-        // colMeal
-        // 
-        colMeal.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colMeal.HeaderText = "Meal";
-        colMeal.Name = "colMeal";
-        colMeal.Resizable = DataGridViewTriState.True;
-        colMeal.Width = 120;
-        // 
-        // colRating
-        // 
-        colRating.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colRating.HeaderText = "Rating";
-        colRating.Name = "colRating";
-        colRating.Resizable = DataGridViewTriState.True;
-        colRating.Width = 70;
-        // 
-        // colFood
-        // 
-        colFood.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colFood.HeaderText = "Food";
-        colFood.Name = "colFood";
-        colFood.Resizable = DataGridViewTriState.True;
-        colFood.Width = 65;
-        // 
-        // colPortion
-        // 
-        colPortion.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colPortion.HeaderText = "Portion";
-        colPortion.Name = "colPortion";
-        colPortion.Resizable = DataGridViewTriState.True;
-        colPortion.Width = 75;
-        // 
-        // colPickUp
-        // 
-        colPickUp.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colPickUp.HeaderText = "Pick-Up";
-        colPickUp.Name = "colPickUp";
-        colPickUp.Resizable = DataGridViewTriState.True;
-        colPickUp.Width = 75;
-        // 
-        // colComment
-        // 
-        colComment.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colComment.HeaderText = "Comment";
-        colComment.Name = "colComment";
-        colComment.Resizable = DataGridViewTriState.True;
-        colComment.Width = 180;
-        // 
-        // colSubmitted
-        // 
-        colSubmitted.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colSubmitted.HeaderText = "Submitted";
-        colSubmitted.Name = "colSubmitted";
-        colSubmitted.Resizable = DataGridViewTriState.True;
-        colSubmitted.Width = 130;
-        // 
-        // colStatus
-        // 
-        colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colStatus.HeaderText = "Status";
-        colStatus.Name = "colStatus";
-        colStatus.Resizable = DataGridViewTriState.True;
-        colStatus.Width = 90;
-        // 
-        // colResponse
-        // 
-        colResponse.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-        colResponse.HeaderText = "Response";
-        colResponse.Name = "colResponse";
-        colResponse.Resizable = DataGridViewTriState.True;
-        colResponse.Width = 180;
         // 
         // StaffFeedback
         // 

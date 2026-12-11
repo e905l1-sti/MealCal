@@ -116,7 +116,7 @@
             btnAdminSettings.ForeColor = Color.DarkSlateGray;
             btnAdminSettings.Image = (Image)resources.GetObject("btnAdminSettings.Image");
             btnAdminSettings.ImageAlign = ContentAlignment.MiddleLeft;
-            btnAdminSettings.Location = new Point(3, 365);
+            btnAdminSettings.Location = new Point(2, 357);
             btnAdminSettings.Name = "btnAdminSettings";
             btnAdminSettings.Padding = new Padding(10, 0, 0, 0);
             btnAdminSettings.Size = new Size(192, 42);
@@ -168,7 +168,7 @@
             btnAdminFeedback.ForeColor = Color.DarkSlateGray;
             btnAdminFeedback.Image = (Image)resources.GetObject("btnAdminFeedback.Image");
             btnAdminFeedback.ImageAlign = ContentAlignment.MiddleLeft;
-            btnAdminFeedback.Location = new Point(3, 317);
+            btnAdminFeedback.Location = new Point(3, 309);
             btnAdminFeedback.Name = "btnAdminFeedback";
             btnAdminFeedback.Padding = new Padding(10, 0, 0, 0);
             btnAdminFeedback.Size = new Size(192, 42);
@@ -253,7 +253,6 @@
             // 
             // pnlSidebar
             // 
-            pnlSidebar.AutoScroll = false;
             pnlSidebar.BackColor = Color.FromArgb(250, 250, 252);
             pnlSidebar.BorderStyle = BorderStyle.FixedSingle;
             pnlSidebar.Controls.Add(btnCalorieTracker);
@@ -282,20 +281,18 @@
             btnCalorieTracker.ForeColor = Color.DarkSlateGray;
             btnCalorieTracker.Image = (Image)resources.GetObject("btnCalorieTracker.Image");
             btnCalorieTracker.ImageAlign = ContentAlignment.MiddleLeft;
-            btnCalorieTracker.Location = new Point(3, 269);
+            btnCalorieTracker.Location = new Point(3, 261);
             btnCalorieTracker.Name = "btnCalorieTracker";
             btnCalorieTracker.Padding = new Padding(10, 0, 0, 0);
             btnCalorieTracker.Size = new Size(192, 42);
             btnCalorieTracker.TabIndex = 4;
-            btnCalorieTracker.Text = "Users/Accounts";
+            btnCalorieTracker.Text = "  Users/Accounts";
             btnCalorieTracker.TextAlign = ContentAlignment.MiddleLeft;
             btnCalorieTracker.TextImageRelation = TextImageRelation.ImageBeforeText;
             btnCalorieTracker.UseVisualStyleBackColor = true;
             // 
             // AdminHomePage
             // 
-            WindowState = FormWindowState.Maximized;
-            StartPosition = FormStartPosition.CenterScreen;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1084, 749);
@@ -303,7 +300,9 @@
             Controls.Add(pnlSidebar);
             Controls.Add(pnlFoodContent);
             Name = "AdminHomePage";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "AdminHomePage";
+            WindowState = FormWindowState.Maximized;
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             pnlProfile.ResumeLayout(false);
             pnlProfile.PerformLayout();
