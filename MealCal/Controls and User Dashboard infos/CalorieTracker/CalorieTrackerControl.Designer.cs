@@ -73,10 +73,6 @@
             colCaloriesIntake = new DataGridViewTextBoxColumn();
             colGoal = new DataGridViewTextBoxColumn();
             label10 = new Label();
-            pnlNutritionTips = new Panel();
-            label13 = new Label();
-            label12 = new Label();
-            label11 = new Label();
             pnlDailySummary.SuspendLayout();
             pnlNutritionHighlights.SuspendLayout();
             pnlMealBreakdown.SuspendLayout();
@@ -85,7 +81,6 @@
             ((System.ComponentModel.ISupportInitialize)numServingQuantity).BeginInit();
             pnlWeeklySummary.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvWeeklySummary).BeginInit();
-            pnlNutritionTips.SuspendLayout();
             SuspendLayout();
             // 
             // lblCalorieDescription
@@ -424,7 +419,7 @@
             pnlAddCalorieIntake.ForeColor = Color.White;
             pnlAddCalorieIntake.Location = new Point(718, 238);
             pnlAddCalorieIntake.Name = "pnlAddCalorieIntake";
-            pnlAddCalorieIntake.Size = new Size(322, 275);
+            pnlAddCalorieIntake.Size = new Size(322, 548);
             pnlAddCalorieIntake.TabIndex = 9;
             // 
             // btnAddItem
@@ -572,52 +567,6 @@
             label10.TabIndex = 9;
             label10.Text = "Weekly Calorie Trend";
             // 
-            // pnlNutritionTips
-            // 
-            pnlNutritionTips.AutoScroll = true;
-            pnlNutritionTips.BackColor = Color.White;
-            pnlNutritionTips.BorderStyle = BorderStyle.FixedSingle;
-            pnlNutritionTips.Controls.Add(label13);
-            pnlNutritionTips.Controls.Add(label12);
-            pnlNutritionTips.Controls.Add(label11);
-            pnlNutritionTips.Location = new Point(718, 529);
-            pnlNutritionTips.Name = "pnlNutritionTips";
-            pnlNutritionTips.Size = new Size(322, 257);
-            pnlNutritionTips.TabIndex = 11;
-            // 
-            // label13
-            // 
-            label13.AutoSize = true;
-            label13.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label13.ForeColor = Color.DarkSlateGray;
-            label13.Location = new Point(43, 109);
-            label13.Name = "label13";
-            label13.Size = new Size(147, 17);
-            label13.TabIndex = 13;
-            label13.Text = "Choose healthy snacks";
-            // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label12.ForeColor = Color.DarkSlateGray;
-            label12.Location = new Point(43, 73);
-            label12.Name = "label12";
-            label12.Size = new Size(93, 17);
-            label12.TabIndex = 12;
-            label12.Text = "Stay hydrated";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label11.ForeColor = Color.DarkSlateGray;
-            label11.Location = new Point(43, 36);
-            label11.Name = "label11";
-            label11.Size = new Size(131, 17);
-            label11.TabIndex = 11;
-            label11.Text = "Eat a balanced meal";
-            // 
             // CalorieTrackerControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -625,7 +574,6 @@
             AutoScroll = true;
             BackColor = Color.WhiteSmoke;
             BorderStyle = BorderStyle.FixedSingle;
-            Controls.Add(pnlNutritionTips);
             Controls.Add(pnlWeeklySummary);
             Controls.Add(pnlAddCalorieIntake);
             Controls.Add(pnlMealBreakdown);
@@ -649,8 +597,6 @@
             pnlWeeklySummary.ResumeLayout(false);
             pnlWeeklySummary.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvWeeklySummary).EndInit();
-            pnlNutritionTips.ResumeLayout(false);
-            pnlNutritionTips.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -699,9 +645,5 @@
         private DataGridViewTextBoxColumn colDay;
         private DataGridViewTextBoxColumn colCaloriesIntake;
         private DataGridViewTextBoxColumn colGoal;
-        private Panel pnlNutritionTips;
-        private Label label12;
-        private Label label11;
-        private Label label13;
     }
 }

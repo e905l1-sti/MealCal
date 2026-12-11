@@ -226,8 +226,7 @@ namespace MealCal
             pnlWeeklySummary.Location = new Point(margin, 529);
             pnlWeeklySummary.Size = new Size(leftWidth, Math.Max(257, height - 549));
             dgvWeeklySummary.Width = leftWidth - 30;
-            pnlNutritionTips.Location = new Point(rightX, 529);
-            pnlNutritionTips.Size = new Size(rightWidth, Math.Max(257, height - 549));
+     
         }
     }
 }

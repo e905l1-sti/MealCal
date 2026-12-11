@@ -12,24 +12,28 @@ namespace MealCal.Forms.StaffHomePage
             InitializeComponent();
 
             Text = "StaffHomePage";
-            menuStripOrder.Visible = false;
-            pnlSidebar.Width = 275;
+            pnlSidebar.Width = 200;
+            pnlSidebar.Height = 741;
             pnlSidebar.BackColor = Color.FromArgb(250, 250, 252);
             pictureBox3.Location = new Point(18, 18);
-            pictureBox3.Size = new Size(239, 132);
+            pictureBox3.Size = new Size(164, 110);
             lblAccount.Visible = false;
             foreach (Control control in pnlSidebar.Controls)
             {
                 if (control is Button button)
                 {
-                    button.Left = 16;
-                    button.Width = 243;
+                    button.Left = 10;
+                    button.Width = 180;
                     button.Anchor = button == btnLogout ? AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Bottom : AnchorStyles.Left | AnchorStyles.Right | AnchorStyles.Top;
                 }
             }
+            btnLogout.Size = new Size(156, 35);
+            btnLogout.Location = new Point(24, 637);
+            btnLogout.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             btnLogout.FlatStyle = FlatStyle.Flat;
-            btnLogout.FlatAppearance.BorderColor = Color.LightCoral;
-            btnLogout.ForeColor = Color.Firebrick;
+            btnLogout.FlatAppearance.BorderSize = 1;
+            btnLogout.FlatAppearance.BorderColor = Color.Gainsboro;
+            btnLogout.ForeColor = Color.DarkSlateGray;
             var staffSection = new Label { Text = "CANTEEN STAFF", Location = new Point(30, 169), Size = new Size(215, 22), Font = new Font("Segoe UI", 8.5F, FontStyle.Bold), ForeColor = Color.Gray };
             pnlSidebar.Controls.Add(staffSection);
 
@@ -67,17 +71,36 @@ namespace MealCal.Forms.StaffHomePage
 
         private void StyleNavigation(Button activeButton)
         {
-            Button[] navigation = { btnMyOrders, btnCalorieTracker, btnFeedback, btnSettings };
+            Button[] navigation =
+                {
+                btnMyOrders,
+                btnCalorieTracker,
+                btnFeedback,
+                btnSettings
+            };
+
             foreach (Button button in navigation)
             {
                 button.UseVisualStyleBackColor = false;
                 button.FlatStyle = FlatStyle.Flat;
                 button.FlatAppearance.BorderSize = 0;
-                button.FlatAppearance.MouseOverBackColor = Color.FromArgb(242, 244, 247);
-                button.FlatAppearance.MouseDownBackColor = Color.FromArgb(235, 238, 243);
-                button.BackColor = button == activeButton ? Color.FromArgb(255, 239, 232) : pnlSidebar.BackColor;
-                button.ForeColor = button == activeButton ? Color.OrangeRed : Color.DarkSlateGray;
-                button.Font = new System.Drawing.Font("Segoe UI", 9.5F, button == activeButton ? FontStyle.Bold : FontStyle.Regular);
+
+                button.BackColor = button == activeButton
+                    ? Color.OrangeRed
+                    : Color.White;
+
+                button.ForeColor = button == activeButton
+                    ? Color.White
+                    : Color.DarkSlateGray;
+
+                button.Font = new Font(
+                    "Segoe UI",
+                    9.5F,
+                    button == activeButton ? FontStyle.Bold : FontStyle.Regular
+                );
+
+                button.FlatAppearance.MouseOverBackColor =
+                    button == activeButton ? Color.OrangeRed : Color.WhiteSmoke;
             }
         }
 
